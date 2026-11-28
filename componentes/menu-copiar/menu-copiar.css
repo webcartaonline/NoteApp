@@ -7,9 +7,9 @@
   z-index: 150;
   min-width: 160px;
   padding: 4px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  box-shadow: var(--na-sombra-1);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -23,7 +23,7 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #fff;
+  color: var(--na-texto);
   font: inherit;
   font-size: 14px;
   line-height: 18px;
@@ -32,5 +32,5 @@
   white-space: nowrap;
 }
 .menu-copiar-opcion:hover {
-  background: #2a2a2a !important;
+  background: var(--na-superficie-baja) !important;
 }

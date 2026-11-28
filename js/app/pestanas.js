@@ -31,10 +31,10 @@ NoteApp.partes.push(Base => class extends Base {
       display: val || '\u00a0',
       readOnly: !editing,
       weight: active ? 600 : 400,
-      color: active ? '#008000' : '#a6a6a6',
+      color: active ? 'var(--na-primario)' : '#a6a6a6',
       bg: isSheet && active ? '#1c1c1c' : 'transparent',
       cursor: editing ? 'text' : 'pointer',
-      underline: editing ? 'inset 0 -2px 0 #008000' : 'none',
+      underline: editing ? 'inset 0 -2px 0 var(--na-primario)' : 'none',
       onDown: e => { if (!editing && e.detail < 2) e.preventDefault(); },
       onClick: () => { if (!editing && !active && (kind === 'note' || kind === 'sheet')) this.select(kind, id); },
       onDbl: e => {

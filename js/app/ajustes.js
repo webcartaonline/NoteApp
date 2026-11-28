@@ -3,7 +3,8 @@
 // Se abre con el botón del engranaje de la barra lateral y se cierra con la X o con Esc.
 //
 // Menús hechos: Ayuda (js/app/ajustes-ayuda.js), Sincronización (js/app/ajustes-sinc.js), Ortografía
-// (js/app/ajustes-orto.js) y Actualizaciones (js/app/ajustes-actualizaciones.js). Seguridad y Personalización se ven en la lista, pero de momento muestran «Próximamente».
+// (js/app/ajustes-orto.js), Personalización (js/app/ajustes-personal.js) y Actualizaciones (js/app/ajustes-actualizaciones.js).
+// Seguridad se ve en la lista, pero de momento muestra «Próximamente».
 //
 // CÓMO TERMINAR UN MENÚ (más adelante):
 //   1. Pon listo: true en su entrada de AJ_MENUS y sus secciones en ajSecciones() (lista de [id, nombre]).
@@ -25,9 +26,8 @@ const AJ_MENUS = [
   { id: 'seguridad', nombre: 'Seguridad', icono: 'seguridad',
     desc: 'Establece una contraseña para acceder a la app, nota u hoja concreta',
     pronto: 'Aquí podrás poner una contraseña para entrar en NoteApp o para abrir una nota u hoja concreta.' },
-  { id: 'personal', nombre: 'Personalización', icono: 'personalizacion',
-    desc: 'Cambia la forma en la que se muestra NoteApp',
-    pronto: 'Aquí podrás cambiar cómo se ve NoteApp.' },
+  { id: 'personal', nombre: 'Personalización', icono: 'personalizacion', listo: true,
+    desc: 'Cambia la forma en la que se muestra NoteApp' },
   { id: 'act', nombre: 'Actualizaciones', icono: 'actualizaciones', listo: true,
     desc: 'Información de versión y revisión de actualizaciones' }
 ];
@@ -44,6 +44,7 @@ NoteApp.partes.push(Base => class extends Base {
     if (menu === 'act') return AJ_ACT_SECS;
     if (menu === 'sinc') return AJ_SINC_SECS; // js/app/ajustes-sinc.js
     if (menu === 'orto') return AJ_ORTO_SECS; // js/app/ajustes-orto.js
+    if (menu === 'personal') return AJ_PERSONAL_SECS; // js/app/ajustes-personal.js
     return [];
   }
   // Sección visible del menú (la última elegida, o la primera)
@@ -103,6 +104,7 @@ NoteApp.partes.push(Base => class extends Base {
     v.ajEsAct = menu.id === 'act';
     v.ajEsSinc = menu.id === 'sinc';
     v.ajEsOrto = menu.id === 'orto';
+    v.ajEsPersonal = menu.id === 'personal';
     v.ajPronto = !menu.listo;
     v.ajProntoTxt = menu.pronto || '';
     v.ajProntoIc = ajMask(menu.icono);
@@ -110,6 +112,7 @@ NoteApp.partes.push(Base => class extends Base {
     if (v.ajEsAct) Object.assign(v, this.actVals(s, sec));
     if (v.ajEsSinc) Object.assign(v, this.sincVals(s, sec));
     if (v.ajEsOrto) Object.assign(v, this.ortoAjVals(s, sec));
+    if (v.ajEsPersonal) Object.assign(v, this.perVals(s, sec));
     return v;
   }
 });

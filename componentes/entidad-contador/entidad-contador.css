@@ -1,7 +1,7 @@
 /* Componente "entidad-contador": Entidad Contador (tiempo hasta una fecha). */
 
 .entidad-contador-caja {
-  background: #2a2a2a;
+  background: var(--na-superficie-baja);
   border-radius: 7px;
   font-size: 16px;
 }
@@ -39,8 +39,8 @@
   outline: none;
   background: transparent;
   font: inherit;
-  color: #fff;
-  caret-color: #1fe85c;
+  color: var(--na-texto);
+  caret-color: var(--na-primario-vivo);
 }
 
 .entidad-contador-caja-4 {
@@ -70,7 +70,7 @@
   gap: 2px;
   margin: 5px 6px;
   padding: 2px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 7px;
 }
 
@@ -83,7 +83,7 @@
   white-space: nowrap;
 }
 .entidad-contador-opcion:hover {
-  color: #fff !important;
+  color: var(--na-texto) !important;
 }
 
 .entidad-contador-caja-6 {
@@ -94,9 +94,9 @@
   align-items: center;
   justify-content: flex-end;
   padding: 0 10px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 7px;
-  color: #008000;
+  color: var(--na-primario);
   font-weight: 600;
   font-size: 15px;
   white-space: nowrap;
@@ -114,7 +114,7 @@
 
 .entidad-contador-referencia {
   flex: none;
-  color: #a6a6a6;
+  color: var(--na-texto-2);
 }
 
 .entidad-contador-referencia-cuenta-atras {
@@ -123,7 +123,7 @@
   align-items: center;
   gap: 2px;
   padding: 2px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 7px;
 }
 
@@ -162,9 +162,9 @@
   outline: none;
   background: transparent;
   font: inherit;
-  color: #a6a6a6;
-  caret-color: #1fe85c;
-  box-shadow: 0 1px 0 #4a4a4a;
+  color: var(--na-texto-2);
+  caret-color: var(--na-primario-vivo);
+  box-shadow: 0 1px 0 var(--na-borde-fuerte);
 }
 
 .entidad-contador-fecha-objetivo {
@@ -172,7 +172,7 @@
   min-width: 56px;
   height: 34px;
   display: flex;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 7px;
 }
 
@@ -204,8 +204,8 @@
   outline: none;
   background: transparent;
   font: inherit;
-  color: #fff;
-  caret-color: #1fe85c;
+  color: var(--na-texto);
+  caret-color: var(--na-primario-vivo);
 }
 
 .entidad-contador-caja-11 {
@@ -215,7 +215,7 @@
   display: flex;
   align-items: center;
   padding: 0 10px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 7px;
   overflow: hidden;
 }
@@ -233,7 +233,7 @@
   flex-direction: column;
   gap: 2px;
   padding: 10px 12px 9px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 7px;
 }
 
@@ -248,5 +248,5 @@
 
 .entidad-contador-texto-5 {
   font-size: 13px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
 }

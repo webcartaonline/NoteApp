@@ -2,6 +2,8 @@
 // Cada carpeta es un ESPACIO DE TRABAJO independiente (como las bóvedas de Obsidian): tiene sus propias
 // notas, agenda y diagramas. Al abrir otra carpeta NO se copia nada de la anterior a la nueva: si la nueva
 // está vacía, se empieza de cero. Lo único que se conserva al cambiar es la configuración (state.config).
+// El color principal (config.aspecto) es global: se conserva siempre, también al volver a abrir la misma carpeta
+// (naAspectoAlAbrir en js/motor/colores.js; ahí está cómo pasar a un color por espacio).
 // Límites para no dejar la app «atascada» sin avisar (23/11/2026):
 const FS_ATASCO = 30000;   // un cambio de carpeta que dura más que esto se da por atascado
 const FS_ESPERA = 15000;   // lo que se espera, como mucho, a que termine de guardarse la carpeta anterior al cambiar
@@ -176,6 +178,8 @@ NoteApp.partes.push(Base => class extends Base {
     if (rmig) all = rutasMig(all, !!(m.config && m.config.rutasV2)); // rutas a otra ventana sin su palabra delante (renombrar.js)
     const mode = WINS.includes(v.mode) ? v.mode : 'notas';
     const config = { ...(fresh ? { ...(m.config || {}), ...(this.state.config || {}) } : (m.config || {})), mkdV2: true, rutasV3: true }; delete config.rutasV2;
+    // Color principal (Ajustes › Personalización): ahora es global, así que se queda el que había (js/motor/colores.js)
+    const asp = naAspectoAlAbrir(m.config, this.state.config); if (asp) config.aspecto = asp; else delete config.aspecto;
     this._rev = +m.rev || 0; this._naHold = true; fsSetSavedRev(this._rev);
     this.setState({ ...winPatch(all, mode), clean: typeof v.clean === 'boolean' ? v.clean : this.state.clean, calView: v.calView || {}, lsel: v.lsel || {}, config, ...this.fsReset() });
   }
@@ -183,7 +187,9 @@ NoteApp.partes.push(Base => class extends Base {
   fsBlank() {
     const all = {}; WINS.forEach(k => { all[k] = WIN_EMPTY(); });
     this._rev = Date.now(); this._naHold = true;
-    this.setState({ ...winPatch(all, this.state.mode), calView: {}, lsel: {}, config: { ...(this.state.config || {}), mkdV2: true, rutasV3: true }, ...this.fsReset() });
+    const config = { ...(this.state.config || {}), mkdV2: true, rutasV3: true };
+    const asp = naAspectoAlAbrir({}, this.state.config); if (asp) config.aspecto = asp; else delete config.aspecto; // color principal (colores.js)
+    this.setState({ ...winPatch(all, this.state.mode), calView: {}, lsel: {}, config, ...this.fsReset() });
   }
   fsQueue() {
     if (!this._fsDir || this.state.fs !== 'on') return;

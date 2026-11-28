@@ -17,6 +17,7 @@
 }
 
 .entidades-caja {
+  position: relative;
   display: flex;
   flex-direction: column;
   margin: 0 auto;
@@ -24,4 +25,114 @@
 
 .entidades-caja-2 {
   position: relative;
+}
+
+/* ── Vista sucia (versión 5.3.2.0): tarjetas y secciones ─────────────────────────────────────────────
+   Cada entidad va dentro de su tarjeta: cabecera (icono, nombre, botones y flechas) y debajo sus datos.
+   Así, con muchas entidades seguidas, se ve dónde empieza y termina cada una. Los separadores no llevan
+   tarjeta: hacen de título de sección, con aire encima. Ver DISENO.md → «Tarjeta de entidad». */
+.entidades-tarjeta {
+  /* Dentro de la tarjeta, las filas y los pozos bajan un tono para que se sigan distinguiendo del fondo. */
+  --na-superficie-baja: var(--na-tarjeta-fila);
+  --na-superficie-honda: var(--na-tarjeta-pozo);
+  --na-contenedor-primario-fuerte: var(--na-tarjeta-primario);
+  --na-pozo-primario: var(--na-tarjeta-pozo-primario);
+  padding: 0 var(--na-esp-5) var(--na-esp-5);
+  background: var(--na-tarjeta);
+  border: 1px solid var(--na-tarjeta-borde);
+  border-radius: var(--na-radio-l);
+  transition: border-color var(--na-rapido);
+}
+.entidades-tarjeta:hover,
+.entidades-tarjeta:focus-within {
+  border-color: var(--na-borde-fuerte);
+}
+/* Los menús de una tarjeta quedan por encima de las tarjetas de debajo. */
+.entidades-tarjeta:focus-within,
+.entidades-tarjeta:has([aria-expanded="true"]) {
+  z-index: 2;
+}
+
+.entidades-seccion {
+  margin-top: var(--na-esp-8);
+}
+
+/* ── Mover entidades arrastrándolas (6.0.0.0, js/app/arrastre.js) ─────────────────────────────────────
+   La que se arrastra se queda en su sitio, apagada; una ficha con su icono y su nombre sigue al puntero; y la raya del
+   color principal (con un punto en cada extremo) marca entre qué dos entidades quedará al soltarla. */
+.entidades-arrastrando {
+  opacity: .35;
+}
+.entidades-arrastre-ficha {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: var(--na-esp-4);
+  max-width: 280px;
+  padding: var(--na-esp-2) var(--na-esp-5) var(--na-esp-2) var(--na-esp-2);
+  border: 1px solid var(--na-borde-fuerte);
+  border-radius: var(--na-radio-l);
+  background: var(--na-tarjeta);
+  box-shadow: var(--na-sombra-2);
+  pointer-events: none;
+  will-change: transform;
+}
+.entidades-arrastre-chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--na-radio-m);
+  background: var(--na-contenedor-primario);
+}
+.entidades-arrastre-icono {
+  width: 14px;
+  height: 14px;
+  background: var(--na-primario-suave);
+}
+.entidades-arrastre-nombre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--na-texto);
+  font-size: var(--na-letra-base);
+  font-weight: var(--na-peso-fuerte);
+}
+.entidades-destino {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: var(--na-radio-total);
+  background: var(--na-primario);
+  pointer-events: none;
+}
+.entidades-destino::before,
+.entidades-destino::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: var(--na-radio-total);
+  background: var(--na-primario);
+}
+.entidades-destino::before { left: -4px; }
+.entidades-destino::after { right: -4px; }
+.entidades-seccion-primera {
+  margin-top: 0;
+}
+
+/* Con tarjetas, las flechas ya no cuelgan fuera de la columna: el hueco de los lados queda igual a izquierda y derecha. */
+.entidades-desplazable:has(.entidades-tarjeta, .entidades-seccion) {
+  padding-left: var(--na-esp-7);
+  padding-right: var(--na-esp-7);
 }

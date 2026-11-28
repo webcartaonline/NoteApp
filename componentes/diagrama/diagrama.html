@@ -25,11 +25,11 @@
       </sc-for>
       <svg class="diagrama-conexiones">
         <sc-for list="{{ dgEdges }}" as="k" hint-placeholder-count="0">
-          <path d="{{ k.d }}" fill="none" stroke="{{ k.color }}" strokeWidth="2" strokeDasharray="{{ k.dash }}" strokeLinecap="round"></path>
-          <path d="{{ k.heads }}" fill="{{ k.color }}" stroke="{{ k.color }}" strokeWidth="1" strokeLinejoin="round"></path>
+          <path d="{{ k.d }}" fill="none" style="stroke:{{ k.color }};" strokeWidth="2" strokeDasharray="{{ k.dash }}" strokeLinecap="round"></path>
+          <path d="{{ k.heads }}" style="fill:{{ k.color }};stroke:{{ k.color }};" strokeWidth="1" strokeLinejoin="round"></path>
           <path data-edge="{{ k.id }}" d="{{ k.hit }}" onPointerDown="{{ k.down }}" onDoubleClick="{{ k.dbl }}" class="diagrama-conexion-zona" style="cursor:{{ k.cur }};"></path>
         </sc-for>
-        <path d="{{ dgLinkD }}" fill="none" stroke="#00a000" strokeWidth="2" strokeDasharray="6 5"></path>
+        <path d="{{ dgLinkD }}" fill="none" class="diagrama-enlace-nuevo" strokeWidth="2" strokeDasharray="6 5"></path>
       </svg >
       <sc-for list="{{ dgNodes }}" as="n" hint-placeholder-count="0">
         <div data-node="{{ n.id }}" data-sel="{{ n.sel }}" data-hl="{{ n.hl }}" onPointerDown="{{ n.down }}" onDoubleClick="{{ n.dbl }}" class="diagrama-nodo" style="left:{{ n.x }};top:{{ n.y }};width:{{ n.w }};height:{{ n.h }};cursor:{{ n.cur }};z-index:{{ n.zi }};">

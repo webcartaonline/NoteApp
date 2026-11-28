@@ -13,14 +13,14 @@
 .lineas-texto {
   flex: 1;
   height: 2px;
-  background: #3a3a3a;
+  background: var(--na-borde);
 }
 
 .lineas-texto-2 {
   position: absolute;
   width: 20px;
   text-align: right;
-  color: #008000;
+  color: var(--na-primario);
   font-weight: 600;
 }
 
@@ -41,7 +41,7 @@
   justify-content: center;
 }
 .lineas-copiar-contenido:hover {
-  background: #1c1c1c !important;
+  background: var(--na-superficie-honda) !important;
 }
 
 .lineas-texto-3 {
@@ -78,14 +78,14 @@
   display: inline-block;
   min-width: 18px;
   margin-right: 6px;
-  color: #008000;
+  color: var(--na-primario);
   font-weight: 600;
 }
 
 .lineas-celda-linea {
   height: 2px;
   margin: 11px 0;
-  background: #3a3a3a;
+  background: var(--na-borde);
 }
 
 .lineas-celda-copiar {
@@ -103,7 +103,7 @@
   vertical-align: middle;
 }
 .lineas-celda-copiar:hover {
-  background: #1c1c1c !important;
+  background: var(--na-superficie-honda) !important;
 }
 
 .lineas-enlace {
@@ -111,8 +111,8 @@
 }
 
 .lineas-codigo {
-  background: #333;
-  color: #e6e6e6;
+  background: var(--na-superficie);
+  color: var(--na-texto-claro);
   padding: 1px 5px;
   border-radius: 4px;
 }
@@ -160,13 +160,13 @@
   box-sizing: border-box;
   width: 12px;
   height: 12px;
-  background: #fff;
-  border: 2px solid #008000;
+  background: var(--na-texto);
+  border: 2px solid var(--na-primario);
   border-radius: 3px;
   touch-action: none;
 }
 .lineas-img-punto:hover {
-  background: #1fe85c;
+  background: var(--na-primario-vivo);
 }
 .lineas-img-p-nw { left: -6px; top: -6px; cursor: nwse-resize; }
 .lineas-img-p-ne { right: -6px; top: -6px; cursor: nesw-resize; }
@@ -181,16 +181,16 @@
 .lineas-img-p-w { left: -4px; }
 
 .lineas-texto-4 {
-  background: #1d2b1d;
+  background: var(--na-pozo-primario);
   border-radius: 2px;
 }
 
 .lineas-texto-5 {
-  color: #fff;
+  color: var(--na-texto);
 }
 
 .lineas-texto-6 {
-  color: #008000;
+  color: var(--na-primario);
 }
 
 .lineas-casilla {
@@ -199,7 +199,7 @@
   height: 15px;
   border-radius: 3px;
   vertical-align: -2px;
-  box-shadow: inset 0 0 0 2px #008000;
+  box-shadow: inset 0 0 0 2px var(--na-primario);
 }
 
 .lineas-caja-4 {
@@ -248,7 +248,7 @@
   height: 13px;
 }
 .lineas-chip-copiar:hover .lineas-texto-3 {
-  background: #cfcfcf !important;
+  background: var(--na-texto-suave) !important;
 }
 
 /* Cursor de escritura de las líneas (lo dibuja js/app/cursor.js encima del texto). */
@@ -257,8 +257,8 @@
   z-index: 150;
   display: none;
   border-radius: 1px;
-  background: #1fe85c;
-  box-shadow: 0 0 4px rgba(31, 232, 92, .55);
+  background: var(--na-primario-vivo);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--na-primario-vivo) 55%, transparent);
   pointer-events: none;
   animation: cursor-parpadeo 1.06s steps(1) infinite;
 }

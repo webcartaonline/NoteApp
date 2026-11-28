@@ -1,0 +1,298 @@
+/* Componente "ajustes-personal": menú Personalización de Ajustes (color principal). Usa los estilos de ajustes-sinc
+   (títulos, etiquetas, campo, botones, pie); aquí solo lo propio: los círculos de color, el código y la vista previa.
+   Todo con tokens (DISENO.md): la vista previa usa los mismos papeles que la app, así enseña el color elegido. */
+
+.ajustes-personal-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--na-esp-5);
+  margin-bottom: var(--na-esp-8);
+}
+
+/* ===== Círculos de color ===== */
+.ajustes-personal-colores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--na-esp-4);
+}
+.ajustes-personal-color {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--na-esp-3);
+  width: 84px;
+  padding: var(--na-esp-5) var(--na-esp-2) var(--na-esp-4);
+  border: 0;
+  border-radius: var(--na-radio-xl);
+  background: transparent;
+  color: var(--na-texto-2);
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--na-rapido), color var(--na-rapido);
+}
+.ajustes-personal-color:hover {
+  background: var(--na-capa-hover);
+  color: var(--na-texto);
+}
+.ajustes-personal-color:focus-visible,
+.ajustes-personal-propio:focus-within {
+  box-shadow: var(--na-anillo-foco);
+}
+.ajustes-personal-muestra {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--na-radio-total);
+  transition: box-shadow var(--na-rapido);
+}
+.ajustes-personal-nombre {
+  font-size: var(--na-letra-s);
+  font-weight: var(--na-peso-medio);
+  white-space: nowrap;
+}
+/* Elegido: anillo alrededor del círculo, marca dentro y el nombre en blanco */
+.ajustes-personal-color-on {
+  color: var(--na-texto);
+}
+.ajustes-personal-color-on .ajustes-personal-muestra {
+  box-shadow: 0 0 0 3px var(--na-superficie-honda), 0 0 0 5px var(--na-texto);
+}
+.ajustes-personal-color-on .ajustes-personal-nombre {
+  font-weight: var(--na-peso-fuerte);
+}
+.ajustes-personal-marca {
+  display: none;
+  width: 14px;
+  height: 8px;
+  margin-top: -3px;
+  border-left: 2.5px solid var(--na-sobre-primario);
+  border-bottom: 2.5px solid var(--na-sobre-primario);
+  transform: rotate(-45deg);
+}
+.ajustes-personal-color-on .ajustes-personal-marca {
+  display: block;
+}
+
+/* «Personalizado»: el selector de color del sistema va encima, invisible, para que el clic lo abra */
+.ajustes-personal-selector {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* Sin color propio todavía: círculo vacío con un «+» */
+.ajustes-personal-propio-vacio .ajustes-personal-muestra {
+  box-shadow: inset 0 0 0 1.5px var(--na-borde-fuerte);
+}
+.ajustes-personal-mas {
+  display: none;
+  width: 30px;
+  height: 30px;
+  background: var(--na-texto-2);
+  -webkit-mask: url(../../assets/mas.svg) center / contain no-repeat;
+  mask: url(../../assets/mas.svg) center / contain no-repeat;
+}
+.ajustes-personal-propio-vacio .ajustes-personal-mas {
+  display: block;
+}
+
+/* ===== Código del color ===== */
+.ajustes-personal-codigo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--na-esp-4) var(--na-esp-5);
+  margin: calc(-1 * var(--na-esp-4)) 0 var(--na-esp-8);
+}
+.ajustes-personal-codigo-muestra {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--na-radio-total);
+  box-shadow: inset 0 0 0 1px var(--na-capa-pulsado);
+}
+.ajustes-personal-campo {
+  flex: none;
+  width: 116px;
+  height: var(--na-alto-control);
+  font-family: var(--na-fuente-codigo);
+  font-size: var(--na-letra-base);
+  background: var(--na-superficie-honda);
+}
+.ajustes-personal-codigo-texto {
+  font-size: var(--na-letra-s);
+  line-height: 19px;
+  color: var(--na-texto-3);
+  text-wrap: pretty;
+}
+.ajustes-personal-aviso {
+  align-self: flex-start;
+  margin: calc(-1 * var(--na-esp-6)) 0 var(--na-esp-8);
+}
+
+/* ===== Vista previa ===== */
+.ajustes-personal-vista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--na-esp-4);
+  max-width: 460px;
+  padding: var(--na-esp-5);
+  border-radius: var(--na-radio-xl);
+  background: var(--na-superficie);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ajustes-personal-pestanas {
+  display: flex;
+  gap: var(--na-esp-2);
+  margin-bottom: var(--na-esp-1);
+}
+.ajustes-personal-pestana {
+  padding: var(--na-esp-2) var(--na-esp-5);
+  border-radius: var(--na-radio-m);
+  color: var(--na-texto-2);
+  font-size: var(--na-letra-base);
+}
+.ajustes-personal-pestana-on {
+  background: var(--na-superficie-honda);
+  color: var(--na-primario);
+}
+/* Fila de entidad con su pozo (DISENO.md 6.2) */
+.ajustes-personal-fila {
+  display: flex;
+  align-items: center;
+  height: var(--na-alto-control);
+  border-radius: var(--na-radio-m);
+  background: var(--na-superficie-baja);
+  overflow: hidden;
+}
+.ajustes-personal-fila-txt {
+  flex: 1;
+  padding: 0 var(--na-esp-5);
+  color: var(--na-texto);
+  font-size: var(--na-letra-l);
+}
+.ajustes-personal-pozo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  align-self: stretch;
+  min-width: 96px;
+  padding: 0 var(--na-esp-5);
+  border-radius: var(--na-radio-m);
+  background: var(--na-superficie-honda);
+  color: var(--na-primario);
+  font-size: var(--na-letra-l);
+  font-weight: var(--na-peso-fuerte);
+}
+.ajustes-personal-fila-on {
+  background: var(--na-contenedor-primario-fuerte);
+}
+.ajustes-personal-fila-on .ajustes-personal-pozo {
+  background: var(--na-pozo-primario);
+}
+/* Interruptor encendido (DISENO.md 6.6) */
+.ajustes-personal-sw {
+  position: relative;
+  width: 31px;
+  height: 15px;
+  border-radius: var(--na-radio-total);
+  background: var(--na-barra);
+}
+.ajustes-personal-sw-bola {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  width: 15px;
+  height: 15px;
+  border-radius: var(--na-radio-total);
+  background: var(--na-primario);
+}
+.ajustes-personal-linea {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--na-esp-4) var(--na-esp-5);
+  padding: var(--na-esp-2) var(--na-esp-2) 0;
+  color: var(--na-texto);
+  font-size: var(--na-letra-base);
+}
+/* Casilla marcada (como [x] en el MKD) */
+.ajustes-personal-casilla {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  margin-right: calc(-1 * var(--na-esp-2));
+  border-radius: 3px;
+  background: var(--na-primario);
+}
+.ajustes-personal-casilla-marca {
+  width: 8px;
+  height: 4px;
+  margin-top: -2px;
+  border-left: 2px solid var(--na-sobre-primario);
+  border-bottom: 2px solid var(--na-sobre-primario);
+  transform: rotate(-45deg);
+}
+.ajustes-personal-chip {
+  padding: var(--na-esp-1) var(--na-esp-4);
+  border-radius: var(--na-radio-m);
+  background: var(--na-contenedor-primario);
+  color: var(--na-primario-suave);
+  font-size: var(--na-letra-s);
+  font-weight: var(--na-peso-fuerte);
+}
+.ajustes-personal-enlace {
+  text-decoration: underline;
+  text-decoration-color: var(--na-primario);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+/* Segmentos (DISENO.md 6.6) y botón principal (6.3) */
+.ajustes-personal-segmentos {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--na-radio-m);
+  background: var(--na-superficie-honda);
+}
+.ajustes-personal-segmento {
+  padding: 3px var(--na-esp-5);
+  border-radius: var(--na-radio-xs);
+  color: var(--na-texto-2);
+  font-size: var(--na-letra-s);
+}
+.ajustes-personal-segmento-on {
+  background: var(--na-primario);
+  color: var(--na-sobre-primario);
+  font-weight: var(--na-peso-fuerte);
+}
+.ajustes-personal-boton {
+  margin-left: auto;
+  padding: 0 var(--na-esp-7);
+  line-height: 38px;
+  border-radius: var(--na-radio-l);
+  background: var(--na-boton-primario);
+  color: var(--na-texto);
+  font-size: var(--na-letra-m);
+  font-weight: var(--na-peso-fuerte);
+}
+
+.ajustes-personal-acciones {
+  display: flex;
+  gap: var(--na-esp-5);
+}
+
+@media (max-width: 699px) {
+  .ajustes-personal-color { width: 76px; }
+  .ajustes-personal-boton { margin-left: 0; }
+}

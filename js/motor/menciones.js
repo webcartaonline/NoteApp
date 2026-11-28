@@ -1,6 +1,6 @@
 // Menciones (=Nombre y rutas =/Nota/Hoja/Entidad) y conversión de rutas antiguas.
 // Funciones generales: se cargan antes que la app (ver index.html).
-const PINK = '#cc55cc', TOKEN = '#1a9a1a', DIM = '#5f5f5f';
+const PINK = '#cc55cc', TOKEN = 'var(--na-primario-casilla)', DIM = '#5f5f5f';
 const HEAD = { 1: ['24px', '30px'], 2: ['20px', '27px'], 3: ['18px', '24px'], 4: ['17px', '24px'], 5: ['16px', '24px'], 6: ['15px', '22px'] };
 
 function parseLine(text) {
@@ -42,7 +42,7 @@ function menAt(lines, idx, before) {
   const b = blockInfo(lines)[idx]; if (b && b.kind === 'code') return -1;
   return m.index;
 }
-const pathSegs = raw => [{ text: '=', color: '#fff' }].concat(...raw.slice(2).split('/').map(p => [{ text: '/', color: '#fff' }, { text: p, color: '#008000' }]));
+const pathSegs = raw => [{ text: '=', color: '#fff' }].concat(...raw.slice(2).split('/').map(p => [{ text: '/', color: '#fff' }, { text: p, color: 'var(--na-primario)' }]));
 // Convierte las rutas antiguas =(Nota / Hoja / Entidad) y =(Agenda / Nota / Hoja / Entidad) al formato nuevo
 // (=/Nota/Hoja/Entidad y =/Agenda/Nota/Hoja/Entidad).
 const OLD_PATH = /=\(([^()=]*?\/[^()]*?)\)/g;

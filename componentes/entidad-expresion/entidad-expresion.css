@@ -3,7 +3,7 @@
 .entidad-expresion-caja {
   display: flex;
   height: 37px;
-  background: #2a2a2a;
+  background: var(--na-superficie-baja);
   border-radius: 7px;
   font-size: 16px;
 }
@@ -31,9 +31,9 @@
   align-items: center;
   justify-content: flex-end;
   padding: 0 10px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 7px;
-  color: #008000;
+  color: var(--na-primario);
   font-weight: 600;
   font-size: 15px;
   white-space: nowrap;
@@ -67,15 +67,15 @@
   outline: none;
   background: transparent;
   font: inherit;
-  color: #fff;
-  caret-color: #1fe85c;
+  color: var(--na-texto);
+  caret-color: var(--na-primario-vivo);
 }
 
 .entidad-expresion-caja-5 {
   flex: 1;
   min-width: 0;
   display: flex;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 7px;
 }
 
@@ -107,8 +107,8 @@
   outline: none;
   background: transparent;
   font: inherit;
-  color: #fff;
-  caret-color: #1fe85c;
+  color: var(--na-texto);
+  caret-color: var(--na-primario-vivo);
 }
 
 .entidad-expresion-caja-8 {
@@ -124,11 +124,11 @@
 }
 
 .entidad-expresion-texto-3 {
-  color: #fff;
+  color: var(--na-texto);
   padding: 0 8px;
 }
 
 .entidad-expresion-texto-4 {
-  color: #008000;
+  color: var(--na-primario);
   font-weight: 600;
 }

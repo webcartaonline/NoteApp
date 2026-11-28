@@ -1,5 +1,8 @@
-/* Componente "novedades": ventana que cuenta lo nuevo de cada versión al abrir la app tras una actualización.
-   Mismo estilo que la ventana "confirmar" (fondo difuminado, radio 18px, margen 8px, botón con radio 10px). */
+/* Componente "novedades": ventana que cuenta lo nuevo de cada versión al abrir la app tras una actualización (860 px de ancho).
+   Patrón «Ventana emergente» de DISENO.md (velo difuminado, radio de ventana, botón con radio 10 px), con margen de
+   12 px (en vez de 8) para que la barra de la lista tenga aire a los dos lados.
+   6.0.0.0: más ancha y con la lista plegada: de primeras solo los títulos, con una raya de color por tipo (los mismos
+   colores que Ajustes › Actualizaciones, tokens --na-novedad-*); al pulsar uno se despliega su explicación. */
 
 @keyframes novedadesFondo { from { opacity: 0; } to { opacity: 1; } }
 @keyframes novedadesVentana { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
@@ -12,20 +15,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
-  background: rgba(0,0,0,.4);
+  padding: var(--na-esp-7);
+  background: var(--na-velo);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   animation: novedadesFondo .18s ease-out;
 }
 
 .novedades-ventana {
-  width: min(420px, 100%);
+  width: min(860px, 100%);
   max-height: 100%;
-  padding: 8px;
-  background: #1c1c1c;
-  border-radius: 18px;
-  box-shadow: 0 18px 50px rgba(0,0,0,.6), inset 0 0 0 1px #2e2e2e;
+  padding: var(--na-esp-5);
+  background: var(--na-superficie-honda);
+  border-radius: var(--na-radio-ventana);
+  box-shadow: var(--na-sombra-3);
   display: flex;
   flex-direction: column;
   animation: novedadesVentana .22s cubic-bezier(.2,.8,.2,1);
@@ -35,8 +38,8 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 10px 10px;
+  gap: var(--na-esp-5);
+  padding: var(--na-esp-2) var(--na-esp-2) var(--na-esp-3);
 }
 
 .novedades-icono {
@@ -45,14 +48,14 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  background: rgba(0,128,0,.2);
+  border-radius: var(--na-radio-l);
+  background: color-mix(in srgb, var(--na-primario) 20%, transparent);
 }
 
 .novedades-icono-estrella {
   width: 18px;
   height: 18px;
-  background: #3fa63f;
+  background: var(--na-primario-suave);
   mask: url(../../assets/novedades.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/novedades.svg) center / contain no-repeat;
 }
@@ -60,101 +63,271 @@
 .novedades-cabeza-textos {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--na-esp-1);
   min-width: 0;
 }
 
 .novedades-titulo {
-  font-size: 17px;
-  font-weight: 600;
+  font-size: var(--na-letra-xl);
+  font-weight: var(--na-peso-fuerte);
 }
 
 .novedades-sub {
-  font-size: 13px;
-  color: #8a8a8a;
+  font-size: var(--na-letra-s);
+  color: var(--na-texto-3);
 }
 
-/* Lista de cambios: si es larga, se desplaza dentro de la ventana */
+/* ── Colores de los tipos (los mismos que en Ajustes › Actualizaciones) ── */
+.novedades-tipo-visual      { --tipo: var(--na-novedad-visual); }
+.novedades-tipo-estructural { --tipo: var(--na-novedad-estructural); }
+.novedades-tipo-correccion  { --tipo: var(--na-novedad-correccion); }
+.novedades-tipo-otros       { --tipo: var(--na-desactivado); }
+
+/* Leyenda: un punto de color por tipo y una pista para desplegar */
+.novedades-leyenda {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--na-esp-2) var(--na-esp-6);
+  padding: 0 var(--na-esp-2) var(--na-esp-5) calc(var(--na-esp-2) + 48px);
+  font-size: var(--na-letra-s);
+  color: var(--na-texto-2);
+}
+.novedades-leyenda-tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--na-esp-3);
+}
+.novedades-leyenda-punto {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--na-radio-total);
+  background: var(--tipo);
+}
+.novedades-leyenda-pista {
+  margin-left: auto;
+  color: var(--na-texto-3);
+}
+
+/* Lista de novedades: si es larga, se desplaza dentro de la ventana */
 .novedades-lista {
   flex: 1 1 auto;
   min-height: 0;
-  max-height: min(56vh, 460px);
+  max-height: min(70vh, 620px);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 4px 2px 14px;
+  gap: var(--na-esp-3);
+  /* La lista llega hasta el borde de la ventana (quita su margen de 12 px a los lados) y reserva un hueco de 12 px a cada
+     lado para la barra, haya barra o no (scrollbar-gutter: both-edges). Así las tarjetas no cambian de ancho al aparecer
+     la barra, quedan alineadas con la cabecera y el botón, y la barra va centrada entre las tarjetas y el borde. */
+  margin: 0 calc(-1 * var(--na-esp-5));
+  padding: 0;
+  scrollbar-gutter: stable both-edges;
+}
+/* Barra de esta lista: hueco de 12 px (el margen de la ventana). En reposo, raya de 2 px con 5 px a cada lado; al pasar
+   el ratón, 6 px con 3 px a cada lado: siempre en el centro y sin rozar las tarjetas ni el borde. */
+.novedades-lista::-webkit-scrollbar {
+  width: 12px;
+}
+.novedades-lista::-webkit-scrollbar-thumb {
+  border-width: 5px;
+}
+.novedades-lista::-webkit-scrollbar-thumb:hover,
+.novedades-lista::-webkit-scrollbar-thumb:active {
+  border-width: 3px;
 }
 
-.novedades-fila {
+/* Esquinas que se quedan fijas al desplazarse (como en la fila de campos MKD, css/app.css): pintan con el fondo de la
+   ventana un cuarto de círculo por fuera de cada esquina, así lo que se corta arriba o justo encima de «Entendido» se ve
+   redondeado (radio de las tarjetas). Arriba: una marca de alto 0 pegada al borde de arriba. */
+.novedades-esquinas {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: none;
+  height: 0;
+  margin-bottom: calc(-1 * var(--na-esp-3)); /* no suma el hueco entre tarjetas */
+  pointer-events: none;
+}
+.novedades-esquinas::before,
+.novedades-esquinas::after,
+.novedades-pie::before,
+.novedades-pie::after {
+  content: '';
+  position: absolute;
+  width: var(--na-radio-l);
+  height: var(--na-radio-l);
+  pointer-events: none;
+}
+.novedades-esquinas::before { top: 0; left: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--na-radio-l) - .5px), var(--na-superficie-honda) var(--na-radio-l)); }
+.novedades-esquinas::after { top: 0; right: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--na-radio-l) - .5px), var(--na-superficie-honda) var(--na-radio-l)); }
+
+/* Pie con «Entendido», fijo abajo dentro de la lista: las novedades pasan por debajo y desaparecen justo encima del botón */
+.novedades-pie {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  flex: none;
+  margin-top: calc(-1 * var(--na-esp-3));
+  padding-top: var(--na-esp-3);
+  background: var(--na-superficie-honda);
   display: flex;
   flex-direction: column;
 }
+.novedades-pie::before { bottom: 100%; left: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--na-radio-l) - .5px), var(--na-superficie-honda) var(--na-radio-l)); }
+.novedades-pie::after { bottom: 100%; right: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--na-radio-l) - .5px), var(--na-superficie-honda) var(--na-radio-l)); }
 
 /* Título de cada versión (solo si hay varias versiones por ver) */
 .novedades-version {
-  padding: 8px 10px 2px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .03em;
+  padding: var(--na-esp-4) var(--na-esp-4) 0;
+  font-size: var(--na-letra-xs);
+  font-weight: var(--na-peso-fuerte);
+  letter-spacing: .6px;
   text-transform: uppercase;
-  color: #3fa63f;
+  color: var(--na-primario-suave);
 }
 
+/* Cada novedad: una fila con sus rayas de color, el título, sus tipos y una flecha; debajo, plegada, la explicación */
 .novedades-cambio {
-  display: flex;
-  gap: 10px;
-  padding: 9px 12px;
-  background: #2a2a2a;
-  border-radius: 10px;
-}
-
-.novedades-punto {
   flex: none;
-  width: 6px;
-  height: 6px;
-  margin-top: 7px;
-  border-radius: 50%;
-  background: #008000;
+  border-radius: var(--na-radio-l);
+  background: var(--na-superficie-baja);
+  transition: background-color var(--na-rapido);
+}
+.novedades-cambio:hover,
+.novedades-cambio-on {
+  background: var(--na-superficie-alta);
 }
 
-.novedades-cambio-textos {
+.novedades-cambio-boton {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  align-items: center;
+  gap: var(--na-esp-5);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--na-esp-4) var(--na-esp-5) var(--na-esp-4) var(--na-esp-4);
+  border: 0;
+  border-radius: var(--na-radio-l);
+  background: transparent;
+  color: var(--na-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+.novedades-cambio-boton:focus-visible {
+  box-shadow: var(--na-anillo-foco);
+}
+
+/* Una raya por tipo (dos si la novedad es de dos tipos) */
+.novedades-rayas {
+  flex: none;
+  align-self: stretch;
+  display: flex;
+  gap: 3px;
+}
+.novedades-raya {
+  width: 4px;
+  border-radius: var(--na-radio-total);
+  background: var(--tipo);
 }
 
 .novedades-cambio-titulo {
-  font-size: 15px;
-  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--na-letra-l);
+  font-weight: var(--na-peso-fuerte);
+  line-height: 22px;
+  text-wrap: pretty;
 }
 
+/* Etiquetas de tipo, pequeñas, a la derecha del título */
+.novedades-chips {
+  flex: none;
+  display: flex;
+  gap: var(--na-esp-2);
+}
+.novedades-chip {
+  padding: 1px var(--na-esp-4);
+  border-radius: var(--na-radio-total);
+  background: color-mix(in srgb, var(--tipo) 15%, transparent);
+  color: var(--tipo);
+  font-size: var(--na-letra-xs);
+  font-weight: var(--na-peso-fuerte);
+  white-space: nowrap;
+}
+
+/* Flecha: hacia abajo plegada, hacia arriba desplegada */
+.novedades-flecha {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--na-icono);
+  transform: rotate(90deg);
+  mask: url(../../assets/angulo-pequeno-derecho.svg) center / contain no-repeat;
+  -webkit-mask: url(../../assets/angulo-pequeno-derecho.svg) center / contain no-repeat;
+  transition: transform var(--na-medio) var(--na-curva), background-color var(--na-rapido);
+}
+.novedades-cambio-boton:hover .novedades-flecha,
+.novedades-cambio-on .novedades-flecha {
+  background: var(--na-texto);
+}
+.novedades-cambio-on .novedades-flecha {
+  transform: rotate(-90deg);
+}
+
+/* Explicación plegable (se abre deslizando: rejilla de 0 a 1 fila) */
+.novedades-cambio-cuerpo {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--na-medio) var(--na-curva);
+}
+.novedades-cambio-on .novedades-cambio-cuerpo {
+  grid-template-rows: 1fr;
+}
+.novedades-cambio-cuerpo-in {
+  min-height: 0;
+  overflow: hidden;
+}
 .novedades-cambio-texto {
-  font-size: 14px;
-  line-height: 19px;
-  color: #a6a6a6;
+  margin: 0;
+  /* alineado con el título: relleno + rayas + hueco */
+  padding: 0 var(--na-esp-8) var(--na-esp-6) calc(var(--na-esp-4) + var(--rayas, 4px) + var(--na-esp-5));
+  max-width: 72ch;
+  font-size: var(--na-letra-base);
+  line-height: 24px;
+  color: var(--na-texto-claro);
   text-wrap: pretty;
 }
 
 .novedades-boton {
   flex: none;
   height: 40px;
-  padding: 0 12px;
+  padding: 0 var(--na-esp-5);
   border: 0;
-  border-radius: 10px;
-  background: #2f6f2f;
-  color: #fff;
+  border-radius: var(--na-radio-l);
+  background: var(--na-boton-primario);
+  color: var(--na-texto);
   font: inherit;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: var(--na-letra-base);
+  font-weight: var(--na-peso-medio);
   cursor: pointer;
   outline: none;
-  transition: background-color .15s;
+  transition: background-color var(--na-rapido);
 }
 .novedades-boton:hover {
-  background: #367d36 !important;
+  background: var(--na-boton-primario-hover) !important;
 }
 .novedades-boton:focus-visible {
-  box-shadow: 0 0 0 2px #1c1c1c, 0 0 0 4px #6a6a6a;
+  box-shadow: var(--na-anillo-foco);
+}
+
+/* Pantallas estrechas: sin etiquetas de tipo (quedan las rayas) y sin pista en la leyenda */
+@media (max-width: 520px) {
+  .novedades-fondo { padding: var(--na-esp-4); }
+  .novedades-chips, .novedades-leyenda-pista { display: none; }
+  .novedades-leyenda { padding-left: var(--na-esp-2); }
+  .novedades-cambio-texto { padding-right: var(--na-esp-5); }
 }

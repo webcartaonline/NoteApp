@@ -24,7 +24,7 @@
   width: 15px;
   height: 15px;
   border-radius: 3px;
-  box-shadow: inset 0 0 0 1.5px #008000;
+  box-shadow: inset 0 0 0 1.5px var(--na-primario);
 }
 
 .entidad-interruptor-caja-2 {
@@ -58,7 +58,7 @@
   justify-content: flex-end;
   padding: 0 10px;
   border-radius: 7px;
-  color: #008000;
+  color: var(--na-primario);
   font-weight: 600;
   font-size: 15px;
   white-space: nowrap;
@@ -92,8 +92,8 @@
   outline: none;
   background: transparent;
   font: inherit;
-  color: #fff;
-  caret-color: #1fe85c;
+  color: var(--na-texto);
+  caret-color: var(--na-primario-vivo);
 }
 
 .entidad-interruptor-caja-6 {
@@ -124,8 +124,8 @@
   outline: none;
   background: transparent;
   font: inherit;
-  color: #fff;
-  caret-color: #1fe85c;
+  color: var(--na-texto);
+  caret-color: var(--na-primario-vivo);
 }
 
 .entidad-interruptor-caja-8 {
@@ -141,11 +141,11 @@
 }
 
 .entidad-interruptor-texto-4 {
-  color: #fff;
+  color: var(--na-texto);
   padding: 0 8px;
 }
 
 .entidad-interruptor-texto-5 {
-  color: #008000;
+  color: var(--na-primario);
   font-weight: 600;
 }

@@ -36,6 +36,7 @@
     'ajustes-ayuda',
     'ajustes-actualizaciones',
     'ajustes-sinc',
+    'ajustes-personal',
     'lista-entidades',
     'diagrama'
   ];

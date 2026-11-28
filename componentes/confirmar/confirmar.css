@@ -24,7 +24,7 @@
 .confirmar-ventana {
   width: min(360px, 100%);
   padding: 8px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 18px;
   box-shadow: 0 18px 50px rgba(0,0,0,.6), inset 0 0 0 1px #2e2e2e;
   display: flex;
@@ -58,7 +58,7 @@
 .confirmar-icono-papelera {
   width: 16px;
   height: 16px;
-  background: #c25b5b;
+  background: var(--na-error);
   mask: url(../../assets/papelera.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/papelera.svg) center / contain no-repeat;
 }
@@ -75,7 +75,7 @@
   gap: 2px;
   min-width: 0;
   padding: 9px 12px;
-  background: #2a2a2a;
+  background: var(--na-superficie-baja);
   border-radius: 10px;
 }
 
@@ -89,7 +89,7 @@
 
 .confirmar-detalle {
   font-size: 13px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -98,7 +98,7 @@
 .confirmar-aviso {
   font-size: 14px;
   line-height: 19px;
-  color: #a6a6a6;
+  color: var(--na-texto-2);
   text-wrap: pretty;
 }
 
@@ -114,7 +114,7 @@
   padding: 0 12px;
   border: 0;
   border-radius: 10px;
-  color: #fff;
+  color: var(--na-texto);
   font: inherit;
   font-size: 15px;
   font-weight: 500;
@@ -123,40 +123,40 @@
   transition: background-color .15s;
 }
 .confirmar-boton:focus-visible {
-  box-shadow: 0 0 0 2px #1c1c1c, 0 0 0 4px #6a6a6a;
+  box-shadow: 0 0 0 2px var(--na-superficie-honda), 0 0 0 4px var(--na-texto-4);
 }
 
 .confirmar-cancelar {
-  background: #2a2a2a;
+  background: var(--na-superficie-baja);
 }
 .confirmar-cancelar:hover {
-  background: #333 !important;
+  background: var(--na-superficie) !important;
 }
 
 /* Rojo mate, poco brillante */
 .confirmar-eliminar {
-  background: #8c3a3a;
+  background: var(--na-peligro);
 }
 .confirmar-eliminar:hover {
-  background: #994040 !important;
+  background: var(--na-peligro-hover) !important;
 }
 
 /* Ventana de la carpeta: icono verde, botón verde «Pasar mis notas» y «Cancelar» a todo el ancho */
 .confirmar-icono-verde {
-  background: rgba(0,128,0,.2);
+  background: color-mix(in srgb, var(--na-primario) 20%, transparent);
 }
 .confirmar-icono-carpeta {
   width: 16px;
   height: 16px;
-  background: #3fa63f;
+  background: var(--na-primario-suave);
   mask: url(../../assets/carpeta.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/carpeta.svg) center / contain no-repeat;
 }
 .confirmar-aceptar {
-  background: #2f6f2f;
+  background: var(--na-boton-primario);
 }
 .confirmar-aceptar:hover {
-  background: #367d36 !important;
+  background: var(--na-boton-primario-hover) !important;
 }
 .confirmar-ancho {
   grid-column: 1 / -1;
@@ -166,7 +166,7 @@
 .confirmar-icono-importar {
   width: 16px;
   height: 16px;
-  background: #3fa63f;
+  background: var(--na-primario-suave);
   transform: rotate(180deg);
   mask: url(../../assets/exportar.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/exportar.svg) center / contain no-repeat;

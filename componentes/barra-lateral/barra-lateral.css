@@ -22,7 +22,7 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #008000;
+  background: var(--na-primario);
   transition: top .28s cubic-bezier(.4,0,.2,1);
 }
 
@@ -43,13 +43,15 @@
 }
 
 .barra-lateral-modo-1 { top: 0; }
+/* El icono de la ventana elegida va encima del círculo del color principal */
+.barra-lateral-modo[aria-pressed="true"] > span { background: var(--na-sobre-primario); }
 .barra-lateral-modo-2 { top: 37px; }
 .barra-lateral-modo-3 { top: 74px; }
 
 .barra-lateral-texto-2 {
   width: 19px;
   height: 19px;
-  background: #fff;
+  background: var(--na-texto);
   mask: url(../../assets/lineas-de-calendario.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/lineas-de-calendario.svg) center / contain no-repeat;
 }
@@ -57,7 +59,7 @@
 .barra-lateral-texto-3 {
   width: 18px;
   height: 18px;
-  background: #fff;
+  background: var(--na-texto);
   mask: url(../../assets/lista-de-rectangulos.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/lista-de-rectangulos.svg) center / contain no-repeat;
 }
@@ -65,7 +67,7 @@
 .barra-lateral-texto-8 {
   width: 19px;
   height: 19px;
-  background: #fff;
+  background: var(--na-texto);
   mask: url(../../assets/diagrama.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/diagrama.svg) center / contain no-repeat;
 }
@@ -90,7 +92,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
   mask: url(../../assets/lista-de-tablas.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/lista-de-tablas.svg) center / contain no-repeat;
 }
@@ -102,7 +104,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
   mask: url(../../assets/entrada-numerica.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/entrada-numerica.svg) center / contain no-repeat;
 }
@@ -114,7 +116,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
   mask: url(../../assets/boton-de-radio.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/boton-de-radio.svg) center / contain no-repeat;
 }
@@ -126,7 +128,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
   mask: url(../../assets/rama-de-codigo.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/rama-de-codigo.svg) center / contain no-repeat;
 }
@@ -138,7 +140,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
   mask: url(../../assets/agregar-barra.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/agregar-barra.svg) center / contain no-repeat;
 }
@@ -150,7 +152,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
   mask: url(../../assets/porcentaje.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/porcentaje.svg) center / contain no-repeat;
 }
@@ -172,7 +174,7 @@
   flex: 1;
   height: 2px;
   border-radius: 1px;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
 }
 
 .barra-lateral-texto-5 {
@@ -180,7 +182,7 @@
   width: 5px;
   height: 9px;
   border-radius: 1px;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
 }
 
 .barra-lateral-calendario {
@@ -190,7 +192,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
   mask: url(../../assets/lineas-de-calendario.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/lineas-de-calendario.svg) center / contain no-repeat;
 }
@@ -202,7 +204,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
   mask: url(../../assets/reloj.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/reloj.svg) center / contain no-repeat;
 }
@@ -214,7 +216,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
   mask: url(../../assets/campana.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/campana.svg) center / contain no-repeat;
 }
@@ -226,9 +228,26 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
   mask: url(../../assets/texto.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/texto.svg) center / contain no-repeat;
+}
+
+/* Botones para añadir (entidades en Notas y Agenda, formas en Diagrama): en reposo, gris apagado; al pasar el ratón o con
+   el foco del teclado se iluminan (blanco) para que se vea cuál vas a pulsar (6.0.0.0). El icono es una máscara, así que
+   lo que cambia es su color de fondo; el separador está hecho de rayas (spans), que cambian igual. */
+.barra-lateral-caja > button {
+  outline: none;
+  transition: background-color var(--na-rapido);
+}
+.barra-lateral-caja > button > span {
+  transition: background-color var(--na-rapido);
+}
+.barra-lateral-caja > button:not(.barra-lateral-anadir-separador):hover,
+.barra-lateral-caja > button:not(.barra-lateral-anadir-separador):focus-visible,
+.barra-lateral-anadir-separador:hover > span,
+.barra-lateral-anadir-separador:focus-visible > span {
+  background: var(--na-texto);
 }
 
 /* Calculadora (abre la ventana componentes/calculadora/). Con margin-top:auto empuja abajo calculadora, carpeta y ajustes. */
@@ -240,7 +259,7 @@
   border: 0;
   cursor: pointer;
   flex: none;
-  background: #fff;
+  background: var(--na-texto);
   mask: url(../../assets/calculadora.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/calculadora.svg) center / contain no-repeat;
 }
@@ -281,7 +300,7 @@
   border: 0;
   cursor: pointer;
   flex: none;
-  background: #fff;
+  background: var(--na-texto);
   mask: url(../../assets/ajustes.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/ajustes.svg) center / contain no-repeat;
 }
@@ -294,7 +313,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
 }
 
 .barra-lateral-forma-proceso { mask: url(../../assets/forma-proceso.svg) center / contain no-repeat; -webkit-mask: url(../../assets/forma-proceso.svg) center / contain no-repeat; }

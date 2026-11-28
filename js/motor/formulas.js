@@ -163,8 +163,8 @@ function hlExpr(text) {
   while ((m = re.exec(text))) {
     if (m.index > last) out.push({ text: text.slice(last, m.index), color: '#fff' });
     if (m[1]) out.push(...pathSegs(m[1]));
-    else if (m[3]) { if (m[2]) out.push({ text: '=', color: '#fff' }); out.push({ text: m[3], color: '#008000' }); }
-    else out.push({ text: m[4], color: '#008000' });
+    else if (m[3]) { if (m[2]) out.push({ text: '=', color: '#fff' }); out.push({ text: m[3], color: 'var(--na-primario)' }); }
+    else out.push({ text: m[4], color: 'var(--na-primario)' });
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push({ text: text.slice(last), color: '#fff' });
@@ -176,11 +176,11 @@ function substSegs(text, get) {
   let last = 0, m, refs = 0;
   while ((m = re.exec(src))) {
     if (m.index > last) out.push({ text: src.slice(last, m.index).replace(/\s+/g, ' '), color: '#fff' });
-    if (m[1]) { refs++; out.push({ text: fmt(get(m[1])), color: '#008000' }); }
+    if (m[1]) { refs++; out.push({ text: fmt(get(m[1])), color: 'var(--na-primario)' }); }
     else if (m[3]) {
-      if (m[3] === 'True' || m[3] === 'False') out.push({ text: m[3], color: '#008000' });
-      else { refs++; out.push({ text: fmt(get(m[3])), color: '#008000' }); }
-    } else out.push({ text: m[4], color: '#008000' });
+      if (m[3] === 'True' || m[3] === 'False') out.push({ text: m[3], color: 'var(--na-primario)' });
+      else { refs++; out.push({ text: fmt(get(m[3])), color: 'var(--na-primario)' }); }
+    } else out.push({ text: m[4], color: 'var(--na-primario)' });
     last = m.index + m[0].length;
   }
   if (last < src.length) out.push({ text: src.slice(last).replace(/\s+/g, ' '), color: '#fff' });
@@ -188,14 +188,14 @@ function substSegs(text, get) {
   return { segs: out, show };
 }
 function hlCell(text) {
-  if (parseNum(text) !== null) return [{ text, color: '#008000' }];
+  if (parseNum(text) !== null) return [{ text, color: 'var(--na-primario)' }];
   const out = [], re = new RegExp('\\(\\[(True|False)\\]([^)]*)\\)|\\[(True|False)\\]|=([' + NAME_START + '][' + ID_CH + ']*)|(' + PATH_RX + ')', 'g');
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push({ text: text.slice(last, m.index), color: '#fff' });
     if (m[1]) { out.push({ text: '(', color: PINK }, { text: '[' + m[1] + ']', color: TOKEN }); if (m[2]) out.push({ text: m[2], color: '#fff' }); out.push({ text: ')', color: PINK }); }
     else if (m[3]) out.push({ text: m[0], color: TOKEN });
-    else if (m[4]) out.push({ text: '=', color: '#fff' }, { text: m[4], color: '#008000' });
+    else if (m[4]) out.push({ text: '=', color: '#fff' }, { text: m[4], color: 'var(--na-primario)' });
     else out.push(...pathSegs(m[5]));
     last = m.index + m[0].length;
   }
@@ -236,7 +236,7 @@ function outVal(src, get) {
 function hlOut(text, get) {
   const v = outVal(text, get); if (!v || v.t !== 'text') return hlExpr(text);
   const has = get.has || (() => true), out = [], re = new RegExp('(' + PATH_RX + ')|=([' + NAME_START + '][' + ID_CH + ']*)', 'g'); let last = 0, m;
-  while ((m = re.exec(text))) { const k = m[1] || m[2]; if (!has(k)) continue; if (m.index > last) out.push({ text: text.slice(last, m.index), color: '#fff' }); if (m[1]) out.push(...pathSegs(m[1])); else out.push({ text: '=', color: '#fff' }, { text: m[2], color: '#008000' }); last = m.index + m[0].length; }
+  while ((m = re.exec(text))) { const k = m[1] || m[2]; if (!has(k)) continue; if (m.index > last) out.push({ text: text.slice(last, m.index), color: '#fff' }); if (m[1]) out.push(...pathSegs(m[1])); else out.push({ text: '=', color: '#fff' }, { text: m[2], color: 'var(--na-primario)' }); last = m.index + m[0].length; }
   if (last < text.length) out.push({ text: text.slice(last), color: '#fff' });
   return out;
 }

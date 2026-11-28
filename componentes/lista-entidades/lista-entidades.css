@@ -1,5 +1,5 @@
 /* Componente "lista-entidades": panel con la lista de entidades, a la izquierda del texto MKD (solo en Notas).
-   Mismo fondo y esquinas que el panel de texto (#1c1c1c, 7px) y la misma barra de 31px arriba. */
+   Mismo fondo y esquinas que el panel de texto (var(--na-superficie-honda), 7px) y la misma barra de 31px arriba. */
 
 .lista-entidades-panel {
   flex: none;
@@ -8,7 +8,7 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 7px;
   overflow: hidden;
 }
@@ -20,18 +20,18 @@
   gap: 8px;
   height: 31px;
   padding: 0 8px 0 14px;
-  border-bottom: 1px solid #2a2a2a;
+  border-bottom: 1px solid var(--na-superficie-baja);
 }
 .lista-entidades-titulo {
   font-size: 13px;
   font-weight: 600;
-  color: #e6e6e6;
+  color: var(--na-texto-claro);
 }
 .lista-entidades-cuenta {
   flex: 1;
   min-width: 0;
   font-size: 12px;
-  color: #7a7a7a;
+  color: var(--na-icono);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -63,13 +63,13 @@
   height: 2px;
   margin: -1px 0 0 -6px;
   border-radius: 1px;
-  background: #7a7a7a;
+  background: var(--na-icono);
 }
 .lista-entidades-x-1 { transform: rotate(45deg); }
 .lista-entidades-x-2 { transform: rotate(-45deg); }
 .lista-entidades-cerrar:hover .lista-entidades-x,
 .lista-entidades-borrar:hover .lista-entidades-x {
-  background: #fff !important;
+  background: var(--na-texto) !important;
 }
 
 /* Filtros: funcionan como interruptores y se pueden activar varios a la vez */
@@ -85,8 +85,8 @@
   padding: 0 4px;
   border: 0;
   border-radius: 7px;
-  background: #2a2a2a;
-  color: #a6a6a6;
+  background: var(--na-superficie-baja);
+  color: var(--na-texto-2);
   font: inherit;
   font-size: 12.5px;
   font-weight: 500;
@@ -98,15 +98,15 @@
   transition: background-color .15s, color .15s;
 }
 .lista-entidades-filtro:hover {
-  color: #fff !important;
+  color: var(--na-texto) !important;
 }
 .lista-entidades-filtro:focus-visible {
-  box-shadow: 0 0 0 2px #6a6a6a;
+  box-shadow: 0 0 0 2px var(--na-texto-4);
 }
 .lista-entidades-filtro-on,
 .lista-entidades-filtro-on:hover {
-  background: #008000 !important;
-  color: #fff !important;
+  background: var(--na-primario) !important;
+  color: var(--na-sobre-primario) !important;
 }
 
 /* Buscador (como el del texto) */
@@ -125,7 +125,7 @@
   flex: none;
   width: 13px;
   height: 13px;
-  background: #7a7a7a;
+  background: var(--na-icono);
   mask: url(../../assets/buscar.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/buscar.svg) center / contain no-repeat;
 }
@@ -137,15 +137,15 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: #fff;
+  color: var(--na-texto);
   font: inherit;
   font-size: 13px;
-  caret-color: #1fe85c;
+  caret-color: var(--na-primario-vivo);
   user-select: text;
   -webkit-user-select: text;
 }
 .lista-entidades-buscar-campo::placeholder {
-  color: #7a7a7a;
+  color: var(--na-icono);
 }
 
 /* Opciones al navegar con / (títulos u hojas) */
@@ -166,7 +166,7 @@
   font-weight: 600;
   letter-spacing: .05em;
   text-transform: uppercase;
-  color: #3fa63f;
+  color: var(--na-primario-suave);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -188,7 +188,7 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #e6e6e6;
+  color: var(--na-texto-claro);
   font: inherit;
   font-size: 13px;
   line-height: 18px;
@@ -208,19 +208,19 @@
 .lista-entidades-opcion-sub {
   flex: none;
   font-size: 11.5px;
-  color: #7a7a7a;
+  color: var(--na-icono);
 }
 .lista-entidades-opcion-vacio {
   padding: 4px 8px 6px;
   font-size: 12.5px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
 }
 
 .lista-entidades-ambito {
   flex: none;
   padding: 9px 14px 6px;
   font-size: 11.5px;
-  color: #7a7a7a;
+  color: var(--na-icono);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -255,8 +255,8 @@
   flex: none;
   padding: 1px 7px;
   border-radius: 999px;
-  background: #2a2a2a;
-  color: #a6a6a6;
+  background: var(--na-superficie-baja);
+  color: var(--na-texto-2);
   font-size: 10.5px;
   font-weight: 600;
   line-height: 16px;
@@ -265,13 +265,13 @@
   min-width: 0;
   font-size: 12.5px;
   font-weight: 600;
-  color: #cfcfcf;
+  color: var(--na-texto-suave);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .lista-entidades-hoja-actual .lista-entidades-hoja-donde {
-  color: #3fa63f;
+  color: var(--na-primario-suave);
 }
 
 /* Tarjeta de cada entidad */
@@ -306,13 +306,13 @@
   font-size: 13.5px;
   font-weight: 600;
   line-height: 18px;
-  color: #fff;
+  color: var(--na-texto);
 }
 .lista-entidades-tipo {
   flex: none;
   width: 12px;
   height: 12px;
-  background: #008000;
+  background: var(--na-primario);
 }
 .lista-entidades-nombre-txt {
   min-width: 0;
@@ -323,7 +323,7 @@
 .lista-entidades-desc {
   font-size: 12px;
   line-height: 16px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -335,7 +335,7 @@
   margin-top: 2px;
   padding: 1px 7px;
   border-radius: 5px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   color: #cc55cc;
   font-size: 12.5px;
   line-height: 18px;
@@ -366,7 +366,7 @@
   transition: background-color .15s;
 }
 .lista-entidades-copiar:hover .lista-entidades-copiar-icono {
-  background: #fff !important;
+  background: var(--na-texto) !important;
 }
 
 /* Menú de copiar: se abre dentro de la tarjeta, debajo de sus datos */
@@ -377,7 +377,7 @@
   margin-right: 4px;
   padding: 3px;
   border-radius: 7px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
 }
 .lista-entidades-menu-opcion {
   display: flex;
@@ -388,13 +388,13 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #fff;
+  color: var(--na-texto);
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 .lista-entidades-menu-opcion:hover {
-  background: #2a2a2a !important;
+  background: var(--na-superficie-baja) !important;
 }
 .lista-entidades-menu-nombre {
   font-size: 13px;
@@ -403,7 +403,7 @@
 .lista-entidades-menu-sub {
   font-size: 11.5px;
   line-height: 15px;
-  color: #3fa63f;
+  color: var(--na-primario-suave);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -414,7 +414,7 @@
   padding: 10px 6px 0;
   font-size: 12.5px;
   line-height: 18px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
   text-wrap: pretty;
 }
 .lista-entidades-aviso-caja {

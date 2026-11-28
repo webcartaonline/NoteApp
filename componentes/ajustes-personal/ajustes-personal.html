@@ -1,0 +1,67 @@
+<!-- Componente "ajustes-personal" de NoteApp. Contenido del menú Personalización de la página de Ajustes:
+     · Color principal: los colores preparados, «Personalizado» (cualquier color) y su código (#rrggbb), una vista
+       previa con las piezas que usan el color y el botón para volver al verde.
+     Reutiliza los estilos de ajustes-sinc (títulos, etiquetas, campo, botones, pie); los suyos están en ajustes-personal.css.
+     Los valores {{ }} vienen de perVals() (js/app/ajustes-personal.js). -->
+<x-dc>
+  <sc-if value="{{ perEsColor }}" hint-placeholder-val="{{ true }}">
+    <div class="ajustes-sinc ajustes-personal">
+      <div class="ajustes-sinc-cabeza">
+        <span class="ajustes-sinc-titulo">Color principal</span>
+        <span class="ajustes-sinc-intro">Es el color de lo que está «vivo» en NoteApp: los valores calculados, lo activo o elegido, los enlaces y los botones principales. Elige uno y se aplica al momento en toda la app.</span>
+      </div>
+
+      <!-- Colores: los preparados y, al final, «Personalizado» (abre el selector de color del sistema) -->
+      <div class="ajustes-personal-bloque">
+        <span class="ajustes-sinc-etiqueta">Colores</span>
+        <div role="radiogroup" aria-label="Color principal" class="ajustes-personal-colores">
+          <sc-for list="{{ perColores }}" as="c" hint-placeholder-count="8">
+            <button role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}" title="{{ c.titulo }}" class="ajustes-personal-color {{ c.cls }}">
+              <span class="ajustes-personal-muestra" style="background:{{ c.hex }};"><span class="ajustes-personal-marca"></span></span>
+              <span class="ajustes-personal-nombre">{{ c.nombre }}</span>
+            </button>
+          </sc-for>
+          <label title="{{ perPropioTitulo }}" class="ajustes-personal-color ajustes-personal-propio {{ perPropioCls }}">
+            <span class="ajustes-personal-muestra" style="background:{{ perPropioFondo }};"><span class="ajustes-personal-marca"></span><span class="ajustes-personal-mas"></span></span>
+            <span class="ajustes-personal-nombre">Personalizado</span>
+            <input type="color" value="{{ perPropioHex }}" onChange="{{ perPropioCambia }}" aria-label="Personalizado: elegir cualquier color" class="ajustes-personal-selector">
+          </label>
+        </div>
+      </div>
+
+      <!-- Código del color: para escribirlo a mano (por ejemplo, el de tu marca) -->
+      <div class="ajustes-personal-codigo">
+        <span class="ajustes-personal-codigo-muestra" style="background:{{ perHex }};"></span>
+        <input value="{{ perCodigo }}" onChange="{{ perCodigoCambia }}" onKeyDown="{{ perCodigoTecla }}" onBlur="{{ perCodigoSale }}" spellCheck="false" maxLength="7" placeholder="#008000" aria-label="Código del color principal" class="ajustes-sinc-campo ajustes-personal-campo">
+        <span class="ajustes-personal-codigo-texto">{{ perCodigoTexto }}</span>
+      </div>
+      <sc-if value="{{ perHayAviso }}" hint-placeholder-val="{{ false }}">
+        <span class="ajustes-sinc-pie ajustes-sinc-pie-aviso ajustes-personal-aviso">{{ perAviso }}</span>
+      </sc-if>
+
+      <!-- Vista previa: piezas de la app que usan el color principal (se ven con el color elegido) -->
+      <div class="ajustes-personal-bloque">
+        <span class="ajustes-sinc-etiqueta">Así se ve</span>
+        <div aria-hidden="true" class="ajustes-personal-vista">
+          <div class="ajustes-personal-pestanas"><span class="ajustes-personal-pestana ajustes-personal-pestana-on">Compra</span><span class="ajustes-personal-pestana">Gastos</span></div>
+          <div class="ajustes-personal-fila"><span class="ajustes-personal-fila-txt">Precio total</span><span class="ajustes-personal-pozo">50 €</span></div>
+          <div class="ajustes-personal-fila ajustes-personal-fila-on"><span class="ajustes-personal-fila-txt">Pagado</span><span class="ajustes-personal-pozo"><span class="ajustes-personal-sw"><span class="ajustes-personal-sw-bola"></span></span></span></div>
+          <div class="ajustes-personal-linea">
+            <span class="ajustes-personal-casilla"><span class="ajustes-personal-casilla-marca"></span></span><span>Tarea hecha</span>
+            <span class="ajustes-personal-chip">Nuevo</span>
+            <span class="ajustes-personal-enlace">Un enlace</span>
+          </div>
+          <div class="ajustes-personal-linea">
+            <span class="ajustes-personal-segmentos"><span class="ajustes-personal-segmento ajustes-personal-segmento-on">Días</span><span class="ajustes-personal-segmento">Horas</span></span>
+            <span class="ajustes-personal-boton">Guardar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ajustes-personal-acciones">
+        <button onClick="{{ perVolver }}" disabled="{{ perEsBase }}" class="ajustes-sinc-boton">Volver al verde</button>
+      </div>
+      <span class="ajustes-sinc-pie">{{ perAlcance }} El icono de NoteApp sigue siendo verde. Los colores que eliges tú a mano (formas y tablas del Diagrama) y el rojo de borrar no cambian.</span>
+    </div>
+  </sc-if>
+</x-dc>

@@ -1,0 +1,189 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════
+   NoteApp · Sistema de diseño (versión 5.3.2.0, 27/11/2026 · color principal elegible desde la 6.0.0.0, 28/11/2026)
+   «Tokens»: los valores de diseño con nombre (colores, letras, espacios, esquinas, sombras y
+   movimiento). Todos los componentes los usan con var(--na-…), así el aspecto se cambia aquí, en un
+   solo sitio (esto es lo que usará la Personalización: cambiar estos valores).
+   Guía completa (qué token usar en cada caso y cómo es cada componente): DISENO.md
+
+   Dos niveles, como en Material Design:
+   1. PALETA  (--na-neutro-*, --na-verde-*, …): los colores en bruto, ordenados de oscuro a claro.
+      No los uses directamente en un componente.
+   2. PAPELES (--na-fondo, --na-superficie, --na-texto, --na-primario…): para qué sirve cada color.
+      Los componentes usan SIEMPRE los papeles. Cambiar un papel cambia toda la app a la vez.
+
+   COLOR PRINCIPAL (Ajustes › Personalización, 6.0.0.0): los valores de aquí son los del verde de siempre.
+   Si se elige otro color, js/motor/colores.js calcula los papeles del color principal (--na-primario,
+   --na-primario-hover, --na-boton-primario, --na-pozo-primario…, ver NA_TONOS) y los pone encima, en el
+   style de <html>. La PALETA no se toca: los --na-verde-* siguen siendo verdes (sirven para lo que debe ser
+   verde siempre, como el tipo «visual» de las novedades). Los papeles que son el color principal transparente
+   (--na-contenedor-primario, --na-seleccion) se escriben con color-mix(), así cambian solos.
+   ═══════════════════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 1. PALETA ─────────────────────────────────────────────────────────────────────────── */
+  /* Neutros (el número es lo claro que es: 0 = negro, 100 = blanco) */
+  --na-neutro-0:   #000;
+  --na-neutro-10:  #1c1c1c;
+  --na-neutro-12:  #222;
+  --na-neutro-15:  #2a2a2a;
+  --na-neutro-20:  #333;
+  --na-neutro-25:  #3a3a3a;
+  --na-neutro-30:  #4a4a4a;
+  --na-neutro-40:  #5a5a5a;
+  --na-neutro-45:  #6a6a6a;
+  --na-neutro-50:  #7a7a7a;
+  --na-neutro-55:  #8a8a8a;
+  --na-neutro-65:  #a6a6a6;
+  --na-neutro-80:  #cfcfcf;
+  --na-neutro-90:  #e6e6e6;
+  --na-neutro-100: #fff;
+
+  /* Verdes (el color de NoteApp) */
+  --na-verde-30:   #2f6f2f;   /* fondo de botón principal */
+  --na-verde-35:   #367d36;   /* fondo de botón principal al pasar el ratón */
+  --na-verde-40:   #008000;   /* el verde de siempre (color principal de serie: NA_COLOR_BASE en colores.js) */
+  --na-verde-45:   #00a000;
+  --na-verde-50:   #1a9a1a;   /* casillas [True]/[False] escritas en fórmulas y MKD */
+  --na-verde-55:   #3fa63f;
+  --na-verde-60:   #3fb950;
+  --na-verde-65:   #5cc45c;
+  --na-verde-80:   #8fd18f;   /* verde muy claro: fórmula con números de la calculadora */
+  --na-verde-vivo: #1fe85c;   /* cursor de escritura, foco, avisos de «nuevo» */
+  --na-verde-oscuro: #1d2a1d;
+  --na-verde-noche:  #2b3c2b;
+
+  /* Rojos y naranjas */
+  --na-rojo-30: #8c3a3a;
+  --na-rojo-35: #994040;
+  --na-rojo-50: #c25b5b;
+  --na-rojo-60: #e5534b;
+  --na-naranja-50: #d08a00;
+  --na-naranja-60: #e3a33b;
+  --na-azul-60:    #58a6ff;
+
+  /* ── 2. PAPELES (úsalos en los componentes) ────────────────────────────────────────────── */
+  /* Superficies: de más honda (más oscura) a más alta (más clara) */
+  --na-fondo:             var(--na-neutro-0);    /* fondo de la página, detrás de todo */
+  --na-superficie-honda:  var(--na-neutro-10);   /* pozos: valores, campos para escribir, menús, ventanas */
+  --na-superficie-baja:   var(--na-neutro-15);   /* zonas hundidas: texto MKD, filas de las entidades */
+  --na-superficie:        var(--na-neutro-20);   /* el recuadro gris principal */
+  --na-superficie-alta:   var(--na-neutro-25);   /* algo encima del recuadro: botón al pasar el ratón */
+  --na-tarjeta:           var(--na-neutro-15);   /* tarjeta de una entidad en la vista sucia */
+  --na-tarjeta-fila:      var(--na-neutro-12);   /* filas dentro de la tarjeta (un tono más hondas) */
+
+  /* Bordes y líneas */
+  --na-borde:        var(--na-neutro-25);
+  --na-borde-fuerte: var(--na-neutro-30);
+  --na-barra:        #555;                       /* barras de desplazamiento */
+  --na-barra-hover:  var(--na-neutro-45);
+
+  /* Texto e iconos (de más a menos importante) */
+  --na-texto:         var(--na-neutro-100);  /* texto principal e iconos activos */
+  --na-texto-claro:   var(--na-neutro-90);
+  --na-texto-suave:   var(--na-neutro-80);
+  --na-texto-2:       var(--na-neutro-65);   /* texto secundario, iconos al pasar el ratón */
+  --na-texto-3:       var(--na-neutro-55);   /* pistas, etiquetas pequeñas */
+  --na-icono:         var(--na-neutro-50);   /* iconos en reposo */
+  --na-texto-4:       var(--na-neutro-45);
+  --na-desactivado:   var(--na-neutro-40);   /* apagado / no disponible */
+
+  /* Color principal (acento). Se puede cambiar en Ajustes › Personalización: entonces js/motor/colores.js
+     pone encima otros valores para estos papeles (los mismos nombres; los componentes no cambian). */
+  --na-primario:            var(--na-verde-40);   /* valores, activo, seleccionado, enlaces */
+  --na-primario-hover:      var(--na-verde-45);
+  --na-primario-vivo:       var(--na-verde-vivo); /* cursor, foco, «nuevo» */
+  --na-primario-suave:      var(--na-verde-55);   /* textos verdes sobre fondos oscuros */
+  --na-primario-suave-hover:var(--na-verde-65);   /* un texto suave al pasar el ratón */
+  --na-primario-texto:      var(--na-verde-60);
+  --na-primario-claro:      var(--na-verde-80);   /* texto verde muy claro (fórmulas de la calculadora) */
+  --na-primario-casilla:    var(--na-verde-50);   /* [True]/[False] escritos en fórmulas y en el MKD */
+  --na-sobre-primario:      var(--na-neutro-100); /* texto sobre un fondo verde */
+  --na-boton-primario:      var(--na-verde-30);
+  --na-boton-primario-hover:var(--na-verde-35);
+  --na-contenedor-primario: color-mix(in srgb, var(--na-primario) 18%, transparent); /* fondo verde muy suave: chips, marcas */
+  --na-contenedor-primario-fuerte: var(--na-verde-noche);
+  --na-pozo-primario:       var(--na-verde-oscuro);
+  /* Para otra transparencia del color principal en un componente:
+     color-mix(in srgb, var(--na-primario) 20%, transparent)   (en JS: naMezcla('--na-primario', 20)) */
+
+  /* Tipos de novedad (Ajustes › Actualizaciones). Son colores fijos: no cambian con el color principal,
+     para que los tres tipos se sigan distinguiendo con cualquier color. */
+  --na-novedad-visual:      var(--na-verde-60);
+  --na-novedad-estructural: var(--na-azul-60);
+  --na-novedad-correccion:  var(--na-naranja-60);
+
+  /* Estados */
+  --na-error:          var(--na-rojo-50);
+  --na-peligro:        var(--na-rojo-30);   /* botón «Eliminar» */
+  --na-peligro-hover:  var(--na-rojo-35);
+  --na-ortografia:     var(--na-rojo-60);
+  --na-aviso:          var(--na-naranja-50);
+
+  /* Capas de estado (Material): se ponen ENCIMA de un fondo para indicar hover / pulsado */
+  --na-capa-hover:   rgba(255,255,255,.06);
+  --na-capa-pulsado: rgba(255,255,255,.10);
+  --na-velo:         rgba(0,0,0,.4);        /* fondo oscurecido detrás de una ventana */
+  --na-seleccion:    color-mix(in srgb, var(--na-primario) 45%, transparent); /* texto seleccionado */
+
+  /* ── Letras ────────────────────────────────────────────────────────────────────────────── */
+  --na-fuente: 'Google Sans','Product Sans',Figtree,system-ui,sans-serif;
+  --na-fuente-codigo: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --na-letra-xs:  12px;   /* pistas diminutas, unidades */
+  --na-letra-s:   13px;   /* etiquetas, botones pequeños, menús de la barra */
+  --na-letra-m:   14px;   /* menús, texto secundario */
+  --na-letra-base:15px;   /* texto de los controles */
+  --na-letra-l:   16px;   /* texto principal, nombres de entidad */
+  --na-letra-xl:  20px;   /* títulos de sección */
+  --na-letra-2xl: 24px;   /* títulos de página */
+  --na-peso-normal: 400;
+  --na-peso-medio:  500;
+  --na-peso-fuerte: 600;
+  --na-peso-titulo: 700;
+
+  /* ── Espacios (de 4 en 4, con 2 y 6 para ajustes finos) ──────────────────────────────── */
+  --na-esp-1:  2px;
+  --na-esp-2:  4px;
+  --na-esp-3:  6px;
+  --na-esp-4:  8px;
+  --na-esp-5:  12px;
+  --na-esp-6:  16px;
+  --na-esp-7:  20px;
+  --na-esp-8:  24px;
+  --na-esp-9:  32px;
+  --na-esp-10: 40px;
+
+  /* ── Esquinas ──────────────────────────────────────────────────────────────────────────── */
+  --na-radio-xs:  4px;    /* chips pequeños, marcas */
+  --na-radio-s:   5px;    /* opciones de un menú */
+  --na-radio-m:   7px;    /* campos, filas, botones */
+  --na-radio-l:   10px;   /* tarjetas, paneles flotantes */
+  --na-radio-xl:  14px;   /* bloques grandes dentro de una ventana */
+  --na-radio-ventana: 18px; /* ventanas emergentes (confirmar, novedades, calculadora) */
+  --na-radio-total: 999px;/* pastillas e interruptores */
+
+  /* ── Alturas de los controles ──────────────────────────────────────────────────────────── */
+  --na-alto-control-s: 28px;
+  --na-alto-control:   37px;  /* filas de las entidades, campos */
+  --na-alto-cabecera:  40px;  /* cabecera de una tarjeta */
+  --na-icono-tam:      16px;
+
+  /* ── Sombras (elevación) ───────────────────────────────────────────────────────────────── */
+  --na-sombra-1: 0 8px 24px rgba(0,0,0,.5);                              /* menús */
+  --na-sombra-2: 0 12px 32px rgba(0,0,0,.5);                             /* paneles flotantes */
+  --na-sombra-3: 0 18px 50px rgba(0,0,0,.6), inset 0 0 0 1px #2e2e2e;    /* ventanas */
+  --na-anillo-foco: 0 0 0 2px var(--na-superficie-honda), 0 0 0 4px var(--na-texto-4);
+
+  /* ── Movimiento ────────────────────────────────────────────────────────────────────────── */
+  --na-rapido: .15s;
+  --na-medio:  .25s;
+  --na-curva:  cubic-bezier(.4,0,.2,1);
+}
+
+/* Tarjeta de una entidad en la vista sucia (componentes/entidades). Dentro de ella, las filas y los pozos
+   cambian a estos tonos (la tarjeta redefine --na-superficie-baja y --na-superficie-honda). */
+:root {
+  --na-tarjeta-borde:      var(--na-neutro-25);
+  --na-tarjeta-pozo:       #191919;
+  --na-tarjeta-primario:      #263526;   /* fila de algo activo dentro de la tarjeta (antes --na-tarjeta-verde) */
+  --na-tarjeta-pozo-primario: #1a251a;   /* su pozo (antes --na-tarjeta-pozo-verde) */
+}

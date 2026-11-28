@@ -7,7 +7,7 @@
   margin-top: 5px;
   overflow: hidden;
   border-radius: 8px;
-  background-color: #1c1c1c;
+  background-color: var(--na-superficie-honda);
   background-image: radial-gradient(circle, #343434 1.1px, transparent 1.3px);
   touch-action: none;
   user-select: none;
@@ -26,17 +26,17 @@
 
 .diagrama-nodo {
   position: absolute;
-  color: #fff;
+  color: var(--na-texto);
 }
 
 .diagrama-nodo[data-sel="1"] {
-  outline: 1.5px solid #00a000;
+  outline: 1.5px solid var(--na-primario-hover);
   outline-offset: 5px;
   border-radius: 4px;
 }
 
 .diagrama-nodo[data-hl="1"] {
-  outline: 2px dashed #00a000;
+  outline: 2px dashed var(--na-primario-hover);
   outline-offset: 5px;
   border-radius: 4px;
 }
@@ -81,8 +81,8 @@
   height: 12px;
   margin: -6px 0 0 -6px;
   border-radius: 50%;
-  background: #1c1c1c;
-  border: 2px solid #00a000;
+  background: var(--na-superficie-honda);
+  border: 2px solid var(--na-primario-hover);
   cursor: crosshair;
   opacity: 0;
   transition: opacity .12s, transform .12s;
@@ -95,7 +95,7 @@
 
 .diagrama-punto:hover {
   transform: scale(1.35);
-  background: #00a000 !important;
+  background: var(--na-primario-hover) !important;
 }
 
 .diagrama-punto-n { left: 50%; top: 0; }
@@ -111,8 +111,8 @@
   width: 14px;
   height: 14px;
   border-radius: 3px;
-  background: #00a000;
-  border: 2px solid #1c1c1c;
+  background: var(--na-primario-hover);
+  border: 2px solid var(--na-superficie-honda);
   cursor: nwse-resize;
 }
 
@@ -134,14 +134,19 @@
   pointer-events: stroke;
 }
 
+/* Raya discontinua mientras se arrastra para conectar dos formas */
+.diagrama-enlace-nuevo {
+  stroke: var(--na-primario-hover);
+}
+
 .diagrama-etiqueta {
   position: absolute;
   z-index: 1;
   transform: translate(-50%,-50%);
   padding: 3px 9px;
-  border: 1px solid #4a4a4a;
+  border: 1px solid var(--na-borde-fuerte);
   border-radius: 7px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   color: #e0e0e0;
   font-size: 14px;
   line-height: 18px;
@@ -164,7 +169,7 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: #fff;
+  color: var(--na-texto);
   font: inherit;
 }
 
@@ -186,7 +191,7 @@
   width: 42px;
   height: 42px;
   margin-bottom: 8px;
-  background: #3a3a3a;
+  background: var(--na-borde);
   mask: url(../../assets/diagrama.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/diagrama.svg) center / contain no-repeat;
 }
@@ -195,19 +200,19 @@
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
 }
 
 .diagrama-vacio-texto-2 {
   margin: 0;
   font-size: 14px;
-  color: #6a6a6a;
+  color: var(--na-texto-4);
 }
 
 .diagrama-recuadro {
   position: absolute;
-  border: 1px dashed #00a000;
-  background: rgba(0,160,0,.08);
+  border: 1px dashed var(--na-primario-hover);
+  background: color-mix(in srgb, var(--na-primario-hover) 8%, transparent);
   pointer-events: none;
 }
 
@@ -220,9 +225,9 @@
   align-items: center;
   gap: 6px;
   padding: 6px 8px;
-  background: #2a2a2a;
+  background: var(--na-superficie-baja);
   border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  box-shadow: var(--na-sombra-1);
   white-space: nowrap;
 }
 
@@ -254,7 +259,7 @@
 }
 
 .diagrama-barra-forma:hover {
-  background: #fff !important;
+  background: var(--na-texto) !important;
 }
 
 .diagrama-forma-proceso { mask: url(../../assets/forma-proceso.svg) center / contain no-repeat; -webkit-mask: url(../../assets/forma-proceso.svg) center / contain no-repeat; }
@@ -277,18 +282,18 @@
 }
 
 .diagrama-boton:hover {
-  background: #3a3a3a !important;
+  background: var(--na-borde) !important;
 }
 
 .diagrama-boton::after {
   content: '';
   position: absolute;
   inset: 5px;
-  background: #a6a6a6;
+  background: var(--na-texto-2);
 }
 
 .diagrama-boton:hover::after {
-  background: #fff;
+  background: var(--na-texto);
 }
 
 .diagrama-boton-texto::after { mask: url(../../assets/texto.svg) center / contain no-repeat; -webkit-mask: url(../../assets/texto.svg) center / contain no-repeat; }
@@ -303,18 +308,18 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #a6a6a6;
+  color: var(--na-texto-2);
   font: 700 18px/1 Figtree, system-ui, sans-serif;
   cursor: pointer;
 }
 
 .diagrama-boton-mencion:hover {
-  background: #3a3a3a !important;
-  color: #fff !important;
+  background: var(--na-borde) !important;
+  color: var(--na-texto) !important;
 }
 
 .diagrama-boton-mencion[aria-pressed="true"] {
-  color: #00a000;
+  color: var(--na-primario-hover);
 }
 
 .diagrama-boton-texto-2 {
@@ -322,7 +327,7 @@
   padding: 0 9px;
   border: 0;
   border-radius: 6px;
-  background: #333;
+  background: var(--na-superficie);
   color: #d0d0d0;
   font: 500 13px Figtree, system-ui, sans-serif;
   cursor: pointer;
@@ -330,7 +335,7 @@
 
 .diagrama-boton-texto-2:hover {
   background: #444 !important;
-  color: #fff !important;
+  color: var(--na-texto) !important;
 }
 
 .diagrama-boton-flecha {
@@ -349,7 +354,7 @@
   display: flex;
   flex-direction: column;
   padding: 10px;
-  background: #2a2a2a;
+  background: var(--na-superficie-baja);
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0,0,0,.55);
 }
@@ -374,15 +379,15 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #a6a6a6;
+  color: var(--na-texto-2);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
 }
 
 .diagrama-menciones-cerrar:hover {
-  background: #3a3a3a !important;
-  color: #fff !important;
+  background: var(--na-borde) !important;
+  color: var(--na-texto) !important;
 }
 
 .diagrama-menciones-buscar {
@@ -392,13 +397,13 @@
   border: 1px solid #444;
   border-radius: 8px;
   outline: none;
-  background: #1c1c1c;
-  color: #fff;
+  background: var(--na-superficie-honda);
+  color: var(--na-texto);
   font: 14px Figtree, system-ui, sans-serif;
 }
 
 .diagrama-menciones-buscar:focus {
-  border-color: #008000;
+  border-color: var(--na-primario);
 }
 
 .diagrama-menciones-lista {
@@ -413,7 +418,7 @@
 .diagrama-menciones-nada {
   margin: 10px 4px;
   font-size: 13px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
 }
 
 .diagrama-menciones-item {
@@ -425,7 +430,7 @@
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: #fff;
+  color: var(--na-texto);
   text-align: left;
   cursor: pointer;
   font-family: Figtree, system-ui, sans-serif;
@@ -437,7 +442,7 @@
 
 .diagrama-menciones-donde {
   font-size: 11px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -451,7 +456,7 @@
 }
 
 .diagrama-menciones-nombre {
-  color: #00a000;
+  color: var(--na-primario-hover);
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -459,7 +464,7 @@
 }
 
 .diagrama-menciones-valor {
-  color: #a6a6a6;
+  color: var(--na-texto-2);
   flex: none;
   max-width: 45%;
   overflow: hidden;
@@ -477,7 +482,7 @@
   align-items: center;
   gap: 2px;
   padding: 3px;
-  background: #2a2a2a;
+  background: var(--na-superficie-baja);
   border-radius: 9px;
   box-shadow: 0 6px 18px rgba(0,0,0,.4);
 }
@@ -510,8 +515,8 @@
 .diagrama-zoom-boton:hover,
 .diagrama-zoom-texto:hover,
 .diagrama-zoom-ajustar:hover {
-  background: #3a3a3a !important;
-  color: #fff !important;
+  background: var(--na-borde) !important;
+  color: var(--na-texto) !important;
 }
 
 /* ===== Tablas (diagramas entidad-relación) =====
@@ -547,7 +552,7 @@
   overflow-wrap: anywhere;
 }
 .diagrama-tabla-sub {
-  font-family: 'Google Sans','Product Sans',Figtree,system-ui,sans-serif;
+  font-family: var(--na-fuente);
   font-size: 12.5px;
   line-height: 16px;
   overflow-wrap: anywhere;
@@ -575,7 +580,7 @@
   width: 56px;
   height: 26px;
   color: #b0b0b0;
-  font-family: 'Google Sans','Product Sans',Figtree,system-ui,sans-serif;
+  font-family: var(--na-fuente);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .03em;
@@ -583,7 +588,7 @@
 }
 /* Trozos entre *asteriscos* del nombre de un campo o de sus valores (dgMarks en formas.js) */
 .diagrama-tabla-marca {
-  color: #3fb950;
+  color: var(--na-primario-texto);
 }
 .diagrama-tabla-dato {
   flex: 1;
@@ -596,13 +601,13 @@
   padding: 3px 0;
   font-size: 14px;
   line-height: 20px;
-  color: #e6e6e6;
+  color: var(--na-texto-claro);
   overflow-wrap: anywhere;
 }
 .diagrama-tabla-nota {
   margin-top: -3px;
   padding-bottom: 3px;
-  font-family: 'Google Sans','Product Sans',Figtree,system-ui,sans-serif;
+  font-family: var(--na-fuente);
   font-size: 11px;
   line-height: 16px;
   color: #9a9a9a;
@@ -623,17 +628,17 @@
   border-radius: 5px;
   outline: none;
   background: rgba(0,0,0,.28);
-  color: #fff;
+  color: var(--na-texto);
   font: inherit;
-  caret-color: #1fe85c;
+  caret-color: var(--na-primario-vivo);
   user-select: text;
   -webkit-user-select: text;
 }
 .diagrama-tabla-campo:focus {
-  box-shadow: inset 0 0 0 1.5px #00a000;
+  box-shadow: inset 0 0 0 1.5px var(--na-primario-hover);
 }
 .diagrama-tabla-campo::placeholder {
-  color: #7a7a7a;
+  color: var(--na-icono);
 }
 .diagrama-tabla:has(.diagrama-tabla-campo-nombre) .diagrama-tabla-cabeza {
   height: auto;
@@ -652,7 +657,7 @@
   padding-top: 2px;
   padding-bottom: 2px;
   line-height: 17px;
-  font-family: 'Google Sans','Product Sans',Figtree,system-ui,sans-serif;
+  font-family: var(--na-fuente);
   font-size: 12.5px;
   background: rgba(0,0,0,.16);
 }
@@ -675,7 +680,7 @@
   padding: 0 7px;
   border: 0;
   border-radius: 5px;
-  background: #2a2a2a;
+  background: var(--na-superficie-baja);
   cursor: pointer;
 }
 .diagrama-tabla-clave-boton:hover {
@@ -684,7 +689,7 @@
 /* Campo sin clave todavía (solo mientras se edita): se ve apagado */
 .diagrama-tabla-clave-boton[data-vacia="true"] {
   font-weight: 500;
-  color: #6a6a6a;
+  color: var(--na-texto-4);
 }
 .diagrama-tabla-campo-dato {
   flex: 1 1 0;
@@ -696,9 +701,9 @@
   flex: 1.3 1 0; /* los valores suelen ser lo más largo: un poco más de sitio */
   min-height: 24px;
   line-height: 18px;
-  font-family: 'Google Sans','Product Sans',Figtree,system-ui,sans-serif;
+  font-family: var(--na-fuente);
   font-size: 12px;
-  color: #cfcfcf;
+  color: var(--na-texto-suave);
 }
 .diagrama-tabla-mini {
   flex: none;
@@ -715,10 +720,10 @@
   content: '';
   position: absolute;
   inset: 7px 4px;
-  background: #7a7a7a;
+  background: var(--na-icono);
 }
 .diagrama-tabla-mini:hover::after {
-  background: #fff;
+  background: var(--na-texto);
 }
 .diagrama-tabla-mini:disabled {
   opacity: .25;
@@ -737,13 +742,13 @@
   border: 0;
   border-radius: 6px;
   background: #242424;
-  color: #a6a6a6;
+  color: var(--na-texto-2);
   font: 500 12.5px 'Google Sans','Product Sans',Figtree,system-ui,sans-serif;
   cursor: pointer;
 }
 .diagrama-tabla-anadir:hover {
   background: #303030 !important;
-  color: #fff !important;
+  color: var(--na-texto) !important;
 }
 
 /* «1» y «N» en los extremos de una relación */
@@ -775,8 +780,8 @@
   flex: none;
 }
 .diagrama-tabla-clave-boton[data-abierto="true"] {
-  background: #008000 !important;
-  color: #fff;
+  background: var(--na-primario) !important;
+  color: var(--na-sobre-primario);
 }
 .diagrama-tabla-claves-menu {
   position: absolute;
@@ -789,9 +794,9 @@
   flex-direction: column;
   gap: 2px;
   border-radius: 10px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   box-shadow: 0 10px 28px rgba(0,0,0,.6), inset 0 0 0 1px #2e2e2e;
-  font-family: 'Google Sans','Product Sans',Figtree,system-ui,sans-serif;
+  font-family: var(--na-fuente);
 }
 .diagrama-tabla-claves-titulo {
   padding: 3px 8px 5px;
@@ -799,7 +804,7 @@
   font-weight: 600;
   letter-spacing: .05em;
   text-transform: uppercase;
-  color: #7a7a7a;
+  color: var(--na-icono);
 }
 .diagrama-tabla-claves-opcion {
   display: flex;
@@ -810,13 +815,13 @@
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: #e6e6e6;
+  color: var(--na-texto-claro);
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 .diagrama-tabla-claves-opcion:hover {
-  background: #2a2a2a !important;
+  background: var(--na-superficie-baja) !important;
 }
 /* Casilla: vacía si no tiene esa clave; verde con un tic si la tiene */
 .diagrama-tabla-claves-marca {
@@ -825,10 +830,10 @@
   width: 16px;
   height: 16px;
   border-radius: 4px;
-  box-shadow: inset 0 0 0 1.5px #5a5a5a;
+  box-shadow: inset 0 0 0 1.5px var(--na-desactivado);
 }
 .diagrama-tabla-claves-on .diagrama-tabla-claves-marca {
-  background: #008000;
+  background: var(--na-primario);
   box-shadow: none;
 }
 .diagrama-tabla-claves-on .diagrama-tabla-claves-marca::after {
@@ -838,7 +843,7 @@
   top: 2px;
   width: 4px;
   height: 8px;
-  border: solid #fff;
+  border: solid var(--na-sobre-primario);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -862,7 +867,7 @@
 .diagrama-tabla-claves-desc {
   font-size: 11.5px;
   line-height: 15px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
 }
 
 /* ===== Menú del texto de un extremo de una conexión (barra de la conexión) =====
@@ -879,8 +884,8 @@
 }
 .diagrama-card-boton-on,
 .diagrama-card-boton-on:hover {
-  background: #008000 !important;
-  color: #fff !important;
+  background: var(--na-primario) !important;
+  color: var(--na-sobre-primario) !important;
 }
 .diagrama-card-menu {
   position: absolute;
@@ -893,7 +898,7 @@
   flex-direction: column;
   gap: 8px;
   border-radius: 10px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   box-shadow: 0 10px 28px rgba(0,0,0,.6), inset 0 0 0 1px #2e2e2e;
   white-space: normal;
   cursor: default;
@@ -903,7 +908,7 @@
   font: 600 11px Figtree, system-ui, sans-serif;
   letter-spacing: .05em;
   text-transform: uppercase;
-  color: #7a7a7a;
+  color: var(--na-icono);
 }
 .diagrama-card-opciones {
   display: grid;
@@ -914,19 +919,19 @@
   height: 30px;
   border: 0;
   border-radius: 7px;
-  background: #2a2a2a;
+  background: var(--na-superficie-baja);
   color: #d0d0d0;
   font: 700 14px Figtree, system-ui, sans-serif;
   cursor: pointer;
 }
 .diagrama-card-opcion:hover {
   background: #383838 !important;
-  color: #fff !important;
+  color: var(--na-texto) !important;
 }
 .diagrama-card-opcion-on,
 .diagrama-card-opcion-on:hover {
-  background: #008000 !important;
-  color: #fff !important;
+  background: var(--na-primario) !important;
+  color: var(--na-sobre-primario) !important;
 }
 .diagrama-card-otro {
   display: flex;
@@ -935,16 +940,16 @@
   height: 32px;
   padding: 0 4px 0 9px;
   border-radius: 7px;
-  background: #2a2a2a;
+  background: var(--na-superficie-baja);
   cursor: text;
 }
 .diagrama-card-otro-on {
-  box-shadow: inset 0 0 0 1.5px #008000;
+  box-shadow: inset 0 0 0 1.5px var(--na-primario);
 }
 .diagrama-card-otro-txt {
   flex: none;
   font: 500 12.5px Figtree, system-ui, sans-serif;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
 }
 .diagrama-card-campo {
   flex: 1;
@@ -954,12 +959,12 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: #fff;
+  color: var(--na-texto);
   font: 500 13px Figtree, system-ui, sans-serif;
-  caret-color: #1fe85c;
+  caret-color: var(--na-primario-vivo);
   user-select: text;
   -webkit-user-select: text;
 }
 .diagrama-card-campo::placeholder {
-  color: #6a6a6a;
+  color: var(--na-texto-4);
 }

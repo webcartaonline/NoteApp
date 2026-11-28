@@ -135,14 +135,14 @@ NoteApp.partes.push(Base => class extends Base {
     if (ci.kind === 'copy') { Object.assign(v, { chipBg: '#333', chipPad: '3px 4px 3px 9px' }); this.cellCopy(v, ln, k, null, () => ({ ...copyRangeTexts(ln.text, ci.s, ci.e), what: 'Celda copiable' })); }
     else if (ci.kind === 'h') Object.assign(v, { fw: 700, fs: ({ 1: '20px', 2: '18px', 3: '17px' })[ci.lvl] || '16px', color: ci.lvl === 6 ? '#a6a6a6' : 'inherit' });
     else if (ci.kind === 'li') Object.assign(v, { hasMarker: true, marker: ci.li === 'ul' ? '•' : ci.n + '.' });
-    else if (ci.kind === 'quote') Object.assign(v, { bar: 'inset 3px 0 0 #008000', pl: '17px', color: '#cfcfcf' });
+    else if (ci.kind === 'quote') Object.assign(v, { bar: 'inset 3px 0 0 var(--na-primario)', pl: '17px', color: '#cfcfcf' });
     return v;
   }
   // Botón de copiar de una celda: se pone verde un momento al copiar. get: copia directa (celda de código);
   // menu: celda copiable, abre el menú «Copiar Markdown» / «Copiado literal» (askCopy en js/app/menu-copiar.js).
   cellCopy(v, ln, k, get, menu) {
     const key = ln.id + '|' + k, copied = this.state.copied === key;
-    Object.assign(v, { hasCopy: true, disp: 'inline-flex', copyTitle: copied ? 'Copiado' : 'Copiar', copyColor: copied ? '#008000' : '#8a8a8a',
+    Object.assign(v, { hasCopy: true, disp: 'inline-flex', copyTitle: copied ? 'Copiado' : 'Copiar', copyColor: copied ? 'var(--na-primario)' : '#8a8a8a',
       onCopy: e => { e.preventDefault(); e.stopPropagation(); if (menu) this.askCopy({ ...menu(), key }, e); else this.copyText(get(), key); } });
   }
   // Busca "query" en los trozos de una línea (concatenando su texto visible) y apunta en cada trozo qué partes hay
@@ -179,7 +179,7 @@ NoteApp.partes.push(Base => class extends Base {
       for (let k = 0; k + 1 < cs.length; k++) {
         const a = cs[k], b = cs[k + 1]; if (a >= b) continue;
         const h = (hl || []).find(r => r.a <= a && r.b >= b), m = (mal || []).some(r => r.a <= a && r.b >= b);
-        out.push({ t: t.slice(a, b), bg: h ? (h.active ? '#008000' : 'rgba(0,128,0,.45)') : 'transparent', col: h ? '#fff' : 'inherit',
+        out.push({ t: t.slice(a, b), bg: h ? (h.active ? 'var(--na-primario)' : naMezcla('--na-primario', 45)) : 'transparent', col: h ? (h.active ? 'var(--na-sobre-primario)' : '#fff') : 'inherit',
           op: h || !on ? '1' : DIM_BUSCAR, td: m ? ORTO_RAYA : 'none', off: off + a });
       }
       return out;
@@ -188,7 +188,7 @@ NoteApp.partes.push(Base => class extends Base {
     if (sg.isEnt) {
       sg.lruns = mk(sg.label, sg._hlL, sg.off2);
       const e = sg._hlE && sg._hlE.length ? sg._hlE[0] : null;
-      Object.assign(sg, { eqBg: e ? (e.active ? '#008000' : 'rgba(0,128,0,.45)') : 'transparent', eqOp: on && !e ? DIM_BUSCAR : '1' });
+      Object.assign(sg, { eqBg: e ? (e.active ? 'var(--na-primario)' : naMezcla('--na-primario', 45)) : 'transparent', eqOp: on && !e ? DIM_BUSCAR : '1' });
     }
   }
   // src = líneas; entId = dónde se guardan los cambios (null = campo principal de la hoja, id de entidad de texto o de
@@ -217,7 +217,7 @@ NoteApp.partes.push(Base => class extends Base {
     // L = cuántas, fill = fondo detrás del texto, pre = fondo antes de la primera raya.
     const qGrad = (x0, L, fill, pre) => {
       const st = [(pre || 'transparent') + ' 0px'];
-      for (let k = 0; k < L; k++) { const x = x0 + k * 14; st.push((k ? fill : pre || 'transparent') + ' ' + x + 'px', '#008000 ' + x + 'px', '#008000 ' + (x + 3) + 'px', fill + ' ' + (x + 3) + 'px'); }
+      for (let k = 0; k < L; k++) { const x = x0 + k * 14; st.push((k ? fill : pre || 'transparent') + ' ' + x + 'px', 'var(--na-primario) ' + x + 'px', 'var(--na-primario) ' + (x + 3) + 'px', fill + ' ' + (x + 3) + 'px'); }
       return 'linear-gradient(to right, ' + st.concat(fill + ' 100%').join(', ') + ')';
     };
     const segV = (sg, focused, ln) => {
@@ -227,19 +227,19 @@ NoteApp.partes.push(Base => class extends Base {
       if (sg.t === 'chipopen') return { ...v, isChipOpen: true, cbg: '#333', cpad: '2px 0 2px 6px', crad: '4px 0 0 4px' };
       if (sg.t === 'chipbtn') {
         const key = ln.id + '@' + sg.cs, copied = s.copied === key;
-        return { ...v, isChipBtn: true, cbg: '#333', cpad: '2px 4px 2px 5px', crad: '0 4px 4px 0', copyTitle: copied ? 'Copiado' : 'Copiar', copyColor: copied ? '#008000' : '#8a8a8a',
+        return { ...v, isChipBtn: true, cbg: '#333', cpad: '2px 4px 2px 5px', crad: '0 4px 4px 0', copyTitle: copied ? 'Copiado' : 'Copiar', copyColor: copied ? 'var(--na-primario)' : '#8a8a8a',
           onCopy: e => { e.preventDefault(); e.stopPropagation(); this.askCopy({ ...copyRangeTexts(ln.text, sg.cs, sg.ce), what: 'Copiable en una frase', key }, e); }, onStop: e => e.stopPropagation() };
       }
       const fw = sg.b ? 700 : 'inherit', fst = sg.i ? 'italic' : 'normal', td = sg.s ? 'line-through' : 'none';
       if (sg.t === 'text') return sg.href
-        ? { ...v, isLink: true, text: sg.text, href: sg.href, fw, fst, td: sg.s ? 'underline line-through' : 'underline', lcol: sg.c ? '#008000' : '#fff' }
-        : { ...v, isText: true, text: sg.text, color: sg.c ? '#008000' : sg.color || 'inherit', fw, fst, td };
+        ? { ...v, isLink: true, text: sg.text, href: sg.href, fw, fst, td: sg.s ? 'underline line-through' : 'underline', lcol: sg.c ? 'var(--na-primario)' : '#fff' }
+        : { ...v, isText: true, text: sg.text, color: sg.c ? 'var(--na-primario)' : sg.color || 'inherit', fw, fst, td };
       // _texto_: color principal (verde) también en el código de una frase y en los enlaces.
-      if (sg.t === 'code') return { ...v, isCode: true, text: sg.text, fw, fst, td, ccol: sg.c ? '#008000' : '#e6e6e6' };
+      if (sg.t === 'code') return { ...v, isCode: true, text: sg.text, fw, fst, td, ccol: sg.c ? 'var(--na-primario)' : '#e6e6e6' };
       if (sg.t === 'img') return { ...v, isImg: true, alt: sg.alt, cur: 'default', ...this.imgView(sg.src) }; // tamaño y recorte: js/app/imagen-editor.js
       if (sg.t === 'ent') return { ...v, isEnt: true, off2: sg.off + 1, eq: sg.raw ? '=' : '', label: sg.raw ? (isPath(sg.name) ? sg.name.slice(1) : sg.name) : resolveEntity(sg.name), fw: focused ? 'inherit' : sg.b ? 800 : 600, fst, td, pad: sg.raw ? '4px 0' : '4px 4px', title: sg.raw ? '' : isPath(sg.name) ? sg.name : '=' + sg.name };
       const can = !!blocks && !!ln;
-      return { ...v, isBox: true, on: sg.on, mr: sg.mr, bg: sg.on ? '#008000' : 'transparent', cur: can ? 'pointer' : 'default', title: sg.name || '', onToggle: e => { e.preventDefault(); e.stopPropagation(); if (can && e.button === 0) this.toggleBox(ln.id, sg.off, src, entId); } };
+      return { ...v, isBox: true, on: sg.on, mr: sg.mr, bg: sg.on ? 'var(--na-primario)' : 'transparent', cur: can ? 'pointer' : 'default', title: sg.name || '', onToggle: e => { e.preventDefault(); e.stopPropagation(); if (can && e.button === 0) this.toggleBox(ln.id, sg.off, src, entId); } };
     };
     let prevHead = false, prevB = null;
     const lines = src.map((ln, idx) => {
@@ -255,7 +255,7 @@ NoteApp.partes.push(Base => class extends Base {
       let segs;
       if (!blocks) segs = rawSegs(ln.text);
       else if (b.kind === 'hr') { segs = []; v.isHr = true; v.showText = false; }
-      else if (b.kind === 'tsep') { segs = []; v.showText = false; Object.assign(v, { bg: '#008000', pad: '1px 0' }); }
+      else if (b.kind === 'tsep') { segs = []; v.showText = false; Object.assign(v, { bg: 'var(--na-primario)', pad: '1px 0' }); }
       else if (b.kind === 'trow') {
         segs = []; v.showText = false;
         const cells = [];
@@ -290,7 +290,7 @@ NoteApp.partes.push(Base => class extends Base {
         if (!segs.length && b.pos !== 'single' && b.pos !== 'mid') lh = '0px';
         if (top) {
           const key = ln.id, copied = s.copied === key;
-          Object.assign(v, { hasCopy: true, copyTitle: copied ? 'Copiado' : 'Copiar', copyColor: copied ? '#008000' : '#8a8a8a',
+          Object.assign(v, { hasCopy: true, copyTitle: copied ? 'Copiado' : 'Copiar', copyColor: copied ? 'var(--na-primario)' : '#8a8a8a',
             onCopy: e => {
               e.stopPropagation();
               // Copiable: menú «Copiar Markdown» / «Copiado literal». Código: siempre tal cual, sin menú.
@@ -303,7 +303,7 @@ NoteApp.partes.push(Base => class extends Base {
         segs = cleanSegs(ln.text, b.kind === 'p' ? p.start : b.start, b.end);
         if (b.kind === 'quote') {
           const L = b.lvl || 1, bars = [];
-          for (let k = 0; k < L; k++) { if (k) bars.push('inset ' + (k * 14) + 'px 0 0 #242424'); bars.push('inset ' + (k * 14 + 3) + 'px 0 0 #008000'); }
+          for (let k = 0; k < L; k++) { if (k) bars.push('inset ' + (k * 14) + 'px 0 0 #242424'); bars.push('inset ' + (k * 14 + 3) + 'px 0 0 var(--na-primario)'); }
           const PL = 17 + (L - 1) * 14, top = b.first ? '8px' : b.h ? '8px' : '0px';
           let left = PL;
           if (b.hr) { segs = []; v.isHr = true; v.showText = false; }

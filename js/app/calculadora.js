@@ -186,7 +186,7 @@ NoteApp.partes.push(Base => class extends Base {
     const copia = r.copia != null && isFinite(r.copia) ? calcFmt(r.copia, 4) : null;
     v.calcPuedeCopiar = v.calcHayRes && copia != null;
     v.calcCopiar = () => { if (copia != null) this.copyText(copia, 'calc'); };
-    v.calcCopiarColor = s.copied === 'calc' ? '#3fa63f' : '#8a8a8a';
+    v.calcCopiarColor = s.copied === 'calc' ? 'var(--na-primario-suave)' : '#8a8a8a';
     v.calcCopiarTitle = s.copied === 'calc' ? 'Copiado' : 'Copiar el resultado (' + (copia || '') + ')';
     const guardado = ok && hist.some(e => calcClave(calcDef(e.c), e.v) === clave);
     v.calcGuardar = () => this.calcGuardar();

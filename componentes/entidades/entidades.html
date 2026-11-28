@@ -6,7 +6,7 @@
     <sc-if value="{{ agendaEmpty }}" hint-placeholder-val="{{ false }}"><p class="entidades-parrafo">Añade un calendario desde la barra lateral</p></sc-if>
     <div class="entidades-caja" style="gap:{{ entGap }};width:100%;max-width:{{ colMax }};">
       <sc-for list="{{ entities }}" as="e" hint-placeholder-count="0">
-        <div class="entidades-caja-2">
+        <div data-ent="{{ e.id }}" class="entidades-caja-2 {{ e.cardCls }}">
           <sc-if value="{{ e.isSep }}"><dc-import name="entidad-separador" dc-props="{{ ui }}" e="{{ e }}"></dc-import></sc-if>
           <sc-if value="{{ e.entDirty }}"><dc-import name="entidad-cabecera" dc-props="{{ ui }}" e="{{ e }}"></dc-import></sc-if>
           <sc-if value="{{ e.isText }}"><dc-import name="entidad-texto" dc-props="{{ ui }}" e="{{ e }}"></dc-import></sc-if>
@@ -21,6 +21,12 @@
           <sc-if value="{{ e.isTable }}"><dc-import name="entidad-tabla" dc-props="{{ ui }}" e="{{ e }}"></dc-import></sc-if>
         </div>
       </sc-for>
+      <!-- Raya del color principal que marca dónde quedará la entidad que se está arrastrando (js/app/arrastre.js) -->
+      <sc-if value="{{ entDragLinea }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="entidades-destino" style="top:{{ entDragY }};"></span></sc-if>
     </div>
+    <!-- Ficha que sigue al puntero mientras se arrastra una entidad: su icono y su nombre (la mueve js/app/arrastre.js) -->
+    <sc-if value="{{ entDragOn }}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" class="entidades-arrastre-ficha"><span class="entidades-arrastre-chip"><span class="entidades-arrastre-icono" style="mask:url({{ entDragIcono }}) center / contain no-repeat;-webkit-mask:url({{ entDragIcono }}) center / contain no-repeat;"></span></span><span class="entidades-arrastre-nombre">{{ entDragNombre }}</span></div>
+    </sc-if>
   </div>
 </x-dc>

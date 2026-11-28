@@ -58,7 +58,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  background: #8a8a8a;
+  background: var(--na-texto-3);
   mask: url(../../assets/angulo-pequeno-derecho.svg) center / 11px no-repeat;
   -webkit-mask: url(../../assets/angulo-pequeno-derecho.svg) center / 11px no-repeat;
   transition: background-color .15s;
@@ -72,7 +72,7 @@
 }
 .cabecera-mover-izquierda:hover,
 .cabecera-mover-derecha:hover {
-  background: #fff !important;
+  background: var(--na-texto) !important;
 }
 
 .cabecera-texto {
@@ -91,15 +91,26 @@
   border: 0;
   outline: none;
   background: transparent;
-  caret-color: #1fe85c;
+  caret-color: var(--na-primario-vivo);
 }
 
 .cabecera-anadir {
+  position: relative;
   width: 27px;
   height: 27px;
   padding: 0;
   border: 0;
-  background: url(../../assets/agregar-activo.svg) center / contain no-repeat;
+  border-radius: var(--na-radio-total);
+  background: color-mix(in srgb, var(--na-texto) 20%, transparent);
   cursor: pointer;
   flex: none;
+}
+/* El «+» se pinta con máscara (assets/mas.svg) para que tome el color principal */
+.cabecera-anadir::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--na-primario);
+  -webkit-mask: url(../../assets/mas.svg) center / contain no-repeat;
+  mask: url(../../assets/mas.svg) center / contain no-repeat;
 }

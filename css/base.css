@@ -5,7 +5,7 @@
 html,body {
   margin: 0;
   height: 100%;
-  background: #000;
+  background: var(--na-fondo);
 }
 
 * {
@@ -13,25 +13,29 @@ html,body {
 }
 
 a {
-  color: #008000;
+  color: var(--na-primario);
 }
 
 a:hover {
-  color: #00a000;
+  color: var(--na-primario-hover);
 }
 
 input::selection,textarea::selection {
-  background: rgba(0,128,0,.45);
+  background: var(--na-seleccion);
 }
 
 [data-lines] ::selection {
-  background: rgba(0,128,0,.45);
-  color: #fff;
+  background: var(--na-seleccion);
+  color: var(--na-texto);
 }
 
+/* Barras de desplazamiento (6.0.0.0). En reposo se ve una raya de 2 px (--na-barra), centrada en su hueco.
+   Al pasar el ratón por encima (o al arrastrarla) se ensancha a 6 px y toma el color principal, para que sea fácil de
+   coger. El hueco de la barra mide 10 px: el borde transparente de la raya baja de 4 px a 2 px por cada lado, así sigue
+   centrada (misma distancia al contenido que al borde) y nada se mueve de sitio. */
 [data-scroll]::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 [data-scroll]::-webkit-scrollbar-track {
@@ -40,14 +44,24 @@ input::selection,textarea::selection {
 }
 
 [data-scroll]::-webkit-scrollbar-thumb {
-  background: #555;
-  border: 3px solid transparent;
+  background: var(--na-barra);
+  border: 4px solid transparent;
   background-clip: padding-box;
-  border-radius: 4px;
+  border-radius: var(--na-radio-total);
 }
 
-[data-scroll]::-webkit-scrollbar-thumb:hover {
-  background-color: #6a6a6a;
+[data-scroll]::-webkit-scrollbar-thumb:hover,
+[data-scroll]::-webkit-scrollbar-thumb:active {
+  background-color: var(--na-primario);
+  border-width: 2px;
+}
+
+/* Mientras se arrastra una entidad (js/app/arrastre.js): mano cerrada en toda la página y sin seleccionar texto */
+body.na-arrastrando,
+body.na-arrastrando * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
 }
 
 [data-scroll]::-webkit-scrollbar-corner {

@@ -3,9 +3,9 @@
 .app-caja {
   position: fixed;
   inset: 0;
-  background: #000;
-  color: #fff;
-  font-family: 'Google Sans','Product Sans',Figtree,system-ui,sans-serif;
+  background: var(--na-fondo);
+  color: var(--na-texto);
+  font-family: var(--na-fuente);
   display: grid;
   grid-template-columns: 59px minmax(0,1fr);
   grid-template-rows: 63px minmax(0,1fr);
@@ -15,7 +15,7 @@
 
 .app-principal {
   margin: 0 6px 5px 0;
-  background: #333;
+  background: var(--na-superficie);
   border-radius: 11px;
   display: flex;
   flex-direction: column;
@@ -54,9 +54,9 @@
 }
 .app-diagrama-flotante .panel-texto-seccion,
 .app-diagrama-flotante .lista-entidades-panel {
-  border: 1px solid #3a3a3a;
+  border: 1px solid var(--na-borde);
   border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(0,0,0,.5);
+  box-shadow: var(--na-sombra-2);
 }
 .app-diagrama-flotante .lista-entidades-panel {
   max-width: none;
@@ -79,12 +79,18 @@
 }
 /* Barra centrada en el hueco entre los campos y el borde del recuadro gris (5.2.1.1, Camilo: se pegaba a los campos).
    La raya que se ve mide 2 px, como en las barras verticales; lo demás es hueco transparente: 6 px encima (hasta los
-   campos) y 3 px debajo, más los 3 px de relleno de .app-principal = 6 px hasta el borde gris. */
+   campos) y 3 px debajo, más los 3 px de relleno de .app-principal = 6 px hasta el borde gris.
+   Al pasar el ratón (6.0.0.0) se ensancha a 6 px, del color principal (base.css): 4 px encima y 1 + 3 = 4 px debajo,
+   así sigue en medio. */
 .app-campos::-webkit-scrollbar {
   height: 11px;
 }
 .app-campos::-webkit-scrollbar-thumb {
   border-width: 6px 3px 3px;
+}
+.app-campos::-webkit-scrollbar-thumb:hover,
+.app-campos::-webkit-scrollbar-thumb:active {
+  border-width: 4px 3px 1px;
 }
 .app-campos-fila {
   position: relative;
@@ -107,7 +113,7 @@
 /* Esquinas redondeadas en los bordes de lo que se ve (versión 5.0.0.1): cuando un campo queda cortado al desplazarse,
    su borde cortado se ve redondeado con el mismo radio que sus esquinas (7 px), como si terminara ahí.
    Son dos marcas sin ancho, una al principio y otra al final de la fila, que se quedan pegadas al borde izquierdo y al
-   derecho de lo que se ve (position: sticky). Cada una pinta dos esquinas del gris del recuadro (#333) por fuera de
+   derecho de lo que se ve (position: sticky). Cada una pinta dos esquinas del gris del recuadro (var(--na-superficie)) por fuera de
    una curva de 7 px. Cuando el campo no está cortado, caen sobre sus propias esquinas, que ya son así, y no cambian
    nada. El margen negativo anula el hueco (gap) que la fila deja entre ellas y el campo de al lado. */
 .app-campos-esquinas {
@@ -133,7 +139,7 @@
   width: 7px;
   height: 7px;
 }
-.app-campos-esquinas-izq::before { top: 0; left: 0; background: radial-gradient(circle at 100% 100%, transparent 7px, #333 7.5px); }
-.app-campos-esquinas-izq::after { bottom: 0; left: 0; background: radial-gradient(circle at 100% 0, transparent 7px, #333 7.5px); }
-.app-campos-esquinas-der::before { top: 0; right: 0; background: radial-gradient(circle at 0 100%, transparent 7px, #333 7.5px); }
-.app-campos-esquinas-der::after { bottom: 0; right: 0; background: radial-gradient(circle at 0 0, transparent 7px, #333 7.5px); }
+.app-campos-esquinas-izq::before { top: 0; left: 0; background: radial-gradient(circle at 100% 100%, transparent 7px, var(--na-superficie) 7.5px); }
+.app-campos-esquinas-izq::after { bottom: 0; left: 0; background: radial-gradient(circle at 100% 0, transparent 7px, var(--na-superficie) 7.5px); }
+.app-campos-esquinas-der::before { top: 0; right: 0; background: radial-gradient(circle at 0 100%, transparent 7px, var(--na-superficie) 7.5px); }
+.app-campos-esquinas-der::after { bottom: 0; right: 0; background: radial-gradient(circle at 0 0, transparent 7px, var(--na-superficie) 7.5px); }

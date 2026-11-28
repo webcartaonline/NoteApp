@@ -141,7 +141,7 @@ NoteApp.partes.push(Base => class extends Base {
       // Ocultar entidades (solo Notas): este campo (y su copia limpia) a todo el ancho.
       canFull: nt,
       full: fullOn,
-      fullColor: fullOn ? '#008000' : '#8a8a8a',
+      fullColor: fullOn ? 'var(--na-primario)' : '#8a8a8a',
       fullTitle: fullOn ? 'Mostrar las entidades y los demás campos' : 'Ocultar entidades (este campo ocupa todo el ancho)',
       toggleFull: () => this.toggleFull(k),
       // Copiar todo el texto del campo: menú «Copiar Markdown» / «Copiado literal».
@@ -149,10 +149,10 @@ NoteApp.partes.push(Base => class extends Base {
       toggleCopyMenu: () => this.setState(st => ({ copyMenu: st.copyMenu === k ? false : k, campoMenu: null })),
       copyMd: () => this.copySheetMd(k),
       copyRaw: () => this.copySheetRaw(k),
-      copyMdColor: copiado ? '#008000' : s.copyMenu === k ? '#fff' : '#8a8a8a',
+      copyMdColor: copiado ? 'var(--na-primario)' : s.copyMenu === k ? '#fff' : '#8a8a8a',
       copyMdTitle: copiado ? 'Copiado' : copia ? 'Copiar todo el texto de la copia limpia' : nt && (camposDe(sheet).length || num > 1) ? 'Copiar todo el texto de este campo' : 'Copiar todo el texto de la hoja',
       exportMd: () => this.exportSheetMd(k),
-      exportColor: s.exported === mk ? '#008000' : '#8a8a8a',
+      exportColor: s.exported === mk ? 'var(--na-primario)' : '#8a8a8a',
       exportTitle: s.exported === mk ? 'Exportado' : nt && camposDe(sheet).length ? 'Exportar este campo a un archivo Markdown (.md)' : 'Exportar esta hoja a un archivo Markdown (.md)',
       // Botón del círculo y su menú (solo Notas).
       hasCircle: nt,
@@ -170,7 +170,7 @@ NoteApp.partes.push(Base => class extends Base {
       // Asa del ancho: no en la fuente de una copia limpia (se cambia desde el borde de fuera, el de la copia).
       // Un solo campo en una hoja sin entidades llega hasta el borde: no hay ancho que cambiar.
       showHandle: !fullOn && !o.par && !(o.llena && o.solo),
-      handleColor: s.dragging === k ? '#008000' : 'transparent',
+      handleColor: s.dragging === k ? 'var(--na-primario)' : 'transparent',
       resizeDown: e => this.campoResizeDown(e, k),
       resizeMove: e => this.campoResizeMove(e),
       resizeUp: () => this.campoResizeUp(),

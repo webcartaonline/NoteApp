@@ -1,15 +1,17 @@
 // Service worker de NoteApp: permite instalar la app y abrirla sin conexión.
 // Siempre intenta cargar la versión más reciente; la copia guardada solo se usa sin conexión.
 // Si añades o quitas archivos de la app, actualiza la lista APP y sube el número de VERSION.
-const VERSION = 'noteapp-v46';
+const VERSION = 'noteapp-v56';
 const APP = [
   '/',
   '/index.html',
   '/support.js',
   '/manifest.webmanifest',
+  '/css/tokens.css',
   '/css/base.css',
   '/css/app.css',
   '/js/arranque.js',
+  '/js/motor/colores.js',
   '/js/motor/ventanas.js',
   '/js/motor/menciones.js',
   '/js/motor/formulas.js',
@@ -29,6 +31,7 @@ const APP = [
   '/js/app/avisos.js',
   '/js/app/entidades.js',
   '/js/app/vista-entidades.js',
+  '/js/app/arrastre.js',
   '/js/app/pestanas.js',
   '/js/app/busqueda.js',
   '/js/app/exportar.js',
@@ -42,6 +45,7 @@ const APP = [
   '/js/app/ajustes-actualizaciones.js',
   '/js/app/ajustes-sinc.js',
   '/js/app/ajustes-orto.js',
+  '/js/app/ajustes-personal.js',
   '/js/app/lista-entidades.js',
   '/js/app/lineas.js',
   '/js/app/ortografia.js',
@@ -114,11 +118,14 @@ const APP = [
   '/componentes/ajustes-sinc/ajustes-sinc.css',
   '/componentes/ajustes-orto/ajustes-orto.html',
   '/componentes/ajustes-orto/ajustes-orto.css',
+  '/componentes/ajustes-personal/ajustes-personal.html',
+  '/componentes/ajustes-personal/ajustes-personal.css',
   '/componentes/lista-entidades/lista-entidades.html',
   '/componentes/lista-entidades/lista-entidades.css',
   '/componentes/diagrama/diagrama.html',
   '/componentes/diagrama/diagrama.css',
-  '/assets/agregar-activo.svg',
+  '/assets/mas.svg',
+  '/assets/arrastrar.svg',
   '/assets/ancho-completo.svg',
   '/assets/buscar.svg',
   '/assets/lista-entidades.svg',

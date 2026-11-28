@@ -56,8 +56,17 @@ const AYUDA = [
       ], ficha: [
         ['Calculadora', 'Cuentas paso a paso, con historial'],
         ['Carpeta', 'Dónde se guarda todo en tu ordenador'],
-        ['Ajustes', 'Esta página: ayuda y versión de la app']
+        ['Ajustes', 'Esta página: ayuda, personalización y versión de la app']
       ] },
+      { t: 'El color de la app', ic: 'personalizacion', p: [
+        'NoteApp usa un **color principal** para lo que está «vivo»: los valores calculados, lo activo o elegido, los enlaces y los botones principales. De serie es el verde.',
+        'Para cambiarlo, abre **Ajustes › Personalización** y elige uno de los colores preparados, o pulsa **Personalizado** para escoger cualquier otro (también puedes escribir su código, por ejemplo #2f6fde). Se aplica al momento en toda la app y es el mismo en todos tus espacios de trabajo.',
+        'Cuando esta ayuda dice «verde», se refiere a ese color: si eliges otro, lo verás de ese otro color.'
+      ], ficha: [
+        ['Colores preparados', 'Verde, turquesa, celeste, azul, índigo, morado, rosa y naranja'],
+        ['Personalizado', 'Cualquier color, con el selector o con su código'],
+        ['No cambian', 'El icono de NoteApp, el rojo de borrar y los colores de las formas y tablas del Diagrama']
+      ], nota: ['**Truco:** con **Volver al verde** dejas el color de siempre.'] },
       { t: 'Todo se guarda solo', p: [
         'No hay botón de guardar: cada cambio se guarda al momento en este navegador.',
         'Para tener tus notas también en tu ordenador (y no perderlas si se borran los datos del navegador), conecta una carpeta con el botón de la carpeta. Lo tienes explicado en la sección **Guardado**.'
@@ -151,6 +160,8 @@ const AYUDA = [
         '1. Pulsa el botón de la entidad en la barra lateral: aparece en el panel de la derecha.',
         '1. En la **vista sucia**, haz doble clic en su nombre para cambiarlo y rellena su descripción y su fórmula.',
         '1. Cítala en el texto con un igual pegado a su nombre.',
+        'En la **vista sucia** cada entidad va en su tarjeta: arriba su icono, su nombre y sus botones; debajo, sus datos. Los separadores hacen de título de cada grupo.',
+        'Para **cambiar una entidad de sitio**, arrastra el asa de seis puntos de la derecha de su cabecera: una raya de color te enseña dónde quedará; suéltala ahí. Si la acercas al borde de arriba o de abajo, la columna se desplaza sola. Pulsa **Esc** para dejarla donde estaba. Con el teclado: lleva el foco al asa con **Tab** y usa las flechas **arriba** y **abajo**.',
         'El punto de cada entidad abre sus opciones: duplicarla o borrarla. Si le cambias el nombre, todo lo que la cita se actualiza solo, también en otras hojas y notas.'
       ], ej: ['El subtotal es **=Subtotal €**'],
         nota: ['El botón **fx** de cada entidad, en la vista sucia, cambia entre ver sus datos o solo su resultado.'] },
@@ -352,7 +363,7 @@ const AYUDA = [
         'En la vista sucia puedes seleccionar texto de varias líneas a la vez: arrastra con el ratón o usa **Mayús + clic**, **Mayús + flechas** o **Ctrl + A**. Después cópialo, córtalo, pégalo o bórralo como en cualquier editor.'
       ] },
       { t: 'Novedades', ic: 'novedades', p: [
-        'Cuando NoteApp se actualiza, al abrirla te cuenta qué hay de nuevo. Puedes repasarlo cuando quieras en **Ajustes › Actualizaciones**.'
+        'Cuando NoteApp se actualiza, al abrirla te cuenta qué hay de nuevo. De primeras ves solo el título de cada novedad, con una raya del color de su tipo (verde: visual, azul: estructural, naranja: corrección); pulsa un título para leer su explicación. Puedes repasarlo cuando quieras en **Ajustes › Actualizaciones**.'
       ] }
     ]
   },
@@ -467,7 +478,7 @@ NoteApp.partes.push(Base => class extends Base {
           hasFicha: !!(t.ficha && t.ficha.length), ficha: (t.ficha || []).map(f => ({ k: f[0], v: f[1] })),
           hasEj: e.length > 0, crudo: e.map(l => ({ t: l.text || ' ' })), vista: e.length ? this.ayLineas(e) : [],
           copiar: () => this.copyText(e.map(l => l.text).join('\n'), key),
-          copyTitle: copied ? 'Copiado' : 'Copiar el ejemplo para pegarlo en una nota', copyColor: copied ? '#008000' : '#8a8a8a',
+          copyTitle: copied ? 'Copiado' : 'Copiar el ejemplo para pegarlo en una nota', copyColor: copied ? 'var(--na-primario)' : '#8a8a8a',
           hasNota: nota.length > 0, nota: nota.length ? this.ayLineas(nota, 'nota') : []
         };
       });

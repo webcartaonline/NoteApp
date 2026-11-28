@@ -539,7 +539,7 @@ NoteApp.partes.push(Base => class extends Base {
     const edges = [], labels = [], cards = [], geo = dgRoutes(byId, x.edges || []);
     (x.edges || []).forEach(k => {
       const a = byId.get(k.from), b = byId.get(k.to); if (!a || !b) return;
-      const g = geo.get(k.id), on = dirty && sel.edge === k.id, color = on ? '#00a000' : '#8a8a8a'; if (!g) return;
+      const g = geo.get(k.id), on = dirty && sel.edge === k.id, color = on ? 'var(--na-primario-hover)' : '#8a8a8a'; if (!g) return;
       // «1» o «N» en cada extremo (relaciones de un diagrama entidad-relación)
       [[k.c1, g.e1, k.head === 'both'], [k.c2, g.e2, k.head !== 'none']].forEach(([txt, e, punta], i) => {
         if (!txt) return; const q = dgCardPos(punta ? { ...e, x: e.x + e.dx * 10, y: e.y + e.dy * 10 } : e);
@@ -549,7 +549,7 @@ NoteApp.partes.push(Base => class extends Base {
       const editing = dirty && s.dlabel === k.id;
       if (k.label || editing) {
         let txt = k.label || ''; try { txt = plainOf(cleanSegs(txt)); } catch (_) {}
-        labels.push({ id: k.id, x: g.mx + 'px', y: g.my + 'px', text: txt, editing, show: !editing, raw: k.label || '', color: on ? '#00a000' : '#4a4a4a', title: k.label && /=/.test(k.label) ? k.label : '',
+        labels.push({ id: k.id, x: g.mx + 'px', y: g.my + 'px', text: txt, editing, show: !editing, raw: k.label || '', color: on ? 'var(--na-primario-hover)' : '#4a4a4a', title: k.label && /=/.test(k.label) ? k.label : '',
           down: e => this.dgEdgeDown(e, k), dbl: e => { e.stopPropagation(); this.dgLabelEdit(k.id); } });
       }
     });
@@ -591,7 +591,7 @@ NoteApp.partes.push(Base => class extends Base {
       v.dgBarStyle = 'left:' + a.x.toFixed(0) + 'px;top:' + top.toFixed(0) + 'px;';
       v.dgColors = DG_COLOR_ORDER.map(c => ({ c, bg: DG_COLORS[c][1], title: DG_COLOR_NAME[c], ring: ns.every(n => (n.color || 'gris') === c) ? '0 0 0 2px #1c1c1c, 0 0 0 4px #fff' : 'none', pick: () => this.dgColor(c) }));
       v.dgOne = !!one;
-      v.dgShapes = one && one.shape !== 'zona' ? ['proceso', 'decision', 'inicio', 'dato', 'nota', 'texto'].map(k => ({ k, title: DG_SHAPES[k].label, cls: 'diagrama-forma-' + k, bg: one.shape === k ? '#008000' : '#8a8a8a', pick: () => this.dgShape(k) })) : [];
+      v.dgShapes = one && one.shape !== 'zona' ? ['proceso', 'decision', 'inicio', 'dato', 'nota', 'texto'].map(k => ({ k, title: DG_SHAPES[k].label, cls: 'diagrama-forma-' + k, bg: one.shape === k ? 'var(--na-primario)' : '#8a8a8a', pick: () => this.dgShape(k) })) : [];
       v.dgCanShape = !!one && one.shape !== 'zona' && one.shape !== 'tabla';
       v.dgEsTabla = !!one && one.shape === 'tabla';
       v.dgConTexto = !!one && one.shape !== 'tabla';

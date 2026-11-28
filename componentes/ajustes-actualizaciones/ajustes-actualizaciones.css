@@ -16,7 +16,7 @@
   gap: 16px 18px;
   padding: 18px 18px 18px 18px;
   border-radius: 14px;
-  background: #1e1e1e;
+  background: var(--na-superficie-honda);
 }
 
 .ajustes-act-logo {
@@ -39,7 +39,7 @@
   font-weight: 600;
   letter-spacing: .05em;
   text-transform: uppercase;
-  color: #7a7a7a;
+  color: var(--na-icono);
 }
 
 .ajustes-act-version {
@@ -50,7 +50,7 @@
 
 .ajustes-act-fecha {
   font-size: 14px;
-  color: #a6a6a6;
+  color: var(--na-texto-2);
 }
 
 .ajustes-act-botones {
@@ -65,7 +65,7 @@
   border: 0;
   border-radius: 10px;
   background: #2f2f2f;
-  color: #fff;
+  color: var(--na-texto);
   font: inherit;
   font-size: 14.5px;
   font-weight: 500;
@@ -74,10 +74,10 @@
   transition: background-color .15s, opacity .15s;
 }
 .ajustes-act-boton:hover {
-  background: #3a3a3a !important;
+  background: var(--na-borde) !important;
 }
 .ajustes-act-boton:focus-visible {
-  box-shadow: 0 0 0 2px #1e1e1e, 0 0 0 4px #6a6a6a;
+  box-shadow: 0 0 0 2px var(--na-superficie-honda), 0 0 0 4px var(--na-texto-4);
 }
 .ajustes-act-boton:disabled {
   opacity: .6;
@@ -87,11 +87,11 @@
 /* Botón verde: «Actualizar ahora» (y «Buscar» mientras no se ha comprobado) */
 .ajustes-act-boton-nueva,
 .ajustes-act-boton-verde {
-  background: #2f6f2f;
+  background: var(--na-boton-primario);
 }
 .ajustes-act-boton-nueva:hover,
 .ajustes-act-boton-verde:hover {
-  background: #367d36 !important;
+  background: var(--na-boton-primario-hover) !important;
 }
 
 /* Resultado de la comprobación */
@@ -103,7 +103,7 @@
   padding: 0 4px;
   font-size: 14px;
   line-height: 20px;
-  color: #a6a6a6;
+  color: var(--na-texto-2);
   text-wrap: pretty;
 }
 
@@ -113,19 +113,19 @@
   height: 8px;
   margin-top: 6px;
   border-radius: 50%;
-  background: #5a5a5a;
+  background: var(--na-desactivado);
 }
 
-.ajustes-act-estado-ok { color: #cfcfcf; }
-.ajustes-act-estado-ok .ajustes-act-punto { background: #00a000; }
-.ajustes-act-estado-nueva { color: #fff; }
-.ajustes-act-estado-nueva .ajustes-act-punto { background: #1fe85c; box-shadow: 0 0 0 4px rgba(31,232,92,.18); }
-.ajustes-act-estado-aviso { color: #cfcfcf; }
-.ajustes-act-estado-aviso .ajustes-act-punto { background: #d08a00; }
+.ajustes-act-estado-ok { color: var(--na-texto-suave); }
+.ajustes-act-estado-ok .ajustes-act-punto { background: var(--na-primario-hover); }
+.ajustes-act-estado-nueva { color: var(--na-texto); }
+.ajustes-act-estado-nueva .ajustes-act-punto { background: var(--na-primario-vivo); box-shadow: 0 0 0 4px color-mix(in srgb, var(--na-primario-vivo) 18%, transparent); }
+.ajustes-act-estado-aviso { color: var(--na-texto-suave); }
+.ajustes-act-estado-aviso .ajustes-act-punto { background: var(--na-aviso); }
 
 @keyframes ajustesActLatido { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
 .ajustes-act-estado-buscando .ajustes-act-punto {
-  background: #8a8a8a;
+  background: var(--na-texto-3);
   animation: ajustesActLatido 1s ease-in-out infinite;
 }
 
@@ -135,7 +135,7 @@
   font-weight: 600;
   letter-spacing: .04em;
   text-transform: uppercase;
-  color: #3fa63f;
+  color: var(--na-primario-suave);
 }
 
 /* Lista de cambios (como en la ventana de novedades) */
@@ -154,10 +154,10 @@
 }
 
 /* ===== Tipos de novedad: un color por tipo (ACT_TIPOS en js/app/ajustes-actualizaciones.js) ===== */
-.ajustes-act-tipo-visual      { --tipo: #3fb950; --tipo-fondo: rgba(63,185,80,.15); }
-.ajustes-act-tipo-estructural { --tipo: #58a6ff; --tipo-fondo: rgba(88,166,255,.15); }
-.ajustes-act-tipo-correccion  { --tipo: #e3a33b; --tipo-fondo: rgba(227,163,59,.15); }
-.ajustes-act-tipo-otros       { --tipo: #5a5a5a; --tipo-fondo: rgba(255,255,255,.06); }
+.ajustes-act-tipo-visual      { --tipo: var(--na-novedad-visual); --tipo-fondo: color-mix(in srgb, var(--na-novedad-visual) 15%, transparent); }
+.ajustes-act-tipo-estructural { --tipo: var(--na-novedad-estructural); --tipo-fondo: color-mix(in srgb, var(--na-novedad-estructural) 15%, transparent); }
+.ajustes-act-tipo-correccion  { --tipo: var(--na-novedad-correccion); --tipo-fondo: color-mix(in srgb, var(--na-novedad-correccion) 15%, transparent); }
+.ajustes-act-tipo-otros       { --tipo: var(--na-desactivado); --tipo-fondo: var(--na-capa-hover); }
 
 /* Rayas a la izquierda de cada novedad: una por tipo (una novedad de dos tipos lleva dos rayas de colores) */
 .ajustes-act-rayas {
@@ -217,14 +217,14 @@
   gap: 14px;
   padding: 16px 16px 18px;
   border-radius: 12px;
-  background: #1e1e1e;
+  background: var(--na-superficie-honda);
 }
 .ajustes-act-leyenda-titulo {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .05em;
   text-transform: uppercase;
-  color: #7a7a7a;
+  color: var(--na-icono);
 }
 .ajustes-act-leyenda-fila {
   display: flex;
@@ -252,13 +252,13 @@
   gap: 7px;
   font-size: 14.5px;
   font-weight: 600;
-  color: #e6e6e6;
+  color: var(--na-texto-claro);
 }
 .ajustes-act-leyenda-num {
   min-width: 20px;
   padding: 0 6px;
   border-radius: 999px;
-  background: #333;
+  background: var(--na-superficie);
   color: #b0b0b0;
   font-size: 11.5px;
   line-height: 17px;
@@ -267,7 +267,7 @@
 .ajustes-act-leyenda-desc {
   font-size: 13px;
   line-height: 18px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
   text-wrap: pretty;
 }
 /* Tipo que no tiene ninguna novedad en esta versión: se ve más apagado */
@@ -294,7 +294,7 @@
 .ajustes-act-cambio-texto {
   font-size: 14px;
   line-height: 20px;
-  color: #a6a6a6;
+  color: var(--na-texto-2);
   text-wrap: pretty;
   user-select: text;
 }
@@ -348,7 +348,7 @@
   top: 18px;
   bottom: 0;
   width: 2px;
-  background: #333;
+  background: var(--na-superficie);
 }
 .ajustes-act-hito:last-child::before {
   display: none;
@@ -362,11 +362,11 @@
   margin-top: 4px;
   border-radius: 50%;
   background: #262626;
-  box-shadow: inset 0 0 0 2px #5a5a5a;
+  box-shadow: inset 0 0 0 2px var(--na-desactivado);
 }
 .ajustes-act-hito-marca-actual {
-  background: #008000;
-  box-shadow: 0 0 0 4px rgba(0,128,0,.22);
+  background: var(--na-primario);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--na-primario) 22%, transparent);
 }
 
 .ajustes-act-hito-cuerpo {
@@ -392,15 +392,15 @@
 .ajustes-act-chip {
   padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(0,128,0,.2);
-  color: #3fa63f;
+  background: color-mix(in srgb, var(--na-primario) 20%, transparent);
+  color: var(--na-primario-suave);
   font-size: 12px;
   font-weight: 600;
 }
 
 .ajustes-act-hito-fecha {
   font-size: 13.5px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
 }
 
 /* Pantallas estrechas: la leyenda va encima de la lista, en dos columnas */

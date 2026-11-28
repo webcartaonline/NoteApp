@@ -20,8 +20,9 @@
           </div>
         </sc-if>
       </div>
-      <button onClick="{{ e.up }}" aria-label="Subir" class="entidad-separador-subir" style="right:-28px;top:{{ e.upTop }};background:{{ e.upColor }};"></button>
-      <button onClick="{{ e.down }}" aria-label="Bajar" class="entidad-separador-bajar" style="right:-28px;top:{{ e.downTop }};background:{{ e.downColor }};"></button>
+      <div class="entidad-cabecera-orden">
+        <button onPointerDown="{{ e.arrastrar }}" onKeyDown="{{ e.arrTecla }}" aria-label="Mover la entidad: arrastra para cambiarla de sitio, o usa las flechas arriba y abajo" title="Arrastra para mover" class="entidad-cabecera-arrastrar"></button>
+      </div>
     </sc-if>
   </div>
   </sc-if>

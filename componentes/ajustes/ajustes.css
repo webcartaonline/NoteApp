@@ -8,9 +8,9 @@
   position: fixed;
   inset: 0;
   z-index: 190; /* encima de la app; debajo de la calculadora (195), confirmar (200) y novedades (210) */
-  background: #000;
-  color: #fff;
-  font-family: 'Google Sans','Product Sans',Figtree,system-ui,sans-serif;
+  background: var(--na-fondo);
+  color: var(--na-texto);
+  font-family: var(--na-fuente);
   display: grid;
   grid-template-columns: 330px minmax(0,1fr);
   grid-template-rows: 63px minmax(0,1fr);
@@ -59,13 +59,13 @@
   cursor: pointer;
 }
 .ajustes-volver:hover {
-  background: #1c1c1c !important;
+  background: var(--na-superficie-honda) !important;
 }
 
 .ajustes-volver-icono {
   width: 16px;
   height: 16px;
-  background: #fff;
+  background: var(--na-texto);
   transform: rotate(180deg);
   mask: url(../../assets/angulo-pequeno-derecho.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/angulo-pequeno-derecho.svg) center / contain no-repeat;
@@ -101,15 +101,15 @@
   transition: color .15s;
 }
 .ajustes-seccion:hover {
-  color: #fff !important;
+  color: var(--na-texto) !important;
 }
 .ajustes-seccion:focus-visible {
   border-radius: 4px;
-  box-shadow: 0 0 0 2px #6a6a6a;
+  box-shadow: 0 0 0 2px var(--na-texto-4);
 }
 .ajustes-seccion-on,
 .ajustes-seccion-on:hover {
-  color: #008000 !important;
+  color: var(--na-primario) !important;
 }
 
 .ajustes-cerrar {
@@ -127,10 +127,10 @@
   transition: background-color .15s;
 }
 .ajustes-cerrar:hover {
-  background: #1c1c1c !important;
+  background: var(--na-superficie-honda) !important;
 }
 .ajustes-cerrar:focus-visible {
-  box-shadow: 0 0 0 2px #6a6a6a;
+  box-shadow: 0 0 0 2px var(--na-texto-4);
 }
 
 .ajustes-x {
@@ -140,10 +140,10 @@
   width: 14px;
   height: 2px;
   border-radius: 1px;
-  background: #a6a6a6;
+  background: var(--na-texto-2);
 }
 .ajustes-cerrar:hover .ajustes-x {
-  background: #fff !important;
+  background: var(--na-texto) !important;
 }
 .ajustes-x-1 { transform: rotate(45deg); }
 .ajustes-x-2 { transform: rotate(-45deg); }
@@ -175,7 +175,7 @@
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #fff;
+  color: var(--na-texto);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -186,11 +186,20 @@
   background: #161616 !important;
 }
 .ajustes-item:focus-visible {
-  box-shadow: inset 0 0 0 2px #6a6a6a;
+  box-shadow: inset 0 0 0 2px var(--na-texto-4);
 }
 .ajustes-item-on,
 .ajustes-item-on:hover {
-  background: #008000 !important;
+  background: var(--na-primario) !important;
+  color: var(--na-sobre-primario);
+}
+/* Encima del color principal, el icono y la descripción toman el color «sobre primario» (blanco, o negro si el
+   color elegido es muy claro) */
+.ajustes-item-on .ajustes-item-icono {
+  background: var(--na-sobre-primario);
+}
+.ajustes-item-on .ajustes-item-desc {
+  color: color-mix(in srgb, var(--na-sobre-primario) 50%, transparent);
 }
 
 /* Icono del menú (máscara: el archivo .svg lo pone la plantilla) */
@@ -198,7 +207,7 @@
   flex: none;
   width: 21px;
   height: 21px;
-  background: #fff;
+  background: var(--na-texto);
 }
 
 .ajustes-item-textos {
@@ -258,7 +267,7 @@
 .ajustes-pronto-icono-in {
   width: 28px;
   height: 28px;
-  background: #6a6a6a;
+  background: var(--na-texto-4);
 }
 
 .ajustes-pronto-titulo {
@@ -270,7 +279,7 @@
   max-width: 380px;
   font-size: 15px;
   line-height: 21px;
-  color: #a6a6a6;
+  color: var(--na-texto-2);
   text-wrap: pretty;
 }
 
@@ -278,8 +287,8 @@
   margin-top: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(0,128,0,.18);
-  color: #3fa63f;
+  background: var(--na-contenedor-primario);
+  color: var(--na-primario-suave);
   font-size: 13px;
   font-weight: 600;
 }

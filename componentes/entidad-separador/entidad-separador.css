@@ -8,13 +8,14 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  padding-right: 11px; /* las flechas quedan en línea con las de las tarjetas (12 px de la tarjeta + su borde − 2 px) */
 }
 
 .entidad-separador-texto {
   flex: 1;
   min-width: 24px;
   height: 1px;
-  background: #4a4a4a;
+  background: var(--na-borde-fuerte);
 }
 
 .entidad-separador-texto-2 {
@@ -53,8 +54,8 @@
   background: transparent;
   font: inherit;
   text-align: center;
-  caret-color: #1fe85c;
-  box-shadow: 0 1px 0 #008000;
+  caret-color: var(--na-primario-vivo);
+  box-shadow: 0 1px 0 var(--na-primario);
 }
 
 .entidad-separador-titulo-destacado {
@@ -84,7 +85,7 @@
   transition: background-color .15s;
 }
 .entidad-separador-opciones-separador:hover {
-  background: #a6a6a6 !important;
+  background: var(--na-texto-2) !important;
 }
 
 .entidad-separador-menu-2 {
@@ -94,9 +95,9 @@
   z-index: 40;
   min-width: 160px;
   padding: 4px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  box-shadow: var(--na-sombra-1);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -110,7 +111,7 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #fff;
+  color: var(--na-texto);
   font: inherit;
   font-size: 14px;
   line-height: 18px;
@@ -119,29 +120,7 @@
   white-space: nowrap;
 }
 .entidad-separador-opcion-menu:hover {
-  background: #2a2a2a !important;
+  background: var(--na-superficie-baja) !important;
 }
 
-.entidad-separador-subir {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  border: 0;
-  cursor: pointer;
-  transform: rotate(-90deg);
-  mask: url(../../assets/angulo-pequeno-derecho.svg) center / 9px no-repeat;
-  -webkit-mask: url(../../assets/angulo-pequeno-derecho.svg) center / 9px no-repeat;
-}
-
-.entidad-separador-bajar {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  border: 0;
-  cursor: pointer;
-  transform: rotate(90deg);
-  mask: url(../../assets/angulo-pequeno-derecho.svg) center / 9px no-repeat;
-  -webkit-mask: url(../../assets/angulo-pequeno-derecho.svg) center / 9px no-repeat;
-}
+/* Flechas de subir y bajar: usan las clases de entidad-cabecera (.entidad-cabecera-orden), versión 5.3.2.0. */

@@ -25,7 +25,7 @@ NoteApp.partes.push(Base => class extends Base {
       const key = ln.id + ':' + at.s, us = at.le + 2, ue = at.e - 1, raw = t.slice(us, ue);
       const g = s.imgDrag && s.imgDrag.key === key ? s.imgDrag : null, v = this.imgView(at.url, g), sel = s.imgSel === key && v.loaded;
       const info = { key, lineId: ln.id, entId, us, ue, raw, s: at.s, p: g ? { w: g.w, c: g.c } : imgParams(at.url), loaded: v.loaded };
-      out.push({ ...v, key, alt: t.slice(at.ls, at.le), sel, ol: sel ? '2px solid #008000' : 'none', cur: sel ? 'default' : 'pointer',
+      out.push({ ...v, key, alt: t.slice(at.ls, at.le), sel, ol: sel ? '2px solid var(--na-primario)' : 'none', cur: sel ? 'default' : 'pointer',
         title: sel ? 'Esquinas: cambiar el tamaño · lados: recortar · doble clic: tamaño original' : 'Haz clic para cambiar el tamaño o recortar',
         onDown: e => this.imgDown(e, info),
         onStop: e => { e.stopPropagation(); if (e.target.tagName === 'IMG' || (e.target.dataset && e.target.dataset.h)) e.preventDefault(); },

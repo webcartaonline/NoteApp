@@ -1,5 +1,6 @@
 <!-- Componente "novedades" de NoteApp. Ventana emergente que sale al abrir la app después de una actualización
      y cuenta qué hay de nuevo. Difumina (blur) el resto de la app mientras está abierta.
+     De primeras se ven solo los títulos (con el color de su tipo); al pulsar uno se despliega su explicación.
      Se cierra con «Entendido», con un clic fuera o con Esc, y ya no vuelve a salir hasta la siguiente versión.
      Los estilos fijos están en novedades.css; los valores {{ }} vienen de renderVals() (js/app/render.js)
      y la lógica (y la lista de novedades de cada versión) de js/app/novedades.js. -->
@@ -14,25 +15,38 @@
             <span class="novedades-sub">{{ novSub }}</span>
           </div>
         </div>
-        <div class="novedades-lista">
-          <sc-for list="{{ novRows }}" as="r" hint-placeholder-count="3">
-            <div class="novedades-fila">
-              <sc-if value="{{ r.head }}" hint-placeholder-val="{{ false }}">
-                <span class="novedades-version">{{ r.label }}</span>
-              </sc-if>
-              <sc-if value="{{ r.item }}" hint-placeholder-val="{{ true }}">
-                <div class="novedades-cambio">
-                  <span class="novedades-punto"></span>
-                  <div class="novedades-cambio-textos">
-                    <span class="novedades-cambio-titulo">{{ r.titulo }}</span>
-                    <span class="novedades-cambio-texto">{{ r.texto }}</span>
-                  </div>
-                </div>
-              </sc-if>
-            </div>
+        <!-- Leyenda: el color de cada tipo de novedad (los mismos que en Ajustes › Actualizaciones) -->
+        <div class="novedades-leyenda">
+          <sc-for list="{{ novLeyenda }}" as="t" hint-placeholder-count="3">
+            <span class="novedades-leyenda-tipo {{ t.cls }}"><span class="novedades-leyenda-punto"></span>{{ t.nombre }}</span>
           </sc-for>
+          <span class="novedades-leyenda-pista">Pulsa una novedad para leerla</span>
         </div>
-        <button data-novedades="cerrar" onClick="{{ novClose }}" class="novedades-boton">Entendido</button>
+        <!-- Lista: de primeras solo los títulos, con una raya de color por tipo; al pulsar uno se abre su explicación -->
+        <div data-scroll="" class="novedades-lista">
+          <!-- Esquinas redondeadas fijas arriba: lo que se va por arriba al desplazarse no se corta en ángulo recto -->
+          <span aria-hidden="true" class="novedades-esquinas"></span>
+          <sc-for list="{{ novRows }}" as="r" hint-placeholder-count="3">
+            <sc-if value="{{ r.head }}" hint-placeholder-val="{{ false }}">
+              <span class="novedades-version">{{ r.label }}</span>
+            </sc-if>
+            <sc-if value="{{ r.item }}" hint-placeholder-val="{{ true }}">
+              <div class="novedades-cambio {{ r.cls }}">
+                <button onClick="{{ r.toggle }}" aria-expanded="{{ r.abierto }}" title="{{ r.pista }}" class="novedades-cambio-boton">
+                  <span class="novedades-rayas"><sc-for list="{{ r.rayas }}" as="k" hint-placeholder-count="1"><span class="novedades-raya {{ k.cls }}"></span></sc-for></span>
+                  <span class="novedades-cambio-titulo">{{ r.titulo }}</span>
+                  <span class="novedades-chips"><sc-for list="{{ r.chips }}" as="k" hint-placeholder-count="1"><span class="novedades-chip {{ k.cls }}">{{ k.nombre }}</span></sc-for></span>
+                  <span class="novedades-flecha"></span>
+                </button>
+                <div class="novedades-cambio-cuerpo"><div class="novedades-cambio-cuerpo-in"><p class="novedades-cambio-texto">{{ r.texto }}</p></div></div>
+              </div>
+            </sc-if>
+          </sc-for>
+          <!-- Pie fijo abajo, dentro de la lista: el contenido desaparece justo encima de «Entendido», con esquinas redondeadas -->
+          <div class="novedades-pie">
+            <button data-novedades="cerrar" onClick="{{ novClose }}" class="novedades-boton">Entendido</button>
+          </div>
+        </div>
       </div>
     </div>
   </sc-if>

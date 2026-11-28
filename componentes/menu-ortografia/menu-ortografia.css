@@ -7,9 +7,9 @@
   min-width: 200px;
   max-width: 300px;
   padding: 4px;
-  background: #1c1c1c;
+  background: var(--na-superficie-honda);
   border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  box-shadow: var(--na-sombra-1);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -17,14 +17,14 @@
 
 .menu-ortografia-etiqueta {
   padding: 6px 10px 2px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
   font-size: 12px;
   line-height: 16px;
 }
 
 .menu-ortografia-nota {
   padding: 4px 10px 6px;
-  color: #8a8a8a;
+  color: var(--na-texto-3);
   font-size: 13px;
   line-height: 18px;
   overflow-wrap: anywhere;
@@ -39,7 +39,7 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #fff;
+  color: var(--na-texto);
   font: inherit;
   font-size: 14px;
   line-height: 18px;
@@ -47,13 +47,13 @@
   cursor: pointer;
 }
 .menu-ortografia-opcion:hover {
-  background: #2a2a2a !important;
+  background: var(--na-superficie-baja) !important;
 }
 
 /* Las sugerencias, en negrita y verde (como «la buena») */
 .menu-ortografia-sug {
   font-weight: 700;
-  color: #3fb950;
+  color: var(--na-primario-texto);
   overflow-wrap: anywhere;
 }
 
@@ -79,7 +79,7 @@
   width: 2px;
   height: 12px;
   border-radius: 1px;
-  background: #8a8a8a;
+  background: var(--na-texto-3);
 }
 .menu-ortografia-mas::after {
   transform: rotate(90deg);

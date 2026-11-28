@@ -1,40 +1,57 @@
-/* Componente "entidad-cabecera": Cabecera de cada entidad en la vista sucia: icono, nombre, decimales, función, menú y flechas. */
+/* Componente "entidad-cabecera": Cabecera de cada entidad en la vista sucia: icono, nombre, decimales, función, menú y
+   flechas. Va arriba de la tarjeta de la entidad (versión 5.3.2.0; ver DISENO.md → «Tarjeta de entidad»).
+   Patrón compartido con la cabecera de entidad-texto: si cambias una, cambia la otra. */
 
 .entidad-cabecera-caja {
   display: flex;
   align-items: center;
-  gap: 17px;
-  height: 30px;
-  margin: 0 0 9px -30px;
-  padding: 0 2px 0 4px;
-  border-bottom: 1px solid #008000;
-  font-size: 16px;
+  gap: var(--na-esp-5);
+  height: var(--na-alto-cabecera);
+  margin: 0 calc(-1 * var(--na-esp-2)) var(--na-esp-1) calc(-1 * var(--na-esp-2));
+  padding: 0 var(--na-esp-1) 0 var(--na-esp-2);
+  font-size: var(--na-letra-base);
+}
+
+/* Icono del tipo de entidad, dentro de un cuadradito verde suave (como los «chips» de Material). */
+.entidad-cabecera-chip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--na-radio-m);
+  background: var(--na-contenedor-primario);
 }
 
 .entidad-cabecera-texto {
   flex: none;
-  width: 16px;
-  height: 16px;
-  background: #fff;
+  width: 14px;
+  height: 14px;
+  background: var(--na-primario-suave);
 }
 
 .entidad-cabecera-nombre {
   flex: 1;
   min-width: 0;
+  height: 26px;
   margin: 0;
   padding: 0;
   border: 0;
   outline: none;
   background: transparent;
   font: inherit;
-  color: #fff;
-  caret-color: #1fe85c;
+  font-weight: var(--na-peso-fuerte);
+  letter-spacing: .2px;
+  color: var(--na-texto);
+  caret-color: var(--na-primario-vivo);
+  text-overflow: ellipsis;
 }
 
 .entidad-cabecera-coma-flotante {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: var(--na-icono-tam);
+  height: var(--na-icono-tam);
   padding: 0;
   border: 0;
   cursor: pointer;
@@ -42,8 +59,8 @@
 
 .entidad-cabecera-funcion {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: var(--na-icono-tam);
+  height: var(--na-icono-tam);
   padding: 0;
   border: 0;
   cursor: pointer;
@@ -64,10 +81,10 @@
   border: 0;
   border-radius: 50%;
   cursor: pointer;
-  transition: background-color .15s;
+  transition: background-color var(--na-rapido);
 }
 .entidad-cabecera-opciones-entidad:hover {
-  background: #a6a6a6 !important;
+  background: var(--na-texto-2) !important;
 }
 
 .entidad-cabecera-menu-2 {
@@ -76,13 +93,14 @@
   right: -6px;
   z-index: 40;
   min-width: 160px;
-  padding: 4px;
-  background: #1c1c1c;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  padding: var(--na-esp-2);
+  background: var(--na-neutro-10);
+  border: 1px solid var(--na-borde);
+  border-radius: var(--na-radio-l);
+  box-shadow: var(--na-sombra-1);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--na-esp-1);
 }
 
 .entidad-cabecera-opcion-menu {
@@ -91,44 +109,53 @@
   width: 100%;
   padding: 7px 10px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--na-radio-s);
   background: transparent;
-  color: #fff;
+  color: var(--na-texto);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--na-letra-m);
   line-height: 18px;
   text-align: left;
   cursor: pointer;
   white-space: nowrap;
 }
 .entidad-cabecera-opcion-menu:hover {
-  background: #2a2a2a !important;
+  background: var(--na-neutro-15) !important;
 }
 
-.entidad-cabecera-subir {
-  position: absolute;
-  right: -28px;
-  top: 7px;
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  border: 0;
-  cursor: pointer;
-  transform: rotate(-90deg);
-  mask: url(../../assets/angulo-pequeno-derecho.svg) center / 9px no-repeat;
-  -webkit-mask: url(../../assets/angulo-pequeno-derecho.svg) center / 9px no-repeat;
+/* Asa para mover la entidad (6.0.0.0; antes, flechas de subir y bajar): al final de la cabecera, separada de los botones
+   por una raya. Se arrastra para cambiar la entidad de sitio (js/app/arrastre.js). */
+.entidad-cabecera-orden {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--na-esp-1);
+  margin-left: var(--na-esp-1);
+  padding-left: var(--na-esp-3);
+  border-left: 1px solid var(--na-borde);
+  height: 18px;
 }
 
-.entidad-cabecera-bajar {
-  position: absolute;
-  right: -28px;
-  bottom: 2px;
-  width: 16px;
-  height: 16px;
+.entidad-cabecera-arrastrar {
+  flex: none;
+  width: 20px;
+  height: 22px;
   padding: 0;
   border: 0;
-  cursor: pointer;
-  transform: rotate(90deg);
-  mask: url(../../assets/angulo-pequeno-derecho.svg) center / 9px no-repeat;
-  -webkit-mask: url(../../assets/angulo-pequeno-derecho.svg) center / 9px no-repeat;
+  border-radius: var(--na-radio-s);
+  background: var(--na-icono);
+  cursor: grab;
+  touch-action: none; /* con el dedo, arrastra la entidad en vez de desplazar la página */
+  outline: none;
+  mask: url(../../assets/arrastrar.svg) center / 16px no-repeat;
+  -webkit-mask: url(../../assets/arrastrar.svg) center / 16px no-repeat;
+  transition: background-color var(--na-rapido);
+}
+.entidad-cabecera-arrastrar:hover,
+.entidad-cabecera-arrastrar:focus-visible,
+.entidades-arrastrando .entidad-cabecera-arrastrar {
+  background: var(--na-texto);
+}
+.entidad-cabecera-arrastrar:active {
+  cursor: grabbing;
 }

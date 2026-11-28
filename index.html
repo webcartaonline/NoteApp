@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <!-- Estilos: generales, estructura principal y uno por componente -->
+<link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="componentes/cabecera/cabecera.css">
@@ -48,6 +49,7 @@
 <link rel="stylesheet" href="componentes/ajustes-ayuda/ajustes-ayuda.css">
 <link rel="stylesheet" href="componentes/ajustes-actualizaciones/ajustes-actualizaciones.css">
 <link rel="stylesheet" href="componentes/ajustes-sinc/ajustes-sinc.css">
+<link rel="stylesheet" href="componentes/ajustes-personal/ajustes-personal.css">
 <link rel="stylesheet" href="componentes/lista-entidades/lista-entidades.css">
 <link rel="stylesheet" href="componentes/diagrama/diagrama.css">
 <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
@@ -117,6 +119,7 @@
 const Component = NoteApp.crearComponente(DCLogic);
 </script>
 <!-- Funciones generales (motor) y partes de la app. El orden importa. -->
+<script src="js/motor/colores.js"></script>
 <script src="js/motor/ventanas.js"></script>
 <script src="js/motor/menciones.js"></script>
 <script src="js/motor/formulas.js"></script>
@@ -136,6 +139,7 @@ const Component = NoteApp.crearComponente(DCLogic);
 <script src="js/app/avisos.js"></script>
 <script src="js/app/entidades.js"></script>
 <script src="js/app/vista-entidades.js"></script>
+<script src="js/app/arrastre.js"></script>
 <script src="js/app/pestanas.js"></script>
 <script src="js/app/busqueda.js"></script>
 <script src="js/app/exportar.js"></script>
@@ -149,6 +153,7 @@ const Component = NoteApp.crearComponente(DCLogic);
 <script src="js/app/ajustes-actualizaciones.js"></script>
 <script src="js/app/ajustes-sinc.js"></script>
 <script src="js/app/ajustes-orto.js"></script>
+<script src="js/app/ajustes-personal.js"></script>
 <script src="js/app/lista-entidades.js"></script>
 <script src="js/app/lineas.js"></script>
 <script src="js/app/ortografia.js"></script>

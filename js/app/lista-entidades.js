@@ -81,7 +81,7 @@ NoteApp.partes.push(Base => class extends Base {
         let val = 'ND'; try { val = fmt(get(e.name)); } catch (_) {}
         filas.push({ key, head: false, item: true, name: e.name, desc: e.desc, hasDesc: !!e.desc, val, ic: leMask(e.icon || ENT_ICON.expr),
           menu: abierto, hasRuta: !!ruta, ruta, soloNombre: '=' + e.name,
-          copyColor: copiado ? '#008000' : abierto ? '#fff' : '#8a8a8a', copyTitle: copiado ? 'Copiado' : 'Copiar la ruta o el nombre',
+          copyColor: copiado ? 'var(--na-primario)' : abierto ? '#fff' : '#8a8a8a', copyTitle: copiado ? 'Copiado' : 'Copiar la ruta o el nombre',
           toggleMenu: () => this.leSet({ menu: abierto ? null : key }),
           copiarRuta: () => this.leCopiar(ruta, key), copiarNombre: () => this.leCopiar('=' + e.name, key) });
       });
@@ -92,7 +92,7 @@ NoteApp.partes.push(Base => class extends Base {
   // Valores para las plantillas (se añaden en renderVals). W = makeWorld(s) de este dibujo.
   leVals(s, W) {
     const L = s.elist, hay = !!this.curSheet(s), on = !!(L && L.on) && hay;
-    const v = { leOn: on, leBtn: hay, leToggle: () => this.leToggle(), leColor: on ? '#008000' : '#8a8a8a', leTitle: on ? 'Cerrar la lista de entidades' : 'Lista de entidades: consulta nombres, valores y rutas' };
+    const v = { leOn: on, leBtn: hay, leToggle: () => this.leToggle(), leColor: on ? 'var(--na-primario)' : '#8a8a8a', leTitle: on ? 'Cerrar la lista de entidades' : 'Lista de entidades: consulta nombres, valores y rutas' };
     if (!on) return v;
     const d = this.leDatos(s, W), f = L.f || {};
     v.leFiltros = LE_WINS.map(k => ({ txt: LE_NOMBRE[k], on: !!f[k], cls: f[k] ? 'lista-entidades-filtro-on' : '', pick: () => this.leFiltro(k), title: f[k] ? 'Dejar de buscar en ' + LE_NOMBRE[k] : 'Buscar también en ' + LE_NOMBRE[k] }));

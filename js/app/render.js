@@ -35,8 +35,11 @@ NoteApp.partes.push(Base => class extends Base {
       addText: () => this.addText(),
       toasts: (s.toasts || []).map(t => ({ ...t, close: () => this.setState(st => ({ toasts: (st.toasts || []).filter(x => x.id !== t.id) })) })),
       dirty,
-      entGap: dirty ? '34px' : '27px',
-      entities: dg ? [] : entList.map((e, i) => Object.assign(this.entView(e, i, entList, get, dirty), { tipo: e.type })),
+      entGap: dirty ? 'var(--na-esp-5)' : '27px',
+      entities: dg ? [] : entList.map((e, i) => Object.assign(this.entView(e, i, entList, get, dirty), { tipo: e.type, cardCls: entCardCls(e, i, dirty) + (s.entDrag && s.entDrag.id === e.id ? ' entidades-arrastrando' : '') })),
+      // Arrastrar entidades (js/app/arrastre.js): raya del destino
+      entDragLinea: !!(s.entDrag && s.entDrag.y != null), entDragY: s.entDrag && s.entDrag.y != null ? s.entDrag.y + 'px' : '0px',
+      entDragOn: !!s.entDrag, entDragNombre: s.entDrag ? s.entDrag.nombre : '', entDragIcono: s.entDrag ? s.entDrag.icono : ENT_ICON.expr,
       addExpr: () => this.addEnt('expr'),
       addToggle: () => this.addEnt('toggle'),
       addTable: () => this.addEnt('table'),
@@ -59,7 +62,7 @@ NoteApp.partes.push(Base => class extends Base {
       taRef: this.taRef,
       clean: s.clean,
       knobLeft: s.clean ? '16px' : '0px',
-      knobColor: s.clean ? '#008000' : '#8a8a8a',
+      knobColor: s.clean ? 'var(--na-primario)' : '#8a8a8a',
       toggleView: () => this.toggleView(),
       // Campos de texto MKD (componente panel-texto, uno por campo; cada uno recibe sus valores en "c").
       // Notas: la fila de campos de la hoja (campos, js/app/campos.js). Diagrama: el campo flotante (dgCampo).
@@ -69,7 +72,7 @@ NoteApp.partes.push(Base => class extends Base {
       stopBar: e => e.stopPropagation(),
       fsPick: () => this.fsPick(),
       fsIcon: s.fs === 'on' ? '#fff' : '#5a5a5a',
-      fsDot: s.fs === 'on' ? '#00a000' : s.fs === 'perm' || s.fs === 'err' ? '#d08a00' : 'transparent',
+      fsDot: s.fs === 'on' ? 'var(--na-primario-hover)' : s.fs === 'perm' || s.fs === 'err' ? '#d08a00' : 'transparent',
       fsTitle: !FS_OK ? 'Guardar en carpeta: solo disponible en Chrome o Edge de ordenador' : s.fs === 'on' ? 'Espacio de trabajo «' + s.fsName + '»: todo se guarda en esta carpeta. Clic para abrir otra carpeta (otro espacio de trabajo)' : s.fs === 'perm' ? 'Clic para volver a dar permiso a la carpeta «' + s.fsName + '»' : s.fs === 'err' ? 'Problema con la carpeta «' + s.fsName + '». Clic para reintentar' : 'Clic para elegir la carpeta (espacio de trabajo) donde guardar todo',
       isNotas: nt,
       isAgenda: ag,
@@ -93,7 +96,7 @@ NoteApp.partes.push(Base => class extends Base {
       dgMkdBtn: dg && !!sheet,
       dgMkdOn: dg && !!(sheet && sheet.mkd),
       dgMkdToggle: () => this.dgMkdToggle(),
-      dgMkdColor: dg && sheet && sheet.mkd ? '#008000' : '#8a8a8a',
+      dgMkdColor: dg && sheet && sheet.mkd ? 'var(--na-primario)' : '#8a8a8a',
       dgMkdTitle: dg && sheet && sheet.mkd ? 'Ocultar el campo de texto MKD' : 'Mostrar el campo de texto MKD de esta hoja',
       dgFlotDown: e => this.dgFlotDown(e)
     };
