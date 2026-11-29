@@ -30,6 +30,13 @@
 //   Quien abra la app y no haya visto esa versión verá la ventana. Si se ha saltado varias, las ve todas juntas.
 const NA_NOVEDADES = [
   {
+    version: '6.0.0.1',
+    fecha: '29 de noviembre de 2026',
+    cambios: [
+      { titulo: 'El punto de la carpeta ya no cambia de color', tipos: ['correccion'], texto: 'El puntito junto al icono de la carpeta (abajo a la izquierda) y los de Ajustes › Sincronización tomaban el color de la app. Con el naranja, parecía que había un problema aunque todo fuera bien. Ahora el punto es siempre verde cuando la carpeta está conectada y naranja solo cuando falta algo, elijas el color que elijas.' }
+    ]
+  },
+  {
     version: '6.0.0.0',
     fecha: '28 de noviembre de 2026',
     cambios: [
@@ -61,16 +68,6 @@ const NA_NOVEDADES = [
     fecha: '24 de noviembre de 2026',
     cambios: [
       { titulo: 'Más espacio para el texto en las hojas sin entidades', texto: 'Si una hoja de Notas no tiene ninguna entidad, ya no se guarda el hueco vacío de la derecha: los campos de texto ocupan todo el ancho. El último campo (con su copia limpia, si la tiene) se estira hasta el borde, y si solo hay uno, ocupa toda la hoja. Por ejemplo, una hoja solo con apuntes se lee a lo ancho. En cuanto añades una entidad, su columna vuelve a aparecer.', tipos: ['visual'] }
-    ]
-  },
-  {
-    version: '5.0.0.1',
-    fecha: '24 de noviembre de 2026',
-    cambios: [
-      { titulo: 'Varios campos de texto en una misma hoja', texto: 'Encima del texto de cada hoja de Notas hay un circulito nuevo, a la derecha del botón de exportar. Al pulsarlo eliges «Crear nuevo campo» y aparece a la derecha otro campo de texto vacío, separado del primero, para organizar tus ideas desde cero sin crear otra hoja. Por ejemplo: escribes deprisa unas ideas en el primero y las pasas a limpio en el segundo. Puedes añadir todos los que quieras; si no caben, aparece una barra abajo para moverte a los lados.', tipos: ['visual', 'estructural'] },
-      { titulo: 'Copia limpia: ve el resultado mientras escribes', texto: 'En el mismo menú, «Crear copia limpia» pone a la derecha de un campo otro pegado a él, unidos por una línea verde, que enseña siempre ese texto en vista limpia y al momento. Así escribes en la vista sucia y a la vez ves cómo queda. Los dos bajan y suben juntos y miden lo mismo (se ensanchan desde el borde de la copia). En la copia puedes marcar casillas y copiar.', tipos: ['visual', 'estructural'] },
-      { titulo: 'Cada campo va por su cuenta', texto: 'Cada campo tiene su buscador, su botón de copiar y su botón de exportar, que solo tocan su texto (el archivo de un segundo campo se llama, por ejemplo, «Nota - Hoja (2).md»). El botón de ocultar las entidades deja a todo el ancho solo el campo donde lo pulsas y su copia limpia. Para quitar un campo añadido, usa «Eliminar campo» en su circulito.', tipos: ['visual', 'estructural'] },
-      { titulo: 'Los campos cortados siguen redondeados', texto: 'Cuando te desplazas a los lados y un campo queda cortado por el borde, ese borde se ve con las esquinas redondeadas, igual que las suyas, en vez de un corte recto. Y la barra de desplazamiento de abajo es ahora igual de fina que las demás.', tipos: ['correccion'] }
     ]
   }
 ];

@@ -106,7 +106,7 @@
   border-radius: 50%;
   background: var(--na-desactivado);
 }
-.ajustes-sinc-punto-ok { background: var(--na-primario-hover); }
+.ajustes-sinc-punto-ok { background: var(--na-correcto); } /* fijo: no cambia con el color principal */
 .ajustes-sinc-punto-aviso { background: var(--na-aviso); }
 
 /* ===== Mensaje con el resultado de la última acción ===== */
@@ -132,7 +132,7 @@
   height: 8px;
   margin-top: 6px;
   border-radius: 50%;
-  background: var(--na-primario-hover);
+  background: var(--na-correcto);
 }
 .ajustes-sinc-estado-aviso .ajustes-sinc-estado-punto { background: var(--na-aviso); }
 .ajustes-sinc-estado-error .ajustes-sinc-estado-punto { background: var(--na-error); }

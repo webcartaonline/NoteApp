@@ -118,6 +118,8 @@
   --na-peligro-hover:  var(--na-rojo-35);
   --na-ortografia:     var(--na-rojo-60);
   --na-aviso:          var(--na-naranja-50);
+  --na-correcto:       var(--na-verde-45);  /* punto de «todo bien» (carpeta conectada, sincronizado). Fijo: NO cambia con el
+                                              color principal, para no confundirse con el aviso naranja si el principal es naranja */
 
   /* Capas de estado (Material): se ponen ENCIMA de un fondo para indicar hover / pulsado */
   --na-capa-hover:   rgba(255,255,255,.06);

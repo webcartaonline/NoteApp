@@ -72,7 +72,7 @@ NoteApp.partes.push(Base => class extends Base {
       stopBar: e => e.stopPropagation(),
       fsPick: () => this.fsPick(),
       fsIcon: s.fs === 'on' ? '#fff' : '#5a5a5a',
-      fsDot: s.fs === 'on' ? 'var(--na-primario-hover)' : s.fs === 'perm' || s.fs === 'err' ? '#d08a00' : 'transparent',
+      fsDot: s.fs === 'on' ? 'var(--na-correcto)' : s.fs === 'perm' || s.fs === 'err' ? 'var(--na-aviso)' : 'transparent', // colores fijos: no cambian con el color principal
       fsTitle: !FS_OK ? 'Guardar en carpeta: solo disponible en Chrome o Edge de ordenador' : s.fs === 'on' ? 'Espacio de trabajo «' + s.fsName + '»: todo se guarda en esta carpeta. Clic para abrir otra carpeta (otro espacio de trabajo)' : s.fs === 'perm' ? 'Clic para volver a dar permiso a la carpeta «' + s.fsName + '»' : s.fs === 'err' ? 'Problema con la carpeta «' + s.fsName + '». Clic para reintentar' : 'Clic para elegir la carpeta (espacio de trabajo) donde guardar todo',
       isNotas: nt,
       isAgenda: ag,
