@@ -30,6 +30,13 @@
 //   Quien abra la app y no haya visto esa versión verá la ventana. Si se ha saltado varias, las ve todas juntas.
 const NA_NOVEDADES = [
   {
+    version: '6.2.1.0',
+    fecha: '30 de noviembre de 2026',
+    cambios: [
+      { titulo: 'Copia y pega entidades', tipos: ['visual', 'estructural'], texto: 'Ahora puedes copiar una entidad entera (con su descripción, sus fórmulas, sus datos, las filas y columnas de una tabla…) y pegarla en otra hoja, en otra nota o incluso en otro espacio de trabajo. En la vista sucia, el punto de cada entidad tiene «Copiar entidad»; el de un separador, «Copiar sección» (el separador y todo lo que tiene debajo), y el punto de arriba a la derecha, «Copiar todas las entidades». Para pegar, elige «Pegar» en el punto de arriba a la derecha (al final de la hoja) o «Pegar debajo» en el de una entidad. Si ya hay una con el mismo nombre, la pegada lleva un número (Precio_2) y sus fórmulas se corrigen solas.' }
+    ]
+  },
+  {
     version: '6.1.0.0',
     fecha: '30 de noviembre de 2026',
     cambios: [
@@ -61,13 +68,6 @@ const NA_NOVEDADES = [
     fecha: '27 de noviembre de 2026',
     cambios: [
       { titulo: 'Barra de abajo de los campos, bien centrada', tipos: ['correccion'], texto: 'La barra para moverte a los lados entre varios campos de texto estaba casi pegada a los campos. Ahora queda justo en medio, con el mismo espacio por encima (hasta los campos) que por debajo (hasta el borde del recuadro gris).' }
-    ]
-  },
-  {
-    version: '5.2.1.0',
-    fecha: '25 de noviembre de 2026',
-    cambios: [
-      { titulo: 'Corrector ortográfico', tipos: ['visual', 'estructural'], texto: 'NoteApp ahora subraya en rojo las palabras mal escritas del texto de tus hojas, con el diccionario de español. No corrige nada solo: haz clic derecho sobre una palabra subrayada y elige la buena en «Quisiste decir…» (por ejemplo, «ecsamen» → «examen»). Si la palabra está bien (un nombre, un pueblo…), pulsa «Añadir al diccionario» y no se volverá a marcar. Funciona sin internet, y en Ajustes › Ortografía puedes apagarlo y ver tus palabras.' }
     ]
   }
 ];

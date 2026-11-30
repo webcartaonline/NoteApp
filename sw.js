@@ -1,7 +1,7 @@
 // Service worker de NoteApp: permite instalar la app y abrirla sin conexión.
 // Siempre intenta cargar la versión más reciente; la copia guardada solo se usa sin conexión.
 // Si añades o quitas archivos de la app, actualiza la lista APP y sube el número de VERSION.
-const VERSION = 'noteapp-v58';
+const VERSION = 'noteapp-v59';
 const APP = [
   '/',
   '/index.html',
@@ -25,6 +25,7 @@ const APP = [
   '/js/motor/espacios.js',
   '/js/motor/calculos.js',
   '/js/motor/ortografia.js',
+  '/js/motor/portapapeles.js',
   '/js/app/estado-inicial.js',
   '/js/app/base.js',
   '/js/app/carpeta.js',
@@ -32,6 +33,7 @@ const APP = [
   '/js/app/entidades.js',
   '/js/app/vista-entidades.js',
   '/js/app/arrastre.js',
+  '/js/app/portapapeles.js',
   '/js/app/pestanas.js',
   '/js/app/busqueda.js',
   '/js/app/exportar.js',

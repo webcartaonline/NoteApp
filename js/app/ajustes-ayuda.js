@@ -163,9 +163,18 @@ const AYUDA = [
         '1. Cítala en el texto con un igual pegado a su nombre.',
         'En la **vista sucia** cada entidad va en su tarjeta: arriba su icono, su nombre y sus botones; debajo, sus datos. Los separadores hacen de título de cada grupo.',
         'Para **cambiar una entidad de sitio**, arrastra el asa de seis puntos de la derecha de su cabecera: una raya de color te enseña dónde quedará; suéltala ahí. Si la acercas al borde de arriba o de abajo, la columna se desplaza sola. Pulsa **Esc** para dejarla donde estaba. Con el teclado: lleva el foco al asa con **Tab** y usa las flechas **arriba** y **abajo**.',
-        'El punto de cada entidad abre sus opciones: duplicarla o borrarla. Si le cambias el nombre, todo lo que la cita se actualiza solo, también en otras hojas y notas.'
+        'El punto de cada entidad abre sus opciones: copiarla, pegar debajo lo que hayas copiado, duplicarla o borrarla. Si le cambias el nombre, todo lo que la cita se actualiza solo, también en otras hojas y notas.'
       ], ej: ['El subtotal es **=Subtotal €**'],
         nota: ['El botón **fx** de cada entidad, en la vista sucia, cambia entre ver sus datos o solo su resultado.'] },
+      { t: 'Copiar y pegar entidades', p: [
+        'Puedes copiar una entidad **entera** (su nombre, descripción, fórmulas, datos, filas y columnas, casillas…) y pegarla en otra hoja, en otra nota o **en otro espacio de trabajo**. Todo en la **vista sucia**:',
+        '- **Una entidad**: en el punto de su cabecera, **Copiar entidad** (en un texto de la Agenda, **Copiar texto**).',
+        '- **Una sección**: en el punto de un separador, **Copiar sección**: copia el separador y todas las entidades que tiene debajo, hasta el siguiente.',
+        '- **Todas las de la hoja**: en el punto de arriba a la derecha (junto a las hojas), **Copiar todas las entidades**.',
+        'Para pegar, ve a la hoja que quieras (cambia de espacio de trabajo si hace falta) y elige **Pegar** en el punto de arriba a la derecha: se ponen al final. O **Pegar debajo** en el punto de una entidad: se ponen justo debajo de ella. Puedes pegar lo mismo tantas veces como quieras, hasta que copies otra cosa.',
+        'Si en esa hoja ya hay una entidad con el mismo nombre, la pegada lleva un número al final (**Precio** pasa a **Precio_2**) y las fórmulas de lo que pegaste juntas se corrigen solas para seguir usándose entre ellas.'
+      ], ficha: [['Copias', 'Precio (10) y Total (Precio * 2)'], ['Pegas en una hoja con otro Precio', 'Precio_2 y Total = Precio_2 * 2'], ['Resultado de Total', '20']],
+        nota: ['Si una fórmula usa una entidad que no has copiado, buscará una con ese mismo nombre en la hoja donde la pegas. Para llevarte un cálculo completo, copia la sección o todas las entidades.', 'Las entidades de Notas solo se pegan en Notas y las de la Agenda en la Agenda (las que existen en las dos, como la lógica, el interruptor o el separador, en cualquiera). Lo copiado se queda en este navegador.'] },
       { t: 'Expresión', ic: 'entrada-numerica', p: [
         'Hace una cuenta con `+` (sumar), `-` (restar), `*` (multiplicar), `/` (dividir) y paréntesis. Puede usar números y otras entidades por su nombre.',
         'Como en una calculadora, primero se multiplica y divide, y después se suma y resta: `2 + 3 * 4` da 14.'

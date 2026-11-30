@@ -9,6 +9,11 @@ function entCardCls(e, i, dirty) {
   return 'entidades-tarjeta';
 }
 NoteApp.partes.push(Base => class extends Base {
+  // Opciones de copiar y pegar del menú de cada entidad (js/app/portapapeles.js).
+  entMenuClip(e) {
+    const c = this.state.entClip;
+    return { copy: () => this.entCopiar(e.id, e.type === 'sep'), canPaste: !!c, paste: () => this.entPegar(e.id), pasteTxt: c && c.n > 1 ? 'Pegar ' + c.n + ' debajo' : 'Pegar debajo' };
+  }
   entView(e, idx, list, get, dirty) {
     const s = this.state, t = e.type;
     if (t === 'sep') return {
@@ -23,7 +28,8 @@ NoteApp.partes.push(Base => class extends Base {
       arrastrar: ev => this.arrInicio(ev, e.id), arrTecla: ev => this.arrTecla(ev, e.id), // asa para mover (js/app/arrastre.js)
       menuOpen: s.entMenu === e.id, menuDot: s.entMenu === e.id ? 'var(--na-texto-2)' : 'var(--na-icono)',
       toggleMenu: () => this.setState(st => ({ entMenu: st.entMenu === e.id ? null : e.id })),
-      duplicate: () => this.duplicateEnt(e.id), remove: () => this.removeEnt(e.id)
+      duplicate: () => this.duplicateEnt(e.id), remove: () => this.removeEnt(e.id),
+      ...this.entMenuClip(e)
     };
     if (t === 'text') {
       const src = e.lines && e.lines.length ? e.lines : [{ id: e.id + 'l', text: '' }];
@@ -35,7 +41,8 @@ NoteApp.partes.push(Base => class extends Base {
         arrastrar: ev => this.arrInicio(ev, e.id), arrTecla: ev => this.arrTecla(ev, e.id), // asa para mover (js/app/arrastre.js)
         menuOpen: s.entMenu === e.id, menuDot: s.entMenu === e.id ? 'var(--na-texto-2)' : 'var(--na-icono)',
         toggleMenu: () => this.setState(st => ({ entMenu: st.entMenu === e.id ? null : e.id })),
-        duplicate: () => this.duplicateEnt(e.id), remove: () => this.removeEnt(e.id)
+        duplicate: () => this.duplicateEnt(e.id), remove: () => this.removeEnt(e.id),
+      ...this.entMenuClip(e)
       };
     }
     const v = {
@@ -59,6 +66,7 @@ NoteApp.partes.push(Base => class extends Base {
       menuOpen: s.entMenu === e.id, menuDot: s.entMenu === e.id ? 'var(--na-texto-2)' : 'var(--na-icono)',
       toggleMenu: () => this.setState(st => ({ entMenu: st.entMenu === e.id ? null : e.id })),
       duplicate: () => this.duplicateEnt(e.id), remove: () => this.removeEnt(e.id),
+      ...this.entMenuClip(e),
       onDesc: ev => { const d = ev.target.value.slice(0, DESC_MAX); this.updEnt(e.id, x => ({ ...x, desc: d })); }
     };
     const setExpr = val => this.updEnt(e.id, x => ({ ...x, expr: val }));

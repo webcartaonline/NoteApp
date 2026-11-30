@@ -15,6 +15,8 @@
         <button onClick="{{ e.toggleMenu }}" aria-label="Opciones del separador" aria-haspopup="menu" aria-expanded="{{ e.menuOpen }}" title="Opciones" class="entidad-separador-opciones-separador" style="background:{{ e.menuDot }};"></button>
         <sc-if value="{{ e.menuOpen }}" hint-placeholder-val="{{ false }}">
           <div role="menu" class="entidad-separador-menu-2">
+            <button role="menuitem" onClick="{{ e.copy }}" title="Copia el separador y las entidades que tiene debajo, hasta el siguiente separador" class="entidad-separador-opcion-menu">Copiar sección</button>
+            <sc-if value="{{ e.canPaste }}" hint-placeholder-val="{{ false }}"><button role="menuitem" onClick="{{ e.paste }}" class="entidad-separador-opcion-menu">{{ e.pasteTxt }}</button></sc-if>
             <button role="menuitem" onClick="{{ e.duplicate }}" class="entidad-separador-opcion-menu">Duplicar separador</button>
             <button role="menuitem" onClick="{{ e.remove }}" class="entidad-separador-opcion-menu">Borrar separador</button>
           </div>

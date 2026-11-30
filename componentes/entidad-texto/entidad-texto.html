@@ -12,6 +12,8 @@
         <button onClick="{{ e.toggleMenu }}" aria-label="Opciones" aria-haspopup="menu" aria-expanded="{{ e.menuOpen }}" title="Opciones" class="entidad-cabecera-opciones-entidad" style="background:{{ e.menuDot }};"></button>
         <sc-if value="{{ e.menuOpen }}" hint-placeholder-val="{{ false }}">
           <div role="menu" class="entidad-cabecera-menu-2">
+            <button role="menuitem" onClick="{{ e.copy }}" class="entidad-cabecera-opcion-menu">Copiar texto</button>
+            <sc-if value="{{ e.canPaste }}" hint-placeholder-val="{{ false }}"><button role="menuitem" onClick="{{ e.paste }}" class="entidad-cabecera-opcion-menu">{{ e.pasteTxt }}</button></sc-if>
             <button role="menuitem" onClick="{{ e.duplicate }}" class="entidad-cabecera-opcion-menu">Duplicar texto</button>
             <button role="menuitem" onClick="{{ e.remove }}" class="entidad-cabecera-opcion-menu">Borrar texto</button>
           </div>

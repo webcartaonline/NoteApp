@@ -53,6 +53,11 @@ NoteApp.partes.push(Base => class extends Base {
       sheetItemOpacity: sheet ? 1 : 0.4,
       noteItemOpacity: note ? 1 : 0.4,
       toggleMenu: () => this.setState(st => ({ menu: !st.menu })),
+      // Copiar y pegar entidades (js/app/portapapeles.js): solo en Notas y Agenda, con una hoja abierta
+      entCanCopyAll: !dg && !!sheet && entList.length > 0, entCopyAll: () => this.entCopiar(null),
+      entCanPaste: !dg && !!sheet && !!s.entClip, entPasteEnd: () => this.entPegar(null),
+      entPasteTxt: s.entClip ? (s.entClip.n > 1 ? 'Pegar ' + s.entClip.n + ' entidades' : 'Pegar «' + s.entClip.nombre + '»') : '',
+      entPasteTitle: 'Pega lo copiado al final de esta hoja',
       deleteSheet: () => this.askDelete('sheet'), // abre la ventana de confirmación (js/app/confirmar.js)
       deleteNote: () => this.askDelete('note'),
       deleteNoteTxt: dg ? 'Eliminar diagrama' : 'Eliminar nota',
