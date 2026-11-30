@@ -1,6 +1,9 @@
 // Líneas de texto: teclado y edición de cada línea (lineHandlers) y cómo se dibuja cada una (mkdLines).
 // Opacidad del texto que no coincide mientras se usa el buscador del panel de texto (se oscurece).
 const DIM_BUSCAR = '0.35';
+// Colores del texto MKD (css/tokens.css): el texto normal, un poco menos brillante que el blanco (no cansa la vista);
+// la negrita, la cursiva y los títulos conservan el blanco (realce). El título 6 (######) sigue en gris.
+const MKD_TEXTO = 'var(--na-texto-mkd)', MKD_REALCE = 'var(--na-texto-mkd-realce)', MKD_H6 = 'var(--na-texto-2)';
 // Subrayado de las palabras mal escritas (corrector ortográfico): línea roja ondulada.
 const ORTO_RAYA = 'underline wavy #e5534b';
 NoteApp.partes.push(Base => class extends Base {
@@ -133,7 +136,7 @@ NoteApp.partes.push(Base => class extends Base {
     }
     v.segs = cleanSegs(ln.text, ci.s, ci.e, ci.kind === 'copy').map(x => segV(x, false, ln));
     if (ci.kind === 'copy') { Object.assign(v, { chipBg: '#333', chipPad: '3px 4px 3px 9px' }); this.cellCopy(v, ln, k, null, () => ({ ...copyRangeTexts(ln.text, ci.s, ci.e), what: 'Celda copiable' })); }
-    else if (ci.kind === 'h') Object.assign(v, { fw: 700, fs: ({ 1: '20px', 2: '18px', 3: '17px' })[ci.lvl] || '16px', color: ci.lvl === 6 ? '#a6a6a6' : 'inherit' });
+    else if (ci.kind === 'h') Object.assign(v, { fw: 700, fs: ({ 1: '20px', 2: '18px', 3: '17px' })[ci.lvl] || '16px', color: ci.lvl === 6 ? MKD_H6 : MKD_REALCE });
     else if (ci.kind === 'li') Object.assign(v, { hasMarker: true, marker: ci.li === 'ul' ? '•' : ci.n + '.' });
     else if (ci.kind === 'quote') Object.assign(v, { bar: 'inset 3px 0 0 var(--na-primario)', pl: '17px', color: '#cfcfcf' });
     return v;
@@ -251,7 +254,7 @@ NoteApp.partes.push(Base => class extends Base {
       const cont = !!prevB && ((isFence(b) && isFence(prevB) && prevB.from === b.from) || (b.kind === 'quote' && prevB.kind === 'quote') || (isTab(b) && isTab(prevB) && prevB.from === b.from) || (isList(b) && b.iq && isList(prevB) && prevB.iq));
       const mt = idx === 0 || cont ? '0px' : (blocks && isList(b) && isList(prevB) && !b.h && !prevB.h) ? '6px' : (head || prevHead) ? '25px' : '13px';
       prevHead = head; prevB = b;
-      const v = { pad: '0px', bg: 'transparent', rad: '0px', bar: 'none', color: hl === 6 ? '#a6a6a6' : '#fff', ff: 'inherit', isHr: false, isRow: false, cells: [], cols: 'none', hasMarker: false, marker: '', mkLeft: '0px', mkTop: '0px', hasCopy: false, showText: true, onCopy: null, copyTitle: '', copyColor: '#8a8a8a' };
+      const v = { pad: '0px', bg: 'transparent', rad: '0px', bar: 'none', color: hl === 6 ? MKD_H6 : head ? MKD_REALCE : MKD_TEXTO, ff: 'inherit', isHr: false, isRow: false, cells: [], cols: 'none', hasMarker: false, marker: '', mkLeft: '0px', mkTop: '0px', hasCopy: false, showText: true, onCopy: null, copyTitle: '', copyColor: '#8a8a8a' };
       let segs;
       if (!blocks) segs = rawSegs(ln.text);
       else if (b.kind === 'hr') { segs = []; v.isHr = true; v.showText = false; }
@@ -276,7 +279,7 @@ NoteApp.partes.push(Base => class extends Base {
           segs = ib.kind === 'hr' || ib.hr ? [] : cleanSegs(ln.text, Math.min(at, Math.max(b.start, b.end)), b.end, true);
           let left = 14;
           const mark = (x, li, num) => Object.assign(v, { hasMarker: true, mkLeft: x + 'px', mkTop: padT, marker: li === 'ul' ? '•' : num + '.' });
-          const hd = h => { if (!h) return; [fs, lh] = HEAD[h] || ['16px', '25px']; v.fw = 700; if (h === 6) v.color = '#a6a6a6'; };
+          const hd = h => { if (!h) return; [fs, lh] = HEAD[h] || ['16px', '25px']; v.fw = 700; if (h === 6) v.color = MKD_H6; else if (v.color === MKD_TEXTO) v.color = MKD_REALCE; };
           const bars = L => { v.bg = qGrad(left, L, '#2a2a2a', '#2a2a2a'); left += 17 + (L - 1) * 14; v.color = '#cfcfcf'; };
           if (ib.kind === 'hr') { v.isHr = true; v.showText = false; }
           else if (ib.kind === 'ul' || ib.kind === 'ol') { const ind = ib.lvl * 24; mark(14 + ind, ib.kind, ib.num); left = 14 + ind + 28; if (ib.iq) bars(ib.iq); hd(ib.h); }
@@ -311,20 +314,28 @@ NoteApp.partes.push(Base => class extends Base {
             if (b.h) { [fs, lh] = HEAD[b.h] || ['16px', '25px']; v.fw = 700; }
             if (b.li) { const ind = b.ilvl * 24; left = PL + ind + 28; Object.assign(v, { hasMarker: true, mkLeft: (PL + ind) + 'px', mkTop: top, marker: b.li === 'ul' ? '•' : b.num + '.' }); }
           }
-          Object.assign(v, { bg: '#242424', bar: bars.join(', '), color: b.h === 6 ? '#a6a6a6' : '#cfcfcf', pad: top + ' 14px ' + (b.last ? '8px' : '0px') + ' ' + left + 'px', rad: '0 ' + (b.first ? '6px' : '0') + ' ' + (b.last ? '6px' : '0') + ' 0' });
+          Object.assign(v, { bg: '#242424', bar: bars.join(', '), color: b.h === 6 ? MKD_H6 : '#cfcfcf', pad: top + ' 14px ' + (b.last ? '8px' : '0px') + ' ' + left + 'px', rad: '0 ' + (b.first ? '6px' : '0') + ' ' + (b.last ? '6px' : '0') + ' 0' });
         } else if (isList(b)) {
           const ind = b.lvl * 24;
           Object.assign(v, { pad: '0 0 0 ' + (ind + 28) + 'px', hasMarker: true, mkLeft: ind + 'px', marker: b.kind === 'ul' ? '•' : b.num + '.' });
           if (b.iq) {
             // Anotación dentro de un punto de lista (- > x): rayas verdes y fondo a partir del texto del punto.
             const x0 = ind + 28, top = b.iqFirst ? '8px' : '0px';
-            Object.assign(v, { bg: qGrad(x0, b.iq, '#242424'), color: b.h === 6 ? '#a6a6a6' : '#cfcfcf', mkTop: top,
+            Object.assign(v, { bg: qGrad(x0, b.iq, '#242424'), color: b.h === 6 ? MKD_H6 : '#cfcfcf', mkTop: top,
               pad: top + ' 14px ' + (b.iqLast ? '8px' : '0px') + ' ' + (x0 + 17 + (b.iq - 1) * 14) + 'px' });
           }
         }
       }
       if (!ln.text && !focused && src.length === 1) segs = [{ t: 'text', text: 'Escribe aquí…', off: 0, color: DIM }];
       segs = segs.map(sg => segV(sg, focused, ln));
+      // Negrita y cursiva conservan el blanco de siempre (el texto normal va en MKD_TEXTO, un poco más suave). Solo donde
+      // el texto va en el color normal: en un título 6 o en una anotación conservan el color de su formato.
+      const realce = (sg, base) => { if (sg.isText && base === MKD_TEXTO && sg.color === 'inherit' && (sg.fw === 700 || sg.fst === 'italic')) sg.color = MKD_REALCE; };
+      segs.forEach(sg => realce(sg, v.color));
+      if (v.isRow) v.cells.forEach(c => {
+        if (b.head && c.color === 'inherit') c.color = MKD_REALCE; // la fila de títulos de la tabla va en negrita
+        c.segs.forEach(sg => realce(sg, c.color === 'inherit' ? v.color : c.color));
+      });
       // Búsqueda: se busca en todo el texto visible de la línea (texto normal, código, enlaces, menciones y
       // celdas de tabla) y se resalta en verde sea cual sea su formato. Mientras se busca, el resto del texto
       // se oscurece (runs con op = DIM_BUSCAR; los demás elementos, en panel-texto.css con [data-buscando="1"]).

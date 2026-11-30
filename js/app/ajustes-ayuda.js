@@ -84,7 +84,8 @@ const AYUDA = [
         'Rodea el texto con estos símbolos, sin espacios por dentro:',
         '- `**texto**` para la **negrita** y `*texto*` para la *cursiva*.',
         '- `~~texto~~` para el ~~tachado~~.',
-        '- `_texto_` para el _color_.'
+        '- `_texto_` para el _color_.',
+        'El texto normal se ve en un blanco un poco más suave, para que no canse la vista; la **negrita** y la *cursiva* conservan el blanco de siempre, así destacan más.'
       ], ej: [
         '**Negrita**, *cursiva* y ***las dos***',
         '~~Tachado~~ y _en color_',

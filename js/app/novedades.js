@@ -30,6 +30,13 @@
 //   Quien abra la app y no haya visto esa versión verá la ventana. Si se ha saltado varias, las ve todas juntas.
 const NA_NOVEDADES = [
   {
+    version: '6.1.0.0',
+    fecha: '30 de noviembre de 2026',
+    cambios: [
+      { titulo: 'Texto más cómodo de leer', tipos: ['visual'], texto: 'El texto normal de las hojas se ve ahora en un blanco un poco más suave, para que no canse tanto la vista sobre el fondo oscuro. La negrita y la cursiva conservan el blanco de siempre, así destacan más: por ejemplo, si escribes «compra pan y leche» con «pan» en negrita, esa palabra resalta sobre el resto. Los títulos, el título 6 (######), las anotaciones, el código y el texto en color siguen como estaban, y se sigue leyendo perfectamente.' }
+    ]
+  },
+  {
     version: '6.0.0.1',
     fecha: '29 de noviembre de 2026',
     cambios: [
@@ -61,13 +68,6 @@ const NA_NOVEDADES = [
     fecha: '25 de noviembre de 2026',
     cambios: [
       { titulo: 'Corrector ortográfico', tipos: ['visual', 'estructural'], texto: 'NoteApp ahora subraya en rojo las palabras mal escritas del texto de tus hojas, con el diccionario de español. No corrige nada solo: haz clic derecho sobre una palabra subrayada y elige la buena en «Quisiste decir…» (por ejemplo, «ecsamen» → «examen»). Si la palabra está bien (un nombre, un pueblo…), pulsa «Añadir al diccionario» y no se volverá a marcar. Funciona sin internet, y en Ajustes › Ortografía puedes apagarlo y ver tus palabras.' }
-    ]
-  },
-  {
-    version: '5.1.0.0',
-    fecha: '24 de noviembre de 2026',
-    cambios: [
-      { titulo: 'Más espacio para el texto en las hojas sin entidades', texto: 'Si una hoja de Notas no tiene ninguna entidad, ya no se guarda el hueco vacío de la derecha: los campos de texto ocupan todo el ancho. El último campo (con su copia limpia, si la tiene) se estira hasta el borde, y si solo hay uno, ocupa toda la hoja. Por ejemplo, una hoja solo con apuntes se lee a lo ancho. En cuanto añades una entidad, su columna vuelve a aparecer.', tipos: ['visual'] }
     ]
   }
 ];

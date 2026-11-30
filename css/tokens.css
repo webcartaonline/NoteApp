@@ -35,6 +35,7 @@
   --na-neutro-55:  #8a8a8a;
   --na-neutro-65:  #a6a6a6;
   --na-neutro-80:  #cfcfcf;
+  --na-neutro-83:  #d4d4d4;
   --na-neutro-90:  #e6e6e6;
   --na-neutro-100: #fff;
 
@@ -81,6 +82,11 @@
   --na-texto:         var(--na-neutro-100);  /* texto principal e iconos activos */
   --na-texto-claro:   var(--na-neutro-90);
   --na-texto-suave:   var(--na-neutro-80);
+  /* Texto del campo MKD (líneas de las hojas, entidades de texto, formas del Diagrama). El texto normal va un poco
+     menos brillante que el blanco para no cansar la vista sobre el fondo oscuro; la negrita, la cursiva y los títulos
+     conservan el blanco, así destacan más. El resto de formatos (título 6, anotaciones, código…) no cambian. */
+  --na-texto-mkd:         var(--na-neutro-83);
+  --na-texto-mkd-realce:  var(--na-texto);
   --na-texto-2:       var(--na-neutro-65);   /* texto secundario, iconos al pasar el ratón */
   --na-texto-3:       var(--na-neutro-55);   /* pistas, etiquetas pequeñas */
   --na-icono:         var(--na-neutro-50);   /* iconos en reposo */

@@ -180,7 +180,8 @@ function mdText(sc, s, e, f, out) {
 function rawSegs(text) {
   const sc = mdScan(text, 0, text.length), out = [], pink = new Set();
   sc.atoms.forEach(at => { if (at.grp) { pink.add(at.ps); pink.add(at.pe); } });
-  const col = i => pink.has(i) ? PINK : sc.cat[i] === 2 && text[i] === '\\' ? DIM : '#fff';
+  // Texto normal: sin color propio (hereda el de la línea: texto MKD, título o título 6; ver MKD_TEXTO en js/app/lineas.js)
+  const col = i => pink.has(i) ? PINK : sc.cat[i] === 2 && text[i] === '\\' ? DIM : 'inherit';
   const run = (s, e) => { let i = s; while (i < e) { const c = col(i); let j = i + 1; while (j < e && col(j) === c) j++; out.push({ t: 'text', text: text.slice(i, j), off: i, color: c }); i = j; } };
   let i = 0;
   for (const at of sc.atoms) {
