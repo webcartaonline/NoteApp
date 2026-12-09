@@ -8,7 +8,7 @@
      La lista de entidades (componente lista-entidades) se abre con su botón de la barra de hojas y va a la izquierda.
      Los estilos fijos están en panel-texto.css; los que cambian ({{ }}) siguen aquí. -->
 <x-dc>
-  <section ref="{{ c.ref }}" onMouseDown="{{ c.panelDown }}" class="panel-texto-seccion" style="flex:{{ c.panelFlex }};min-width:{{ c.minW }};contain:{{ c.contain }};cursor:{{ c.panelCursor }};border-radius:{{ c.radius }};">
+  <section data-na-entrar="" ref="{{ c.ref }}" onMouseDown="{{ c.panelDown }}" class="panel-texto-seccion" style="flex:{{ c.panelFlex }};min-width:{{ c.minW }};contain:{{ c.contain }};cursor:{{ c.panelCursor }};border-radius:{{ c.radius }};">
     <sc-if value="{{ c.isCopia }}" hint-placeholder-val="{{ false }}"><span class="panel-texto-union"></span></sc-if>
     <div onMouseDown="{{ stopBar }}" class="panel-texto-barra">
       <div class="panel-texto-buscar">
@@ -32,7 +32,7 @@
             <span class="panel-texto-boton-icono panel-texto-icono-copiar" style="background:{{ c.copyMdColor }};"></span>
           </button>
           <sc-if value="{{ c.copyMenuOpen }}" hint-placeholder-val="{{ false }}">
-            <div role="menu" class="panel-texto-menu-lista">
+            <div data-na-cascada="" role="menu" class="panel-texto-menu-lista">
               <button role="menuitem" onClick="{{ c.copyMd }}" title="Markdown estándar: las menciones con su valor y [True] como [x], igual que al exportar" class="panel-texto-opcion-menu">Copiar Markdown</button>
               <button role="menuitem" onClick="{{ c.copyRaw }}" title="El texto exactamente como está, igual que en la vista sucia, con las menciones y todos los símbolos" class="panel-texto-opcion-menu">Copiado literal</button>
             </div>
@@ -45,7 +45,7 @@
           <div data-campomenu="1" class="panel-texto-menu panel-texto-circulo-caja">
             <button onClick="{{ c.circleToggle }}" aria-label="Más campos" aria-haspopup="menu" aria-expanded="{{ c.circleOpen }}" title="Añadir otro campo a la derecha" class="panel-texto-circulo" style="background:{{ c.circleColor }};"></button>
             <sc-if value="{{ c.circleOpen }}" hint-placeholder-val="{{ false }}">
-              <div role="menu" class="panel-texto-menu-lista panel-texto-circulo-lista">
+              <div data-na-cascada="" role="menu" class="panel-texto-menu-lista panel-texto-circulo-lista">
                 <sc-if value="{{ c.showLimpia }}" hint-placeholder-val="{{ true }}">
                   <button role="menuitem" onClick="{{ c.crearLimpia }}" disabled="{{ c.limpiaOff }}" title="{{ c.limpiaTitle }}" class="panel-texto-opcion-menu" style="opacity:{{ c.limpiaOpacity }};">Crear copia limpia</button>
                 </sc-if>

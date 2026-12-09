@@ -185,6 +185,21 @@
   --na-rapido: .15s;
   --na-medio:  .25s;
   --na-curva:  cubic-bezier(.4,0,.2,1);
+
+  /* ── Aparición del contenido (6.3.1.0, 09/12/2026) ─────────────────────────────────────── */
+  /* Dos animaciones que van juntas (ver DISENO.md, 5.1):
+     1. APARECER: cada elemento llega borroso y transparente y se aclara poco a poco (difuminado + desvanecimiento).
+     2. CASCADA: lo que está más abajo espera un poco más, así el contenido aparece ordenado de arriba abajo.
+     Se aplican al CONTENIDO (no a la caja de la ventana o del menú). js/app/aparecer.js las pone solas en todo lo que
+     está dentro de un [data-na-cascada]. Con «reducir movimiento» en el sistema, no hay animación. */
+  --na-aparecer-duracion:   .3s;                     /* lo que tarda cada elemento en verse nítido */
+  --na-aparecer-desenfoque: 6px;                     /* lo borroso que empieza */
+  --na-aparecer-curva:      cubic-bezier(.2,.6,.2,1); /* arranca rápido y se frena suave al final */
+  --na-aparecer-escalon:    32px;                    /* un escalón ≈ una fila: cada 32 px más abajo, algo más de espera */
+  --na-aparecer-paso:       30ms;                    /* espera que añade cada escalón arriba del todo (luego se frena) */
+  --na-aparecer-espera-max: 300ms;                   /* techo: lo de muy abajo se acerca a esta espera, nunca la pasa */
+  /* La animación entera, lista para usar: animation: var(--na-aparecer); (sin espera; la espera la pone la cascada) */
+  --na-aparecer: na-aparecer var(--na-aparecer-duracion) var(--na-aparecer-curva) backwards;
 }
 
 /* Tarjeta de una entidad en la vista sucia (componentes/entidades). Dentro de ella, las filas y los pozos

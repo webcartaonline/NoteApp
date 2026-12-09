@@ -7,7 +7,7 @@
 <x-dc>
   <sc-if value="{{ novOpen }}" hint-placeholder-val="{{ false }}">
     <div onMouseDown="{{ novBack }}" class="novedades-fondo">
-      <div role="dialog" aria-modal="true" aria-labelledby="novedades-titulo" class="novedades-ventana">
+      <div data-na-cascada="" role="dialog" aria-modal="true" aria-labelledby="novedades-titulo" class="novedades-ventana">
         <div class="novedades-cabeza">
           <span class="novedades-icono"><span class="novedades-icono-estrella"></span></span>
           <div class="novedades-cabeza-textos">
@@ -25,7 +25,7 @@
         <!-- Lista: de primeras solo los títulos, con una raya de color por tipo; al pulsar uno se abre su explicación -->
         <div data-scroll="" class="novedades-lista">
           <!-- Esquinas redondeadas fijas arriba: lo que se va por arriba al desplazarse no se corta en ángulo recto -->
-          <span aria-hidden="true" class="novedades-esquinas"></span>
+          <span aria-hidden="true" data-na-quieto="" class="novedades-esquinas"></span>
           <sc-for list="{{ novRows }}" as="r" hint-placeholder-count="3">
             <sc-if value="{{ r.head }}" hint-placeholder-val="{{ false }}">
               <span class="novedades-version">{{ r.label }}</span>

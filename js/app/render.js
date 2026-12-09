@@ -120,6 +120,9 @@ NoteApp.partes.push(Base => class extends Base {
     // Ancho de la caja flotante: el del campo MKD (hoja.width) más el de la lista. Hace falta darlo: una caja flotante
     // sin ancho se encoge y aplastaría el campo MKD (su max-width en CSS evita que se salga del lienzo).
     v.dgFlotW = ((v.dgMkdOn ? ((sheet && sheet.width) || W0) : 0) + (dg && v.leOn ? 300 + (v.dgMkdOn ? 6 : 0) : 0)) + 'px';
+    // Clave de la hoja que se ve: al cambiar (otra hoja, nota o ventana) su contenido aparece en cascada (data-na-cascada en
+    // index.html; js/app/aparecer.js). La vista limpia/sucia NO cuenta: Camilo no quiere animación al cambiar de vista (09/12/2026).
+    v.hojaClave = s.mode + '·' + (note ? note.id : '') + '·' + (sheet ? sheet.id : '');
     v.ui = v; // los componentes reciben todos estos valores con dc-props="{{ ui }}"
     return v;
   }

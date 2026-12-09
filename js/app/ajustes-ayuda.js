@@ -31,7 +31,7 @@ const AYUDA = [
         '- **Doble clic** en una pestaña para cambiarle el nombre. Intro para terminar, Esc para cancelar.',
         '- Al elegir una nota o una hoja salen dos flechas pequeñas a sus lados para moverla a la izquierda o a la derecha.',
         '- El **punto gris** a la derecha de las hojas abre las opciones para eliminar la hoja o la nota. Antes te pide confirmación, porque no se puede deshacer.'
-      ] },
+      ], nota: ['Al cambiar de hoja, o al abrir una ventana o un menú, lo de dentro aparece con un difuminado suave, de arriba abajo. Si prefieres que no haya animaciones, activa **reducir movimiento** en los ajustes de tu ordenador o de tu móvil.'] },
       { t: 'Vista limpia y vista sucia', p: [
         'El interruptor de la barra gris cambia la forma de ver la hoja. También puedes pulsar **Alt + V** en el teclado:',
         '- **Vista limpia**, para leer: ves el resultado, con los títulos, las negritas y los valores ya calculados. Las casillas se marcan con un clic.',

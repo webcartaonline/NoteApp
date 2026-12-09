@@ -5,7 +5,7 @@
      y la lógica de js/app/menu-copiar.js. -->
 <x-dc>
   <sc-if value="{{ cmOpen }}" hint-placeholder-val="{{ false }}">
-    <div data-cmenu="1" role="menu" aria-label="{{ cmLabel }}" class="menu-copiar" style="top:{{ cmTop }};left:{{ cmLeft }};transform:{{ cmTf }};">
+    <div data-cmenu="1" data-na-cascada="" role="menu" aria-label="{{ cmLabel }}" class="menu-copiar" style="top:{{ cmTop }};left:{{ cmLeft }};transform:{{ cmTf }};">
       <button role="menuitem" onClick="{{ cmMd }}" title="Markdown estándar: el formato en Markdown y las menciones con su valor, igual que al exportar" class="menu-copiar-opcion">Copiar Markdown</button>
       <button role="menuitem" onClick="{{ cmLit }}" title="El texto exactamente como está escrito, con las menciones y todos los símbolos" class="menu-copiar-opcion">Copiado literal</button>
     </div>

@@ -100,6 +100,12 @@ NoteApp.partes.push(Base => class extends Base {
     v.ajCerrar = () => this.ajCerrar();
     v.ajVolver = () => this.setState(st => st.ajustes ? { ajustes: { ...st.ajustes, vista: 'lista' } } : null);
     v.ajScrollRef = this.ajScrollRef;
+    // Claves de la aparición en cascada (js/app/aparecer.js): al cambiar, el contenido vuelve a aparecer de arriba abajo.
+    // La vista (lista de menús o contenido) solo cuenta en el móvil, donde se ve una parte cada vez.
+    const movil = window.matchMedia && window.matchMedia(AJ_MOVIL).matches;
+    v.ajMenuId = menu.id;
+    v.ajCascada = menu.id + '·' + sec + (movil ? '·' + a.vista : '');
+    v.ajCascadaMenus = movil ? a.vista : '';
     v.ajEsAyuda = menu.id === 'ayuda';
     v.ajEsAct = menu.id === 'act';
     v.ajEsSinc = menu.id === 'sinc';

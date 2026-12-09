@@ -7,13 +7,13 @@
      (js/app/render.js) y la lógica de js/app/ajustes.js. -->
 <x-dc>
   <sc-if value="{{ ajOn }}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-modal="true" aria-labelledby="ajustes-titulo" class="ajustes-pagina {{ ajVista }}">
+    <div data-na-cascada="" role="dialog" aria-modal="true" aria-labelledby="ajustes-titulo" class="ajustes-pagina {{ ajVista }}">
 
       <!-- Cabecera: título (menú elegido), secciones del menú y cerrar -->
       <div class="ajustes-cabeza">
         <button onClick="{{ ajVolver }}" aria-label="Volver a los menús de ajustes" title="Volver" class="ajustes-volver"><span class="ajustes-volver-icono"></span></button>
-        <span id="ajustes-titulo" class="ajustes-titulo"><span class="ajustes-titulo-menu">{{ ajTitulo }}</span><span class="ajustes-titulo-ajustes">Ajustes</span></span>
-        <div role="tablist" aria-label="Secciones" class="ajustes-secciones">
+        <span data-na-cascada="{{ ajMenuId }}" id="ajustes-titulo" class="ajustes-titulo"><span class="ajustes-titulo-menu">{{ ajTitulo }}</span><span class="ajustes-titulo-ajustes">Ajustes</span></span>
+        <div data-na-cascada="{{ ajMenuId }}" role="tablist" aria-label="Secciones" class="ajustes-secciones">
           <sc-for list="{{ ajSecs }}" as="t" hint-placeholder-count="2">
             <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" class="ajustes-seccion {{ t.cls }}">{{ t.txt }}</button>
           </sc-for>
@@ -22,7 +22,7 @@
       </div>
 
       <!-- Menús. El icono de cada uno va donde el diseño tiene el círculo. -->
-      <nav aria-label="Menús de ajustes" class="ajustes-menu">
+      <nav data-na-cascada="{{ ajCascadaMenus }}" aria-label="Menús de ajustes" class="ajustes-menu">
         <sc-for list="{{ ajMenus }}" as="m" hint-placeholder-count="5">
           <button onClick="{{ m.pick }}" aria-current="{{ m.cur }}" class="ajustes-item {{ m.cls }}">
             <span class="ajustes-item-icono" style="mask:{{ m.ic }};-webkit-mask:{{ m.ic }};"></span>
@@ -35,7 +35,7 @@
       </nav>
 
       <!-- Panel con el contenido de la sección elegida -->
-      <div ref="{{ ajScrollRef }}" data-scroll="" class="ajustes-panel">
+      <div data-na-cascada="{{ ajCascada }}" ref="{{ ajScrollRef }}" data-scroll="" class="ajustes-panel">
         <sc-if value="{{ ajEsAyuda }}" hint-placeholder-val="{{ true }}"><dc-import name="ajustes-ayuda" dc-props="{{ ui }}"></dc-import></sc-if>
         <sc-if value="{{ ajEsSinc }}" hint-placeholder-val="{{ false }}"><dc-import name="ajustes-sinc" dc-props="{{ ui }}"></dc-import></sc-if>
         <sc-if value="{{ ajEsOrto }}" hint-placeholder-val="{{ false }}"><dc-import name="ajustes-orto" dc-props="{{ ui }}"></dc-import></sc-if>

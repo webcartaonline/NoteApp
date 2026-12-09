@@ -4,7 +4,7 @@
      Los estilos fijos están en menu-ortografia.css; los valores {{ }} vienen de ortoMenuVals() (js/app/ortografia.js). -->
 <x-dc>
   <sc-if value="{{ omOn }}" hint-placeholder-val="{{ false }}">
-    <div data-ortomenu="1" role="menu" aria-label="Ortografía" onContextMenu="{{ omCerrar }}" class="menu-ortografia" style="top:{{ omTop }};left:{{ omLeft }};transform:{{ omTf }};">
+    <div data-ortomenu="1" data-na-cascada="" role="menu" aria-label="Ortografía" onContextMenu="{{ omCerrar }}" class="menu-ortografia" style="top:{{ omTop }};left:{{ omLeft }};transform:{{ omTf }};">
       <span class="menu-ortografia-etiqueta">Quisiste decir…</span>
       <sc-if value="{{ omCargando }}" hint-placeholder-val="{{ false }}"><span class="menu-ortografia-nota">Buscando sugerencias…</span></sc-if>
       <sc-if value="{{ omSinSug }}" hint-placeholder-val="{{ false }}"><span class="menu-ortografia-nota">No hay sugerencias para «{{ omPalabra }}»</span></sc-if>

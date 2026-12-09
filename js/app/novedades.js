@@ -30,6 +30,13 @@
 //   Quien abra la app y no haya visto esa versión verá la ventana. Si se ha saltado varias, las ve todas juntas.
 const NA_NOVEDADES = [
   {
+    version: '6.3.1.1',
+    fecha: '9 de diciembre de 2026',
+    cambios: [
+      { titulo: 'El contenido aparece con suavidad', tipos: ['visual'], texto: 'Al abrir una ventana (Ajustes, la calculadora, la de confirmar antes de eliminar, un menú…) o al cambiar de hoja o de sección, lo que hay dentro ya no aparece de golpe: llega un poco borroso y se aclara enseguida, empezando por arriba y bajando poco a poco. Por ejemplo, al pasar a otra hoja, primero se ve el título y después las líneas de debajo, una tras otra. Dura apenas medio segundo y no cambia nada de cómo se usa la app. Si tu ordenador o tu móvil tiene activado «reducir movimiento», no hay animación.' }
+    ]
+  },
+  {
     version: '6.2.1.0',
     fecha: '30 de noviembre de 2026',
     cambios: [
@@ -61,13 +68,6 @@ const NA_NOVEDADES = [
       { titulo: 'Elige el color de NoteApp', tipos: ['visual', 'estructural'], texto: 'En Ajustes › Personalización ya puedes cambiar el color principal de la app, el verde. Hay ocho colores preparados (verde, turquesa, celeste, azul, índigo, morado, rosa y naranja) y, con «Personalizado», cualquier otro: con el selector de colores o escribiendo su código, por ejemplo #2f6fde. Se aplica al momento en toda la app: los valores calculados, lo activo o elegido, los enlaces, los botones principales y el texto que pintas de color. Una vista previa te enseña cómo queda y «Volver al verde» deja el de siempre. El color es el mismo en todos tus espacios de trabajo; el icono de NoteApp sigue siendo verde.' },
       { titulo: 'Las entidades, cada una en su tarjeta', tipos: ['visual'], texto: 'En la vista sucia, cada entidad va ahora dentro de su propia tarjeta: arriba su nombre con un icono verde del tipo (expresión, interruptor, tabla…) y sus botones, y debajo sus datos. Así, aunque tengas muchas seguidas, se ve de un vistazo dónde empieza y dónde acaba cada una. Las flechas para subir y bajar una entidad están ahora dentro de su tarjeta, junto a sus botones, y los separadores hacen de título de cada grupo, con más aire encima. La vista limpia se ve igual que antes.' },
       { titulo: 'Un mismo estilo para toda la app', tipos: ['estructural'], texto: 'Por dentro, NoteApp tiene ahora un «sistema de diseño»: los colores, tamaños de letra, espacios y esquinas tienen nombre y están guardados en un solo sitio. Es lo que permite cambiar el color de la app desde Ajustes › Personalización, y que todo lo nuevo se vea igual que lo que ya hay.' }
-    ]
-  },
-  {
-    version: '5.2.1.1',
-    fecha: '27 de noviembre de 2026',
-    cambios: [
-      { titulo: 'Barra de abajo de los campos, bien centrada', tipos: ['correccion'], texto: 'La barra para moverte a los lados entre varios campos de texto estaba casi pegada a los campos. Ahora queda justo en medio, con el mismo espacio por encima (hasta los campos) que por debajo (hasta el borde del recuadro gris).' }
     ]
   }
 ];

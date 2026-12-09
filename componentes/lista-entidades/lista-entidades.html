@@ -6,7 +6,7 @@
      descripción, valor y botón de copiar la ruta o el nombre).
      Los estilos fijos están en lista-entidades.css; los valores {{ }} vienen de leVals() (js/app/lista-entidades.js). -->
 <x-dc>
-  <aside aria-label="Lista de entidades" onMouseDown="{{ leStop }}" class="lista-entidades-panel">
+  <aside data-na-cascada="" aria-label="Lista de entidades" onMouseDown="{{ leStop }}" class="lista-entidades-panel">
     <div class="lista-entidades-barra">
       <span class="lista-entidades-titulo">Entidades</span>
       <span class="lista-entidades-cuenta">{{ leCuenta }}</span>
@@ -52,7 +52,7 @@
               <button onClick="{{ r.toggleMenu }}" aria-label="Copiar la ruta o el nombre" aria-expanded="{{ r.menu }}" title="{{ r.copyTitle }}" class="lista-entidades-copiar"><span class="lista-entidades-copiar-icono" style="background:{{ r.copyColor }};"></span></button>
             </div>
             <sc-if value="{{ r.menu }}" hint-placeholder-val="{{ false }}">
-              <div role="menu" class="lista-entidades-menu">
+              <div data-na-cascada="" role="menu" class="lista-entidades-menu">
                 <sc-if value="{{ r.hasRuta }}" hint-placeholder-val="{{ true }}">
                   <button role="menuitem" onClick="{{ r.copiarRuta }}" title="{{ r.ruta }}" class="lista-entidades-menu-opcion"><span class="lista-entidades-menu-nombre">Copiar la ruta</span><span class="lista-entidades-menu-sub">{{ r.ruta }}</span></button>
                 </sc-if>

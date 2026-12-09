@@ -56,6 +56,24 @@ input::selection,textarea::selection {
   border-width: 2px;
 }
 
+/* Aparición del contenido (6.3.1.0): las dos animaciones de los tokens --na-aparecer-* (css/tokens.css, DISENO.md 5.1).
+   1. APARECER (@keyframes na-aparecer): llega borroso y transparente y se aclara (difuminado + desvanecimiento).
+   2. CASCADA: js/app/aparecer.js pone la clase .na-aparece a cada elemento del contenido y, en --na-espera, lo que debe
+      esperar según lo abajo que esté (con --na-aparecer-escalon, --na-aparecer-paso y --na-aparecer-espera-max).
+   Mientras espera ya está borroso y transparente (backwards), así no se ve un salto. Al terminar se quita la clase. */
+@keyframes na-aparecer {
+  from { opacity: 0; filter: blur(var(--na-aparecer-desenfoque)); }
+}
+
+.na-aparece {
+  animation: var(--na-aparecer);
+  animation-delay: var(--na-espera, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .na-aparece { animation: none; }
+}
+
 /* Mientras se arrastra una entidad (js/app/arrastre.js): mano cerrada en toda la página y sin seleccionar texto */
 body.na-arrastrando,
 body.na-arrastrando * {

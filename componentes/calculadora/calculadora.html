@@ -7,7 +7,7 @@
 <x-dc>
   <sc-if value="{{ calcOn }}" hint-placeholder-val="{{ false }}">
     <div onMouseDown="{{ calcFondo }}" class="calculadora-fondo">
-      <div role="dialog" aria-modal="true" aria-labelledby="calculadora-titulo" class="calculadora-ventana {{ calcVista }}">
+      <div data-na-cascada="" role="dialog" aria-modal="true" aria-labelledby="calculadora-titulo" class="calculadora-ventana {{ calcVista }}">
         <div class="calculadora-cabeza">
           <span class="calculadora-icono"><span class="calculadora-icono-calc"></span></span>
           <div class="calculadora-cabeza-textos">
@@ -24,7 +24,7 @@
         <div class="calculadora-cuerpo">
 
           <!-- Lista de cálculos -->
-          <nav aria-label="Cálculos" class="calculadora-lista">
+          <nav data-na-cascada="{{ calcCascadaLado }}" aria-label="Cálculos" class="calculadora-lista">
             <div class="calculadora-buscar">
               <span class="calculadora-buscar-icono"></span>
               <input value="{{ calcQ }}" onChange="{{ calcOnQ }}" onKeyDown="{{ calcQKey }}" spellCheck="false" autoComplete="off" placeholder="Buscar: IVA, clientes, x…" aria-label="Buscar un cálculo" class="calculadora-buscar-campo">
@@ -45,7 +45,7 @@
           </nav>
 
           <!-- El cálculo elegido -->
-          <section data-scroll="" class="calculadora-centro">
+          <section data-na-cascada="{{ calcCascada }}" data-scroll="" class="calculadora-centro">
             <div class="calculadora-pregunta">
               <span class="calculadora-pregunta-titulo">{{ calcTitulo }}</span>
               <span class="calculadora-pregunta-desc">{{ calcDesc }}</span>
@@ -181,7 +181,7 @@
           </section>
 
           <!-- Historial -->
-          <aside aria-label="Historial" class="calculadora-historial">
+          <aside data-na-cascada="{{ calcCascadaLado }}" aria-label="Historial" class="calculadora-historial">
             <div class="calculadora-hist-cabeza">
               <span class="calculadora-hist-icono"></span>
               <span class="calculadora-hist-titulo">Historial</span>

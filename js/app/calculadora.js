@@ -116,6 +116,9 @@ NoteApp.partes.push(Base => class extends Base {
     v.calcCerrar = () => this.calcCerrar();
     v.calcFondo = e => { if (e.target === e.currentTarget) this.calcCerrar(); };
     v.calcVista = 'calculadora-v-' + c.vista;
+    // Claves de la aparición en cascada (js/app/aparecer.js): otro cálculo, o en pantallas estrechas otra pestaña
+    v.calcCascada = def.id + (ancho < 700 ? '·' + c.vista : '');
+    v.calcCascadaLado = ancho < 700 ? c.vista : '';
     const on = k => k === c.vista || (k === 'calc' && c.vista === 'lista' && ancho >= 700);
     v.calcTabs = [
       { txt: 'Cálculos', cls: 'calculadora-pestana-lista' + (on('lista') ? ' calculadora-pestana-on' : ''), pick: () => this.calcPon({ vista: 'lista' }) },

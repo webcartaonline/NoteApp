@@ -6,8 +6,8 @@
      OJO: el cierre de las etiquetas svg se escribe con un espacio antes del «>» a propósito: Live Server mete su
      script de recarga en los archivos que tienen ese cierre sin espacio y los corta, y el componente deja de verse. -->
 <x-dc>
-  <div data-diagrama="1" onPointerDown="{{ dgDown }}" onDoubleClick="{{ dgDbl }}" class="diagrama-lienzo" style="cursor:{{ dgCursor }};background-size:{{ dgGridSize }};background-position:{{ dgGridPos }};">
-    <div class="diagrama-mundo" style="transform:{{ dgWorld }};">
+  <div data-diagrama="1" data-na-entrar="" onPointerDown="{{ dgDown }}" onDoubleClick="{{ dgDbl }}" class="diagrama-lienzo" style="cursor:{{ dgCursor }};background-size:{{ dgGridSize }};background-position:{{ dgGridPos }};">
+    <div data-na-entrar="" class="diagrama-mundo" style="transform:{{ dgWorld }};">
       <sc-for list="{{ dgZones }}" as="n" hint-placeholder-count="0">
         <div data-node="{{ n.id }}" data-sel="{{ n.sel }}" data-hl="{{ n.hl }}" onPointerDown="{{ n.down }}" onDoubleClick="{{ n.dbl }}" class="diagrama-nodo diagrama-zona" style="left:{{ n.x }};top:{{ n.y }};width:{{ n.w }};height:{{ n.h }};cursor:{{ n.cur }};">
           <svg class="diagrama-forma" viewBox="{{ n.vb }}" preserveAspectRatio="none"><path d="{{ n.d }}" fill="{{ n.fill }}" stroke="{{ n.stroke }}" strokeWidth="1.5" strokeDasharray="{{ n.dash }}"></path></svg >
@@ -68,7 +68,7 @@
                       <div data-keymenu="1" class="diagrama-tabla-clave-caja">
                         <button onClick="{{ r.clave }}" title="{{ r.kTitle }}" aria-label="Elegir las claves del campo" aria-haspopup="menu" aria-expanded="{{ r.kMenu }}" data-vacia="{{ r.sinClave }}" data-abierto="{{ r.kMenu }}" class="diagrama-tabla-clave diagrama-tabla-clave-boton" style="width:{{ n.kwEdit }};">{{ r.kEdit }}</button>
                         <sc-if value="{{ r.kMenu }}" hint-placeholder-val="{{ false }}">
-                          <div role="menu" aria-label="Claves del campo" class="diagrama-tabla-claves-menu">
+                          <div data-na-cascada="" role="menu" aria-label="Claves del campo" class="diagrama-tabla-claves-menu">
                             <span class="diagrama-tabla-claves-titulo">Claves del campo</span>
                             <sc-for list="{{ r.kOpts }}" as="o" hint-placeholder-count="3">
                               <button role="menuitemcheckbox" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" class="diagrama-tabla-claves-opcion {{ o.cls }}">
@@ -154,7 +154,7 @@
           <div data-cardmenu="1" class="diagrama-card-caja">
             <button onClick="{{ c.toggle }}" title="{{ c.title }}" aria-haspopup="menu" aria-expanded="{{ c.abierto }}" class="diagrama-boton-texto-2 diagrama-card-boton {{ c.cls }}">{{ c.txt }}</button>
             <sc-if value="{{ c.abierto }}" hint-placeholder-val="{{ false }}">
-              <div role="menu" aria-label="{{ c.titulo }}" class="diagrama-card-menu">
+              <div data-na-cascada="" role="menu" aria-label="{{ c.titulo }}" class="diagrama-card-menu">
                 <span class="diagrama-card-titulo">{{ c.titulo }}</span>
                 <div class="diagrama-card-opciones">
                   <sc-for list="{{ c.opts }}" as="o" hint-placeholder-count="3">

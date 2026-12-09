@@ -43,7 +43,7 @@
       <div data-menu="1" class="barra-hojas-menu">
         <button onClick="{{ toggleMenu }}" aria-label="Estado" aria-haspopup="menu" aria-expanded="{{ menuOpen }}" title="Opciones" class="barra-hojas-estado" style="background:{{ dotColor }};"></button>
         <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-          <div role="menu" class="barra-hojas-menu-2">
+          <div data-na-cascada="" role="menu" class="barra-hojas-menu-2">
             <sc-if value="{{ entCanCopyAll }}" hint-placeholder-val="{{ false }}"><button role="menuitem" onClick="{{ entCopyAll }}" class="barra-hojas-opcion-menu">Copiar todas las entidades</button></sc-if>
             <sc-if value="{{ entCanPaste }}" hint-placeholder-val="{{ false }}"><button role="menuitem" onClick="{{ entPasteEnd }}" title="{{ entPasteTitle }}" class="barra-hojas-opcion-menu">{{ entPasteTxt }}</button></sc-if>
             <button role="menuitem" onClick="{{ deleteSheet }}" disabled="{{ noSheet }}" class="barra-hojas-opcion-menu" style="opacity:{{ sheetItemOpacity }};">Eliminar hoja</button>
