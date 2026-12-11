@@ -1,8 +1,9 @@
 <!-- Componente "panel-texto" de NoteApp. Un campo de texto MKD de la hoja. Recibe sus valores en "c" (js/app/campos.js, campoVals):
      en Notas, uno por campo de la hoja (index.html, .app-campos: el principal y los añadidos con el botón del círculo);
      en Diagrama, el campo flotante encima del lienzo (index.html, .app-diagrama-flotante).
-     Barra superior: buscar (solo en este campo), ocultar entidades (solo Notas), copiar (menú: Markdown o literal),
-     exportar a Markdown y el círculo (solo Notas: menú «Crear copia limpia» / «Crear nuevo campo» / «Eliminar campo»).
+     Barra superior: buscar (solo en este campo), ocultar entidades (solo Notas), copiar (menú: Markdown, texto plano o
+     literal), exportar a Markdown, la copia limpia (solo Notas: botón para crearla o quitarla, verde si está puesta) y el
+     círculo (solo Notas: menú «Crear nuevo campo» / «Eliminar campo»).
      Debajo, las líneas y el asa para cambiar el ancho (borde derecho; en un campo con copia limpia, solo en la copia).
      La copia limpia (c.isCopia) se une a su fuente con esquinas rectas y una línea verde en medio (.panel-texto-union).
      La lista de entidades (componente lista-entidades) se abre con su botón de la barra de hojas y va a la izquierda.
@@ -34,6 +35,7 @@
           <sc-if value="{{ c.copyMenuOpen }}" hint-placeholder-val="{{ false }}">
             <div data-na-cascada="" role="menu" class="panel-texto-menu-lista">
               <button role="menuitem" onClick="{{ c.copyMd }}" title="Markdown estándar: las menciones con su valor y [True] como [x], igual que al exportar" class="panel-texto-opcion-menu">Copiar Markdown</button>
+              <button role="menuitem" onClick="{{ c.copyTxt }}" title="Solo el texto que se ve, sin ningún símbolo de formato y con las menciones con su valor" class="panel-texto-opcion-menu">Copiar texto plano</button>
               <button role="menuitem" onClick="{{ c.copyRaw }}" title="El texto exactamente como está, igual que en la vista sucia, con las menciones y todos los símbolos" class="panel-texto-opcion-menu">Copiado literal</button>
             </div>
           </sc-if>
@@ -41,14 +43,16 @@
         <button onClick="{{ c.exportMd }}" aria-label="Exportar a Markdown" title="{{ c.exportTitle }}" class="panel-texto-boton">
           <span class="panel-texto-boton-icono panel-texto-icono-exportar" style="background:{{ c.exportColor }};"></span>
         </button>
+        <sc-if value="{{ c.hasLimpiaBtn }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ c.limpiaToggle }}" aria-label="Copia limpia" aria-pressed="{{ c.limpiaOn }}" title="{{ c.limpiaTitle }}" class="panel-texto-boton">
+            <span class="panel-texto-boton-icono panel-texto-icono-limpia" style="background:{{ c.limpiaColor }};"></span>
+          </button>
+        </sc-if>
         <sc-if value="{{ c.hasCircle }}" hint-placeholder-val="{{ false }}">
           <div data-campomenu="1" class="panel-texto-menu panel-texto-circulo-caja">
             <button onClick="{{ c.circleToggle }}" aria-label="Más campos" aria-haspopup="menu" aria-expanded="{{ c.circleOpen }}" title="Añadir otro campo a la derecha" class="panel-texto-circulo" style="background:{{ c.circleColor }};"></button>
             <sc-if value="{{ c.circleOpen }}" hint-placeholder-val="{{ false }}">
               <div data-na-cascada="" role="menu" class="panel-texto-menu-lista panel-texto-circulo-lista">
-                <sc-if value="{{ c.showLimpia }}" hint-placeholder-val="{{ true }}">
-                  <button role="menuitem" onClick="{{ c.crearLimpia }}" disabled="{{ c.limpiaOff }}" title="{{ c.limpiaTitle }}" class="panel-texto-opcion-menu" style="opacity:{{ c.limpiaOpacity }};">Crear copia limpia</button>
-                </sc-if>
                 <button role="menuitem" onClick="{{ c.crearNuevo }}" title="Un campo vacío a la derecha, separado de este, para empezar desde cero" class="panel-texto-opcion-menu">Crear nuevo campo</button>
                 <sc-if value="{{ c.canBorrar }}" hint-placeholder-val="{{ false }}">
                   <button role="menuitem" onClick="{{ c.borrar }}" class="panel-texto-opcion-menu">Eliminar campo</button>

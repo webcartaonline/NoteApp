@@ -2,8 +2,10 @@
 // Datos y funciones generales: js/motor/campos.js. Plantilla: componentes/panel-texto/ (un panel por campo) y index.html
 // (.app-campos: la fila de campos, con barra de desplazamiento abajo si no caben).
 //
-// - Botón del círculo (a la derecha del de exportar) → menú pequeño (state.campoMenu = clave del campo, no se guarda):
-//   «Crear copia limpia», «Crear nuevo campo» y, en los campos añadidos, «Eliminar campo» (pide confirmación).
+// - Botón de la copia limpia (6.4.2.0, entre el de exportar y el círculo, con el icono de la vista limpia): la crea o la
+//   quita (campoLimpiaToggle); en verde si el campo la tiene. Sale también en la propia copia, para quitarla desde ahí.
+// - Botón del círculo (a la derecha) → menú pequeño (state.campoMenu = clave del campo, no se guarda):
+//   «Crear nuevo campo» y, en los campos añadidos (no en una copia limpia), «Eliminar campo» (pide confirmación).
 //   Lo nuevo sale siempre a la derecha del campo donde se pulsó (detrás de su copia limpia, si la tiene).
 // - Copia limpia: pegada a su fuente (esquinas rectas donde se unen y una línea verde en medio), siempre en vista
 //   limpia, sin escribir (las casillas y los copiables sí funcionan). Las dos se desplazan a la vez (campoScroll) y
@@ -31,6 +33,18 @@ NoteApp.partes.push(Base => class extends Base {
     }) }), () => {
       requestAnimationFrame(() => { const box = this.boxOf(id), sec = box && box.closest('.panel-texto-seccion'); if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); });
       if (tipo !== 'limpia' && !this.state.clean) this.focusLine(nuevo.lines[0].id, 0);
+    });
+  }
+  // Botón de la copia limpia: si el campo (o su fuente, si k es la copia) no tiene copia limpia, la crea; si la tiene, la
+  // quita al momento, sin preguntar (la copia no tiene texto propio: solo enseña el de su fuente).
+  campoLimpiaToggle(k) {
+    const sheet = this.curSheet(this.state); if (!sheet) return;
+    const f = campoFuente(sheet, k), cp = campoCopia(sheet, f);
+    if (!cp) return this.campoCrear(f, 'limpia');
+    this.setState(st => {
+      let search = st.search ? { ...st.search } : null;
+      if (search) { delete search[cp.id]; if (!Object.keys(search).length) search = null; }
+      return { campoMenu: null, copyMenu: false, search, notes: this.mapSheet(st, x => this.campoQuitar(x, cp.id)) };
     });
   }
   // Pide confirmación antes de eliminar un campo añadido (ventana confirmar, kind 'campo'; ver js/app/confirmar.js).
@@ -100,7 +114,7 @@ NoteApp.partes.push(Base => class extends Base {
     const ent = this.campoEnt(sheet, k), copia = !!o.copia, otro = copia ? campoFuente(sheet, k) : o.par ? (campoCopia(sheet, k) || {}).id : null;
     const src = campoLineas(sheet, k) || [], w = campoAncho(sheet, k), mk = this.campoMarca(sheet, k), sq = this.searchOf(k, s);
     const lines = this.mkdLines(src, ent, copia, k), list = (this._matchesBy || {})[k] || [];
-    const fullOn = !!o.full, copiado = s.copied === 'md:' + mk || s.copied === 'lit:' + mk, num = campoNum(sheet, k);
+    const fullOn = !!o.full, copiado = ['md:', 'txt:', 'lit:'].some(p => s.copied === p + mk), num = campoNum(sheet, k);
     const nt = !o.diag;
     return {
       key: k,
@@ -144,28 +158,31 @@ NoteApp.partes.push(Base => class extends Base {
       fullColor: fullOn ? 'var(--na-primario)' : '#8a8a8a',
       fullTitle: fullOn ? 'Mostrar las entidades y los demás campos' : 'Ocultar entidades (este campo ocupa todo el ancho)',
       toggleFull: () => this.toggleFull(k),
-      // Copiar todo el texto del campo: menú «Copiar Markdown» / «Copiado literal».
+      // Copiar todo el texto del campo: menú «Copiar Markdown» / «Copiar texto plano» / «Copiado literal».
       copyMenuOpen: s.copyMenu === k,
       toggleCopyMenu: () => this.setState(st => ({ copyMenu: st.copyMenu === k ? false : k, campoMenu: null })),
       copyMd: () => this.copySheetMd(k),
+      copyTxt: () => this.copySheetPlain(k),
       copyRaw: () => this.copySheetRaw(k),
       copyMdColor: copiado ? 'var(--na-primario)' : s.copyMenu === k ? '#fff' : '#8a8a8a',
       copyMdTitle: copiado ? 'Copiado' : copia ? 'Copiar todo el texto de la copia limpia' : nt && (camposDe(sheet).length || num > 1) ? 'Copiar todo el texto de este campo' : 'Copiar todo el texto de la hoja',
       exportMd: () => this.exportSheetMd(k),
       exportColor: s.exported === mk ? 'var(--na-primario)' : '#8a8a8a',
       exportTitle: s.exported === mk ? 'Exportado' : nt && camposDe(sheet).length ? 'Exportar este campo a un archivo Markdown (.md)' : 'Exportar esta hoja a un archivo Markdown (.md)',
+      // Botón de la copia limpia (solo Notas): crearla o quitarla. Verde si este campo la tiene (o si es la copia).
+      hasLimpiaBtn: nt,
+      limpiaOn: !!(o.par || copia),
+      limpiaColor: o.par || copia ? 'var(--na-primario)' : 'var(--na-texto-3)',
+      limpiaTitle: o.par || copia ? 'Quitar la copia limpia' : 'Crear copia limpia: a la derecha, unida a este campo, su texto siempre en vista limpia y al momento',
+      limpiaToggle: () => this.campoLimpiaToggle(k),
       // Botón del círculo y su menú (solo Notas).
       hasCircle: nt,
       circleOpen: s.campoMenu === k,
       circleColor: s.campoMenu === k ? '#a6a6a6' : '#7a7a7a',
       circleToggle: () => this.campoMenuToggle(k),
-      showLimpia: !copia,
-      limpiaOff: !!o.par,
-      limpiaOpacity: o.par ? 0.4 : 1,
-      limpiaTitle: o.par ? 'Este campo ya tiene su copia limpia' : 'A la derecha, unida a este campo: su texto siempre en vista limpia y al momento',
-      crearLimpia: () => this.campoCrear(k, 'limpia'),
       crearNuevo: () => this.campoCrear(k, 'nuevo'),
-      canBorrar: campoEsId(k),
+      // La copia limpia se quita con su botón, no desde este menú.
+      canBorrar: campoEsId(k) && !copia,
       borrar: () => this.campoAskDelete(k),
       // Asa del ancho: no en la fuente de una copia limpia (se cambia desde el borde de fuera, el de la copia).
       // Un solo campo en una hoja sin entidades llega hasta el borde: no hay ancho que cambiar.

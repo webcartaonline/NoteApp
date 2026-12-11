@@ -175,6 +175,11 @@
   mask: url(../../assets/exportar.svg) center / contain no-repeat;
   -webkit-mask: url(../../assets/exportar.svg) center / contain no-repeat;
 }
+/* Copia limpia (6.4.2.0): el mismo icono que el interruptor de la vista limpia de la barra de hojas (.barra-hojas-convertir). */
+.panel-texto-icono-limpia {
+  mask: url(../../assets/convertir-documento.svg) center / contain no-repeat;
+  -webkit-mask: url(../../assets/convertir-documento.svg) center / contain no-repeat;
+}
 .panel-texto-boton:hover .panel-texto-boton-icono {
   background: var(--na-texto) !important;
 }

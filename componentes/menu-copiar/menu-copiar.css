@@ -1,4 +1,5 @@
-/* Componente "menu-copiar": menú flotante de copiar de lo copiable («Copiar Markdown» / «Copiado literal»).
+/* Componente "menu-copiar": menú flotante de copiar de lo copiable («Copiar Markdown» / «Copiar texto plano» /
+   «Copiado literal»).
    Mismo aspecto que el menú del círculo de la barra de hojas (.barra-hojas-menu-2). Posición fija en la pantalla,
    calculada junto al botón de copiar (js/app/menu-copiar.js). */
 

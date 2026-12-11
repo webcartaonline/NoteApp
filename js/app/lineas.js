@@ -142,7 +142,7 @@ NoteApp.partes.push(Base => class extends Base {
     return v;
   }
   // Botón de copiar de una celda: se pone verde un momento al copiar. get: copia directa (celda de código);
-  // menu: celda copiable, abre el menú «Copiar Markdown» / «Copiado literal» (askCopy en js/app/menu-copiar.js).
+  // menu: celda copiable, abre el menú «Copiar Markdown» / «Copiar texto plano» / «Copiado literal» (askCopy en js/app/menu-copiar.js).
   cellCopy(v, ln, k, get, menu) {
     const key = ln.id + '|' + k, copied = this.state.copied === key;
     Object.assign(v, { hasCopy: true, disp: 'inline-flex', copyTitle: copied ? 'Copiado' : 'Copiar', copyColor: copied ? 'var(--na-primario)' : '#8a8a8a',
@@ -296,7 +296,7 @@ NoteApp.partes.push(Base => class extends Base {
           Object.assign(v, { hasCopy: true, copyTitle: copied ? 'Copiado' : 'Copiar', copyColor: copied ? 'var(--na-primario)' : '#8a8a8a',
             onCopy: e => {
               e.stopPropagation();
-              // Copiable: menú «Copiar Markdown» / «Copiado literal». Código: siempre tal cual, sin menú.
+              // Copiable: menú «Copiar Markdown» / «Copiar texto plano» / «Copiado literal». Código: siempre tal cual, sin menú.
               if (!code) { const tx = copyBlockTexts(src, blocks, b); return this.askCopy({ ...tx, key, what: b.pos === 'single' ? 'Línea copiable' : 'Bloque copiable · ' + tx.lit.split('\n').length + (tx.lit.split('\n').length === 1 ? ' línea' : ' líneas') }, e); }
               const txt = []; for (let k = b.from; k <= b.to; k++) { const bk = blocks[k], t = src[k].text; txt.push(t.slice(bk.start, Math.max(bk.start, bk.end))); }
               while (txt.length > 1 && !txt[0]) txt.shift(); while (txt.length > 1 && !txt[txt.length - 1]) txt.pop(); this.copyText(txt.join('\n'), key);

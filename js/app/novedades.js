@@ -23,12 +23,22 @@
 //      Una vez publicada, las reglas de siempre (6.0.0.0 → mejora visual → 6.1.0.0).
 //   3. Si YA está publicada, añade un bloque AL PRINCIPIO con el número nuevo, la fecha y los cambios (titulo + texto),
 //      escritos para cualquier persona, sin tecnicismos. Sube también VERSION en sw.js.
+//   Varios cambios pedidos de golpe (en una misma petición) suben cada cifra como mucho UNA vez (Camilo, 11/12/2026):
+//      p. ej. 6.3.1.1 + texto plano (estructural) + botón de la copia limpia (visual y estructural) = 6.4.2.0.
 //   4. Cada punto lleva su tipo en «tipos»: 'visual', 'estructural' y/o 'correccion' (los mismos de las cifras del
 //      número de versión). Si es de varios tipos a la vez, se ponen todos: tipos: ['visual', 'estructural'].
 //      En Ajustes › Actualizaciones las novedades se agrupan por tipo; las de varios tipos salen una sola vez, juntas.
 //   5. Solo se guardan 5 versiones (la actual y 4 más): borra la más antigua. Si se olvida, se recorta sola (NOV_GUARDAR).
 //   Quien abra la app y no haya visto esa versión verá la ventana. Si se ha saltado varias, las ve todas juntas.
 const NA_NOVEDADES = [
+  {
+    version: '6.4.2.0',
+    fecha: '11 de diciembre de 2026',
+    cambios: [
+      { titulo: 'Copia en texto plano', tipos: ['estructural'], texto: 'El botón de copiar de un campo y el de un texto copiable (el que va entre comillas simples) tienen una opción nueva: «Copiar texto plano». Copia solo lo que se ve, sin ningún símbolo de formato (ni #, ni *, ni _, ni >…) y con las menciones convertidas en su valor. Siguen estando «Copiar Markdown» y «Copiado literal». El código se sigue copiando tal cual.' },
+      { titulo: 'La copia limpia, con su propio botón', tipos: ['visual', 'estructural'], texto: 'La copia limpia de un campo ya no está escondida en el menú del círculo: tiene su propio botón, entre el de exportar y el círculo, con el mismo icono que el de la vista limpia. Púlsalo para ponerla y otra vez para quitarla; mientras está puesta, se ve en verde.' }
+    ]
+  },
   {
     version: '6.3.1.1',
     fecha: '9 de diciembre de 2026',
@@ -55,19 +65,6 @@ const NA_NOVEDADES = [
     fecha: '29 de noviembre de 2026',
     cambios: [
       { titulo: 'El punto de la carpeta ya no cambia de color', tipos: ['correccion'], texto: 'El puntito junto al icono de la carpeta (abajo a la izquierda) y los de Ajustes › Sincronización tomaban el color de la app. Con el naranja, parecía que había un problema aunque todo fuera bien. Ahora el punto es siempre verde cuando la carpeta está conectada y naranja solo cuando falta algo, elijas el color que elijas.' }
-    ]
-  },
-  {
-    version: '6.0.0.0',
-    fecha: '28 de noviembre de 2026',
-    cambios: [
-      { titulo: 'Mueve las entidades arrastrándolas', tipos: ['visual', 'estructural'], texto: 'Las flechas para subir y bajar una entidad se han cambiado por un asa de seis puntos, a la derecha de su cabecera (en la vista sucia). Arrástrala hasta donde quieras: una raya del color de la app te enseña entre qué dos entidades quedará y, al soltarla, se coloca ahí, aunque esté muchos puestos más arriba o más abajo. Si llegas al borde de la columna, se desplaza sola. Esc la deja donde estaba. También funciona con el dedo y, con el teclado, con las flechas arriba y abajo.' },
-      { titulo: 'Los botones de la izquierda se iluminan', tipos: ['visual'], texto: 'Al pasar el ratón por los botones de la barra de la izquierda que añaden cosas (las entidades en Notas y Agenda, las formas en Diagrama), el icono se ilumina en blanco. Así ves claro cuál vas a pulsar.' },
-      { titulo: 'Novedades más fáciles de leer', tipos: ['visual'], texto: 'La ventana que sale al actualizarse NoteApp es más ancha y más limpia: de primeras solo ves el título de cada novedad, con una raya del color de su tipo (los mismos colores que en Ajustes › Actualizaciones). Pulsa un título para leer su explicación, con letra más grande; vuelve a pulsarlo para cerrarla.' },
-      { titulo: 'Barras de desplazamiento más fáciles de coger', tipos: ['visual'], texto: 'Al pasar el ratón por una barra de desplazamiento, se ensancha y toma el color de la app, así es más fácil pulsarla y arrastrarla. Sigue en el centro de su hueco, a la misma distancia del contenido que del borde. Cuando quitas el ratón, vuelve a ser la raya fina de siempre.' },
-      { titulo: 'Elige el color de NoteApp', tipos: ['visual', 'estructural'], texto: 'En Ajustes › Personalización ya puedes cambiar el color principal de la app, el verde. Hay ocho colores preparados (verde, turquesa, celeste, azul, índigo, morado, rosa y naranja) y, con «Personalizado», cualquier otro: con el selector de colores o escribiendo su código, por ejemplo #2f6fde. Se aplica al momento en toda la app: los valores calculados, lo activo o elegido, los enlaces, los botones principales y el texto que pintas de color. Una vista previa te enseña cómo queda y «Volver al verde» deja el de siempre. El color es el mismo en todos tus espacios de trabajo; el icono de NoteApp sigue siendo verde.' },
-      { titulo: 'Las entidades, cada una en su tarjeta', tipos: ['visual'], texto: 'En la vista sucia, cada entidad va ahora dentro de su propia tarjeta: arriba su nombre con un icono verde del tipo (expresión, interruptor, tabla…) y sus botones, y debajo sus datos. Así, aunque tengas muchas seguidas, se ve de un vistazo dónde empieza y dónde acaba cada una. Las flechas para subir y bajar una entidad están ahora dentro de su tarjeta, junto a sus botones, y los separadores hacen de título de cada grupo, con más aire encima. La vista limpia se ve igual que antes.' },
-      { titulo: 'Un mismo estilo para toda la app', tipos: ['estructural'], texto: 'Por dentro, NoteApp tiene ahora un «sistema de diseño»: los colores, tamaños de letra, espacios y esquinas tienen nombre y están guardados en un solo sitio. Es lo que permite cambiar el color de la app desde Ajustes › Personalización, y que todo lo nuevo se vea igual que lo que ya hay.' }
     ]
   }
 ];

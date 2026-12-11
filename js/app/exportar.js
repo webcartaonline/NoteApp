@@ -1,6 +1,6 @@
 // Exportar el texto de un campo MKD de la hoja activa a un archivo .md (Markdown estándar) o copiarlo al portapapeles.
 // Botones de la barra superior de cada campo (Notas, y el campo flotante de Diagrama). El botón de copiar abre un menú
-// con «Copiar Markdown» (copySheetMd) y «Copiado literal» (copySheetRaw). La conversión a Markdown vive en
+// con «Copiar Markdown» (copySheetMd), «Copiar texto plano» (copySheetPlain) y «Copiado literal» (copySheetRaw). La conversión a Markdown vive en
 // js/motor/mkd.js (mdExportText): «Copiar Markdown» y exportar dan exactamente el mismo texto.
 // k = clave del campo: 'sheet' (el principal) o el id de un campo añadido ('f…', js/motor/campos.js). Cada campo copia
 // y exporta solo lo suyo; la copia limpia, el texto de su fuente.
@@ -16,6 +16,15 @@ NoteApp.partes.push(Base => class extends Base {
     RESOLVE = makeWorld(s).at(sheet.id); // para que las menciones se resuelvan con el valor de esta hoja
     this.setState({ copyMenu: false });
     this.copyText(mdExportText(campoLineas(sheet, k) || []), 'md:' + this.campoMarca(sheet, k));
+  }
+  // Copiar texto plano (6.4.2.0): lo que se ve, sin ningún símbolo de formato (plainExportText en js/motor/mkd.js):
+  // menciones con su valor, sin #, *, _, >, comillas… Una línea del campo = una línea del texto copiado.
+  copySheetPlain(k) {
+    const s = this.state, sheet = this.curSheet(s);
+    if (!sheet) return;
+    RESOLVE = makeWorld(s).at(sheet.id); // para que las menciones se resuelvan con el valor de esta hoja
+    this.setState({ copyMenu: false });
+    this.copyText(plainExportText(campoLineas(sheet, k) || []), 'txt:' + this.campoMarca(sheet, k));
   }
   // Copiado literal: el texto del campo exactamente como está guardado (lo que se ve en la vista sucia),
   // con cada carácter tal cual: menciones con su ruta (=Nombre, =/Nota/Hoja/Nombre), [True], '', `` …

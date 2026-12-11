@@ -136,7 +136,7 @@ const AYUDA = [
       { t: 'Copiables', ic: 'clon', p: [
         'Entre comillas simples, el texto sale en un recuadro con un botón para copiarlo de un clic: perfecto para claves, números de cuenta o direcciones.',
         'Si toda la línea va entre comillas, el recuadro ocupa la línea. Para un bloque de varias líneas, ábrelo y ciérralo con dos comillas simples solas en su línea.',
-        'Al pulsar copiar se despliega un menú pequeño para elegir: **Copiar Markdown** (como se ve) o **Copiado literal** (tal cual está escrito).'
+        'Al pulsar copiar se despliega un menú pequeño para elegir: **Copiar Markdown** (con el formato en Markdown), **Copiar texto plano** (solo lo que se ve, sin símbolos) o **Copiado literal** (tal cual está escrito).'
       ], ej: ["'ES12 3456 7890 1234'", "La clave del wifi es 'casa-2026' y no caduca.", "''", '**Datos de envío**', 'Calle Mayor 1, Murcia', "''"],
         nota: ["Un apóstrofo, como en don't o en l'aigua, nunca crea un copiable."] },
       { t: 'Menciones', ic: 'funcion', p: [
@@ -325,9 +325,9 @@ const AYUDA = [
     intro: 'Botones que te ahorran trabajo. La mayoría están en la barra fina de encima del texto de cada hoja de Notas.',
     temas: [
       { t: 'Varios campos de texto en una hoja', ic: 'panel-mkd', p: [
-        'El **circulito** de la barra de encima del texto (a la derecha del botón de exportar) abre un menú pequeño para poner otro campo de texto **a la derecha** del que estás usando. Puedes añadir todos los que quieras.',
+        'El **circulito** de la barra de encima del texto (a la derecha de todo) abre un menú pequeño para poner otro campo de texto **a la derecha** del que estás usando. Puedes añadir todos los que quieras.',
         '- **Crear nuevo campo**: un campo vacío, separado del anterior, para empezar desde cero. Por ejemplo, para pasar a limpio unas ideas que apuntaste deprisa.',
-        '- **Crear copia limpia**: un campo pegado al de la izquierda (con una línea verde en medio) que enseña **siempre su texto en vista limpia**, al momento, mientras escribes en la vista sucia. Los dos bajan y suben a la vez. En la copia no se escribe, pero sí puedes marcar casillas y copiar. Cada campo puede tener una sola copia limpia.',
+        '- **Copia limpia**: no está en el menú, tiene su propio **botón**, entre el de exportar y el circulito, con el mismo icono que el de la vista limpia. Al pulsarlo sale un campo pegado al de la izquierda (con una línea verde en medio) que enseña **siempre su texto en vista limpia**, al momento, mientras escribes en la vista sucia. Los dos bajan y suben a la vez. En la copia no se escribe, pero sí puedes marcar casillas y copiar. Cada campo puede tener una sola copia limpia. Vuelve a pulsar el botón para quitarla (mientras está puesta, se ve en verde).',
         '- **Eliminar campo**: quita un campo añadido (antes te pregunta). Si tiene copia limpia, se va con él. El primer campo de la hoja no se puede eliminar.',
         'Cada campo tiene su propio buscador, su botón de copiar y su botón de exportar, y solo tocan su texto. El ancho se cambia arrastrando el borde derecho de cada campo; un campo y su copia limpia miden siempre lo mismo y se ensanchan desde el borde de la copia.',
         'Si los campos no caben, aparece una barra abajo para desplazarte a los lados.',
@@ -355,9 +355,11 @@ const AYUDA = [
       ], ficha: [['precio', 'Busca las entidades que tengan «precio» en el nombre'], ['/', 'Enseña los títulos para elegir uno'], ['/Viajes/', 'Enseña las hojas de «Viajes» y todas sus entidades'], ['/Viajes/Lisboa/', 'Enseña solo las entidades de la hoja «Lisboa»']],
         nota: ['**Truco:** pulsa **Intro** para elegir el primer título o la primera hoja de la lista, y **Esc** para borrar lo escrito.'] },
       { t: 'Copiar la hoja entera', ic: 'clon', p: [
-        'El botón de copiar, encima del texto, copia toda la hoja de dos formas:',
+        'El botón de copiar, encima del texto, copia toda la hoja de tres formas:',
         '- **Copiar Markdown**: en formato estándar y con las menciones convertidas en su valor. Ideal para pegarlo en otras aplicaciones.',
-        '- **Copiado literal**: tal cual está escrito, con todos los símbolos.'
+        '- **Copiar texto plano**: solo lo que se ve, sin ningún símbolo de formato (ni #, ni *, ni >…) y con las menciones convertidas en su valor. Cada línea, en su línea; las celdas de una tabla, separadas por tabuladores.',
+        '- **Copiado literal**: tal cual está escrito, con todos los símbolos.',
+        'Los bloques de código se copian siempre tal cual, con su propio botón.'
       ] },
       { t: 'Exportar a Markdown', ic: 'exportar', p: [
         'Descarga la hoja como un archivo .md, que se abre con muchos programas de notas. Las menciones se guardan con su valor.'

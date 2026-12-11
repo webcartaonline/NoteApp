@@ -331,13 +331,8 @@ function copyInner(lines, bi, b) {
 }
 // Texto que se copia de una línea de un bloque copiable: lo que se ve (valor de las menciones, sin los signos
 // de formato). Los puntos de lista conservan su "- " o "1. " y la línea separadora se copia como ---.
-function copyPlainLine(ib) {
-  if (ib.kind === 'hr' || ib.hr) return '---';
-  const body = plainOf(cleanSegs(ib.text, ib.start || 0, ib.end, true));
-  if (ib.kind === 'ul' || ib.kind === 'ol') return '  '.repeat(ib.lvl) + (ib.kind === 'ul' ? '- ' : ib.num + '. ') + body;
-  if (ib.kind === 'quote' && ib.li) return '  '.repeat(ib.ilvl) + (ib.li === 'ul' ? '- ' : ib.num + '. ') + body;
-  return body;
-}
+// Texto que se copia de una línea de un bloque copiable con «Copiar texto plano»: ver plainLine (más abajo).
+const copyPlainLine = ib => plainLine(ib.text, ib, true);
 // Conversión única de notas antiguas: el cuadro copiable pasó de `` a ''.
 function mkdMigrate(lines) {
   const out = lines.map(l => ({ ...l })), n = out.length, ends = t => /``\s*$/.test(t), fix = t => t.replace(/``(\s*)$/, "''$1");
@@ -486,15 +481,71 @@ function mdExportText(lines, nc, bi0) {
   }
   return out.join('\n');
 }
-// ===== Menú de copiar de lo copiable: «Copiar Markdown» o «Copiado literal» =====
+// ===== Texto plano («Copiar texto plano», 6.4.2.0): lo que se ve, sin ningún símbolo de formato =====
+// Una línea del campo = una línea del texto (sin líneas en blanco de más). Sin #, *, _, ~~, >, comillas de copiable
+// ni comillas invertidas. Menciones con su valor; casillas [x] / [ ]; un enlace, «texto (dirección)» (solo el texto si
+// ya es la dirección); una imagen, su texto alternativo; listas con «- » o «1. » y su sangría; la línea separadora,
+// «---»; una fila de tabla, sus celdas separadas por tabuladores (se pegan bien en una hoja de cálculo) y sin la fila
+// de rayas. El código (en una frase o en bloque) va tal cual, solo sin las comillas invertidas.
+const plainUrl = u => String(u || '').replace(/^(https?:\/\/)?(www\.)?/i, '').replace(/\/+$/, '').toLowerCase();
+function plainOut(segs) {
+  let out = '', ls = 0;
+  segs.forEach((s, i) => {
+    const pv = segs[i - 1], nx = segs[i + 1];
+    if (s.href && !(pv && pv.href === s.href)) ls = out.length;
+    if (s.t === 'text' || s.t === 'code') out += s.text;
+    else if (s.t === 'ent') out += resolveEntity(s.name);
+    else if (s.t === 'box') out += (s.on ? '[x]' : '[ ]') + (s.mr === '10px' ? ' ' : '');
+    else if (s.t === 'img') out += s.alt || '';
+    // chipopen / chipbtn (copiable en la frase): nada, en texto plano no lleva comillas.
+    if (s.href && !(nx && nx.href === s.href) && plainUrl(out.slice(ls)) !== plainUrl(s.href)) out += ' (' + s.href + ')';
+  });
+  return out;
+}
+// Una línea ya clasificada por blockInfo (o por copyInner). nc: está dentro de un copiable.
+function plainLine(text, b, nc) {
+  if (b.kind === 'hr' || b.hr) return '---';
+  const mark = (lvl, li, num) => '  '.repeat(lvl || 0) + (li === 'ul' ? '- ' : num + '. ');
+  if (b.kind === 'p') { const p = parseLine(text); return plainOut(cleanSegs(text, p.start, text.length, nc)); }
+  const body = plainOut(cleanSegs(text, b.start, b.end, nc));
+  if (b.kind === 'ul' || b.kind === 'ol') return mark(b.lvl, b.kind, b.num) + body;
+  if (b.kind === 'quote' && b.li) return mark(b.ilvl, b.li, b.num) + body;
+  return body;
+}
+function plainCell(t, cell) {
+  const ci = mdCellInfo(t, cell);
+  if (ci.kind === 'hr') return '---';
+  if (ci.kind === 'code') return cellCode(t, ci);
+  const body = plainOut(cleanSegs(t, ci.s, ci.e, ci.kind === 'copy'));
+  return ci.kind === 'li' ? (ci.li === 'ul' ? '- ' : ci.n + '. ') + body : body;
+}
+// Todo un campo (o una hoja) en texto plano. Lo usan «Copiar texto plano» del botón de copiar del campo (copySheetPlain).
+function plainExportText(lines) {
+  if (!Array.isArray(lines) || !lines.length) return '';
+  const bi = blockInfo(lines), n = lines.length, out = [];
+  for (let i = 0; i < n; i++) {
+    const b = bi[i];
+    if (b.kind === 'code' || b.kind === 'copy') {
+      const blk = [];
+      if (b.kind === 'copy') copyInner(lines, bi, b).forEach(ib => blk.push(plainLine(ib.text, ib, true)));
+      else for (let k = b.from; k <= b.to; k++) { const bk = bi[k], t = String(lines[k].text || ''); blk.push(t.slice(bk.start, Math.max(bk.start, bk.end))); }
+      out.push(...trimLines(blk)); i = b.to; continue;
+    }
+    if (b.kind === 'tsep') continue;
+    if (b.kind === 'trow') { const row = []; for (let c = 0; c < b.ncol; c++) { const cell = b.cells[c]; row.push(cell ? plainCell(lines[i].text, cell) : ''); } out.push(row.join('\t')); continue; }
+    out.push(plainLine(String(lines[i].text || ''), b, false));
+  }
+  return out.join('\n');
+}
+// ===== Menú de copiar de lo copiable: «Copiar Markdown», «Copiar texto plano» o «Copiado literal» =====
 // Quita las líneas vacías del principio y del final.
 const trimLines = a => { a = a.slice(); while (a.length > 1 && !a[0].trim()) a.shift(); while (a.length > 1 && !a[a.length - 1].trim()) a.pop(); return a; };
 // Línea o bloque copiable ('x' / ''): md = su contenido en Markdown (igual que al exportar, menciones con su valor);
-// lit = el texto tal cual está escrito entre las comillas, con todos sus símbolos.
+// txt = en texto plano (lo que se ve, sin símbolos); lit = el texto tal cual está escrito entre las comillas.
 function copyBlockTexts(lines, bi, b) {
   const inn = copyInner(lines, bi, b), lit = [];
   for (let k = b.from; k <= b.to; k++) { const bk = bi[k], t = String(lines[k].text || ''); lit.push(t.slice(bk.start, Math.max(bk.start, bk.end))); }
-  return { md: trimLines(mdExportText(inn.map(x => ({ text: x.text })), true, inn).split('\n')).join('\n'), lit: trimLines(lit).join('\n') };
+  return { md: trimLines(mdExportText(inn.map(x => ({ text: x.text })), true, inn).split('\n')).join('\n'), txt: trimLines(inn.map(copyPlainLine)).join('\n'), lit: trimLines(lit).join('\n') };
 }
 // Copiable en una frase o celda copiable: el trozo de texto entre a y b.
-const copyRangeTexts = (t, a, b) => ({ md: mdSegsOut(cleanSegs(t, a, b, true), false), lit: t.slice(a, b) });
+const copyRangeTexts = (t, a, b) => ({ md: mdSegsOut(cleanSegs(t, a, b, true), false), txt: plainOut(cleanSegs(t, a, b, true)), lit: t.slice(a, b) });
