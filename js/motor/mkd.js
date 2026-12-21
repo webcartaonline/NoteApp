@@ -274,8 +274,11 @@ function blockInfo(lines) {
     if (t[0] === '|' && i + 1 < n && TSEP.test(lines[i + 1].text) && lines[i + 1].text.includes('-')) {
       const head = cellsOf(t), sep = lines[i + 1].text, ncol = Math.max(1, head.length);
       const aligns = cellsOf(sep).map(c => { const x = sep.slice(c.s, c.e); return /^:.*:$/.test(x) ? 'center' : /:$/.test(x) ? 'right' : 'left'; });
+      // Ancho de cada columna (6.5.2.0): con un solo guion (-, :-, -:, :-:) se ajusta a su contenido; con dos o más,
+      // como siempre, se reparte el ancho. Los dos puntos solo alinean (no cuentan como guiones).
+      const fits = cellsOf(sep).map(c => (sep.slice(c.s, c.e).match(/-/g) || []).length === 1);
       let j = i + 2; while (j < n && lines[j].text[0] === '|') j++;
-      for (let k = i; k < j; k++) out[k] = k === i + 1 ? { kind: 'tsep', from: i, to: j - 1 } : { kind: 'trow', head: k === i, cells: k === i ? head : cellsOf(lines[k].text), ncol, aligns, last: k === j - 1, from: i, to: j - 1 };
+      for (let k = i; k < j; k++) out[k] = k === i + 1 ? { kind: 'tsep', from: i, to: j - 1, ncol, fits } : { kind: 'trow', head: k === i, cells: k === i ? head : cellsOf(lines[k].text), ncol, aligns, fits, last: k === j - 1, from: i, to: j - 1 };
       i = j - 1; continue;
     }
     if (/^(-{3,}|\*{3,})\s*$/.test(t)) out[i] = { kind: 'hr' };
@@ -463,7 +466,8 @@ function mdExportText(lines, nc, bi0) {
       for (let k = from; k <= to; k++) {
         const bk = bi[k];
         if (bk.kind === 'tsep') {
-          const cells = (head.aligns || []).map(al => al === 'center' ? ':---:' : al === 'right' ? '---:' : '---');
+          // Se conserva un solo guion en las columnas ajustadas a su contenido (Markdown lo admite).
+          const cells = (head.aligns || []).map((al, c) => { const g = head.fits && head.fits[c] ? '-' : '---'; return al === 'center' ? ':' + g + ':' : al === 'right' ? g + ':' : g; });
           out.push('| ' + cells.join(' | ') + ' |');
           continue;
         }

@@ -128,7 +128,7 @@ const AYUDA = [
         'Separa las columnas con barras verticales `|`. La segunda fila, hecha de guiones, separa los títulos del resto.',
         'Dentro de una celda funcionan la negrita, las menciones, las casillas, los copiables…'
       ], ej: ['| Producto | Precio |', '| --- | ---: |', '| Pan | 1,20 |', '| Leche | 0,95 |', '| Precio del día | **=Precio** |'],
-        nota: ['Con dos puntos en la fila de guiones eliges la alineación: `:---` a la izquierda, `:---:` al centro y `---:` a la derecha.'] },
+        nota: ['Con dos puntos en la fila de guiones eliges la alineación: `:---` a la izquierda, `:---:` al centro y `---:` a la derecha.', 'Con **un solo guion** (`-`, `:-`, `:-:` o `-:`), la columna mide lo justo para su texto más largo; con dos o más, las columnas se reparten el ancho. Por ejemplo: `| - | --- |` deja la primera columna estrecha y la segunda con el resto.'] },
       { t: 'Código', p: [
         'Entre comillas invertidas el texto se ve tal cual: sin formato y sin calcular las menciones. Va bien para fórmulas, comandos o símbolos.',
         'Para varias líneas, abre y cierra el bloque con dos comillas invertidas solas en su línea.'

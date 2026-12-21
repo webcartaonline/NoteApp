@@ -32,6 +32,13 @@
 //   Quien abra la app y no haya visto esa versión verá la ventana. Si se ha saltado varias, las ve todas juntas.
 const NA_NOVEDADES = [
   {
+    version: '6.5.2.0',
+    fecha: '21 de diciembre de 2026',
+    cambios: [
+      { titulo: 'Columnas de tabla a la medida de su texto', tipos: ['visual'], texto: 'En las tablas del texto, la fila de guiones ahora también decide el ancho de cada columna. Con un solo guion (por ejemplo |-|), la columna mide lo justo para su texto más largo; con dos o más (|---|), se reparte el ancho como siempre. Los dos puntos siguen eligiendo la alineación igual que antes: |:-| a la izquierda, |:-:| al centro y |-:| a la derecha.' }
+    ]
+  },
+  {
     version: '6.4.2.0',
     fecha: '11 de diciembre de 2026',
     cambios: [
@@ -58,13 +65,6 @@ const NA_NOVEDADES = [
     fecha: '30 de noviembre de 2026',
     cambios: [
       { titulo: 'Texto más cómodo de leer', tipos: ['visual'], texto: 'El texto normal de las hojas se ve ahora en un blanco un poco más suave, para que no canse tanto la vista sobre el fondo oscuro. La negrita y la cursiva conservan el blanco de siempre, así destacan más: por ejemplo, si escribes «compra pan y leche» con «pan» en negrita, esa palabra resalta sobre el resto. Los títulos, el título 6 (######), las anotaciones, el código y el texto en color siguen como estaban, y se sigue leyendo perfectamente.' }
-    ]
-  },
-  {
-    version: '6.0.0.1',
-    fecha: '29 de noviembre de 2026',
-    cambios: [
-      { titulo: 'El punto de la carpeta ya no cambia de color', tipos: ['correccion'], texto: 'El puntito junto al icono de la carpeta (abajo a la izquierda) y los de Ajustes › Sincronización tomaban el color de la app. Con el naranja, parecía que había un problema aunque todo fuera bien. Ahora el punto es siempre verde cuando la carpeta está conectada y naranja solo cuando falta algo, elijas el color que elijas.' }
     ]
   }
 ];

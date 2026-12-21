@@ -3,6 +3,36 @@
 const DIM_BUSCAR = '0.35';
 // Colores del texto MKD (css/tokens.css): el texto normal, un poco menos brillante que el blanco (no cansa la vista);
 // la negrita, la cursiva y los títulos conservan el blanco (realce). El título 6 (######) sigue en gris.
+// Ancho del contenido de una celda de tabla, para las columnas ajustadas a su contenido (un solo guion en la fila de
+// rayas, 6.5.2.0). Se mide con un canvas, con la letra y el tamaño de cada trozo; los chips y botones suman su hueco.
+const TABLA_MED = { ctx: null, fam: null };
+function tablaTextoW(t, px, peso, fam) {
+  if (!TABLA_MED.ctx) TABLA_MED.ctx = document.createElement('canvas').getContext('2d');
+  if (!TABLA_MED.fam) TABLA_MED.fam = getComputedStyle(document.documentElement).getPropertyValue('--na-fuente').trim() || 'sans-serif'; // la letra de la app (token --na-fuente)
+  TABLA_MED.ctx.font = peso + ' ' + px + 'px ' + (fam || TABLA_MED.fam);
+  return TABLA_MED.ctx.measureText(String(t || '')).width;
+}
+function tablaCeldaW(texto, cell, head) {
+  const ci = mdCellInfo(texto, cell), pad = 24 + 4; // relleno de la celda (12 + 12) y un poco de holgura
+  if (ci.kind === 'hr') return pad + 24;
+  if (ci.kind === 'code') return pad + tablaTextoW(cellCode(texto, ci), 14, 400, MONO) + 13 + 28;
+  const px = ci.kind === 'h' ? ({ 1: 20, 2: 18, 3: 17 })[ci.lvl] || 16 : 16, base = head || ci.kind === 'h' ? 700 : 400;
+  let w = 0;
+  cleanSegs(texto, ci.s, ci.e, ci.kind === 'copy').forEach(s => {
+    const peso = s.b ? 700 : base;
+    if (s.t === 'text') w += tablaTextoW(s.text, px, peso);
+    else if (s.t === 'code') w += tablaTextoW(s.text, px * 0.88, peso, MONO) + 10;
+    else if (s.t === 'ent') w += tablaTextoW(resolveEntity(s.name), px, 600) + 8;
+    else if (s.t === 'box') w += 15 + (s.mr === '10px' ? 10 : 0);
+    else if (s.t === 'img') w += 120;
+    else if (s.t === 'chipopen') w += 6;
+    else if (s.t === 'chipbtn') w += 22;
+  });
+  if (ci.kind === 'copy') w += 13 + 28;
+  else if (ci.kind === 'li') w += 24;
+  else if (ci.kind === 'quote') w += 5;
+  return pad + w;
+}
 const MKD_TEXTO = 'var(--na-texto-mkd)', MKD_REALCE = 'var(--na-texto-mkd-realce)', MKD_H6 = 'var(--na-texto-2)';
 // Subrayado de las palabras mal escritas (corrector ortográfico): línea roja ondulada.
 const ORTO_RAYA = 'underline wavy #e5534b';
@@ -214,6 +244,27 @@ NoteApp.partes.push(Base => class extends Base {
     const isList = b => !!b && (b.kind === 'ul' || b.kind === 'ol');
     const isFence = b => !!b && (b.kind === 'code' || b.kind === 'copy');
     const isTab = b => !!b && (b.kind === 'trow' || b.kind === 'tsep');
+    // Columnas de cada tabla (una vez por tabla): con un solo guion, minmax(0, ancho del contenido más largo) —igual en
+    // todas las filas, porque no depende del contenido de cada fila—; con dos o más, minmax(0, 1fr) como siempre. Si
+    // todas se ajustan a su contenido, la tabla (y su raya verde) mide lo que suman, sin pasar del ancho del campo.
+    const tablas = new Map(), tablaAnchos = b => {
+      if (tablas.has(b.from)) return tablas.get(b.from);
+      // Si la letra de la app aún no ha cargado, se mide con otra: al cargar, se vuelve a medir.
+      if (!TABLA_MED.hook && document.fonts && (b.fits || []).some(Boolean)) { TABLA_MED.hook = true; document.fonts.ready.then(() => { TABLA_MED.fam = null; if (this.forceUpdate) this.forceUpdate(); }); }
+      const fits = b.fits || [], ws = [];
+      for (let r = b.from; r <= b.to; r++) {
+        const bk = blocks[r]; if (!bk || bk.kind !== 'trow') continue;
+        for (let k = 0; k < bk.ncol; k++) if (fits[k] && bk.cells[k]) ws[k] = Math.max(ws[k] || 0, tablaCeldaW(src[r].text, bk.cells[k], bk.head));
+      }
+      let total = 0, todas = true;
+      const cols = [];
+      for (let k = 0; k < b.ncol; k++) {
+        if (fits[k]) { const w = Math.ceil(ws[k] || 40); total += w; cols.push('minmax(0, ' + w + 'px)'); }
+        else { todas = false; cols.push('minmax(0, 1fr)'); }
+      }
+      const r = { cols: cols.join(' '), ancho: todas ? 'min(100%, ' + total + 'px)' : 'auto' };
+      tablas.set(b.from, r); return r;
+    };
     // Bloques copiables: formato de línea de cada línea de dentro (títulos, listas, anotaciones, separadores).
     const inner = new Map(), innerOf = b => { if (!inner.has(b.from)) inner.set(b.from, copyInner(src, blocks, b)); return inner.get(b.from); };
     // Rayas verdes de una anotación con un degradado (no depende del fondo): x0 = dónde va la primera raya,
@@ -254,16 +305,17 @@ NoteApp.partes.push(Base => class extends Base {
       const cont = !!prevB && ((isFence(b) && isFence(prevB) && prevB.from === b.from) || (b.kind === 'quote' && prevB.kind === 'quote') || (isTab(b) && isTab(prevB) && prevB.from === b.from) || (isList(b) && b.iq && isList(prevB) && prevB.iq));
       const mt = idx === 0 || cont ? '0px' : (blocks && isList(b) && isList(prevB) && !b.h && !prevB.h) ? '6px' : (head || prevHead) ? '25px' : '13px';
       prevHead = head; prevB = b;
-      const v = { pad: '0px', bg: 'transparent', rad: '0px', bar: 'none', color: hl === 6 ? MKD_H6 : head ? MKD_REALCE : MKD_TEXTO, ff: 'inherit', isHr: false, isRow: false, cells: [], cols: 'none', hasMarker: false, marker: '', mkLeft: '0px', mkTop: '0px', hasCopy: false, showText: true, onCopy: null, copyTitle: '', copyColor: '#8a8a8a' };
+      const v = { pad: '0px', bg: 'transparent', rad: '0px', bar: 'none', color: hl === 6 ? MKD_H6 : head ? MKD_REALCE : MKD_TEXTO, ff: 'inherit', isHr: false, isRow: false, cells: [], cols: 'none', tw: 'auto', hasMarker: false, marker: '', mkLeft: '0px', mkTop: '0px', hasCopy: false, showText: true, onCopy: null, copyTitle: '', copyColor: '#8a8a8a' };
       let segs;
       if (!blocks) segs = rawSegs(ln.text);
       else if (b.kind === 'hr') { segs = []; v.isHr = true; v.showText = false; }
-      else if (b.kind === 'tsep') { segs = []; v.showText = false; Object.assign(v, { bg: 'var(--na-primario)', pad: '1px 0' }); }
+      else if (b.kind === 'tsep') { segs = []; v.showText = false; Object.assign(v, { bg: 'var(--na-primario)', pad: '1px 0', tw: tablaAnchos(b).ancho }); }
       else if (b.kind === 'trow') {
         segs = []; v.showText = false;
         const cells = [];
         for (let k = 0; k < b.ncol; k++) cells.push(this.cellView(ln, b, k, segV));
-        Object.assign(v, { isRow: true, cells, cols: 'repeat(' + b.ncol + ', minmax(0, 1fr))', bg: b.head ? '#2a2a2a' : '#222222', rad: b.head ? (b.last ? '7px' : '7px 7px 0 0') : b.last ? '0 0 7px 7px' : '0', bar: !b.head && !b.last ? 'inset 0 -1px 0 #2f2f2f' : 'none' });
+        const tw = tablaAnchos(b);
+        Object.assign(v, { isRow: true, cells, cols: tw.cols, tw: tw.ancho, bg: b.head ? '#2a2a2a' : '#222222', rad: b.head ? (b.last ? '7px' : '7px 7px 0 0') : b.last ? '0 0 7px 7px' : '0', bar: !b.head && !b.last ? 'inset 0 -1px 0 #2f2f2f' : 'none' });
       }
       else if (isFence(b)) {
         const code = b.kind === 'code', top = b.pos === 'single' || b.pos === 'first', bot = b.pos === 'single' || b.pos === 'last';
