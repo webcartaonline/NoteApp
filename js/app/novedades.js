@@ -32,6 +32,13 @@
 //   Quien abra la app y no haya visto esa versión verá la ventana. Si se ha saltado varias, las ve todas juntas.
 const NA_NOVEDADES = [
   {
+    version: '6.5.2.1',
+    fecha: '27 de diciembre de 2026',
+    cambios: [
+      { titulo: 'Las columnas de una tabla ya no se aplastan', tipos: ['correccion'], texto: 'En una tabla con columnas ajustadas a su texto (un solo guion), si una celda tenía un texto muy largo, como un código, las demás columnas se quedaban sin sitio: su texto se partía letra a letra y la fila se hacía muy alta. Ahora cada columna guarda siempre sitio para su palabra más larga, y lo que es demasiado largo salta de línea dentro de su propia columna.' }
+    ]
+  },
+  {
     version: '6.5.2.0',
     fecha: '21 de diciembre de 2026',
     cambios: [
@@ -58,13 +65,6 @@ const NA_NOVEDADES = [
     fecha: '30 de noviembre de 2026',
     cambios: [
       { titulo: 'Copia y pega entidades', tipos: ['visual', 'estructural'], texto: 'Ahora puedes copiar una entidad entera (con su descripción, sus fórmulas, sus datos, las filas y columnas de una tabla…) y pegarla en otra hoja, en otra nota o incluso en otro espacio de trabajo. En la vista sucia, el punto de cada entidad tiene «Copiar entidad»; el de un separador, «Copiar sección» (el separador y todo lo que tiene debajo), y el punto de arriba a la derecha, «Copiar todas las entidades». Para pegar, elige «Pegar» en el punto de arriba a la derecha (al final de la hoja) o «Pegar debajo» en el de una entidad. Si ya hay una con el mismo nombre, la pegada lleva un número (Precio_2) y sus fórmulas se corrigen solas.' }
-    ]
-  },
-  {
-    version: '6.1.0.0',
-    fecha: '30 de noviembre de 2026',
-    cambios: [
-      { titulo: 'Texto más cómodo de leer', tipos: ['visual'], texto: 'El texto normal de las hojas se ve ahora en un blanco un poco más suave, para que no canse tanto la vista sobre el fondo oscuro. La negrita y la cursiva conservan el blanco de siempre, así destacan más: por ejemplo, si escribes «compra pan y leche» con «pan» en negrita, esa palabra resalta sobre el resto. Los títulos, el título 6 (######), las anotaciones, el código y el texto en color siguen como estaban, y se sigue leyendo perfectamente.' }
     ]
   }
 ];

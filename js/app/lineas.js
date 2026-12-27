@@ -12,26 +12,32 @@ function tablaTextoW(t, px, peso, fam) {
   TABLA_MED.ctx.font = peso + ' ' + px + 'px ' + (fam || TABLA_MED.fam);
   return TABLA_MED.ctx.measureText(String(t || '')).width;
 }
+// Devuelve { w, m }: w = ancho para que la celda quepa en una sola línea; m = ancho mínimo, el de su palabra más larga
+// (6.5.2.1), para que ninguna columna se quede tan estrecha que el texto se parta letra a letra. Una palabra más larga
+// que TABLA_PALABRA_MAX (un código, una clave) se tiene que partir de todos modos: solo pide TABLA_PALABRA_LARGA, para
+// no quitarles sitio a las palabras normales de las otras columnas.
+const TABLA_PALABRA_MAX = 140, TABLA_PALABRA_LARGA = 60;
 function tablaCeldaW(texto, cell, head) {
   const ci = mdCellInfo(texto, cell), pad = 24 + 4; // relleno de la celda (12 + 12) y un poco de holgura
-  if (ci.kind === 'hr') return pad + 24;
-  if (ci.kind === 'code') return pad + tablaTextoW(cellCode(texto, ci), 14, 400, MONO) + 13 + 28;
+  let w = 0, extra = 0, pal = 0;
+  const palabras = (t, px, peso, fam) => String(t || '').split(/\s+/).forEach(x => { if (x) { const ww = tablaTextoW(x, px, peso, fam); pal = Math.max(pal, ww > TABLA_PALABRA_MAX ? TABLA_PALABRA_LARGA : ww); } });
+  if (ci.kind === 'hr') return { w: pad + 24, m: pad + 24 };
+  if (ci.kind === 'code') { const t = cellCode(texto, ci); palabras(t, 14, 400, MONO); return { w: pad + tablaTextoW(t, 14, 400, MONO) + 41, m: pad + pal + 41 }; }
   const px = ci.kind === 'h' ? ({ 1: 20, 2: 18, 3: 17 })[ci.lvl] || 16 : 16, base = head || ci.kind === 'h' ? 700 : 400;
-  let w = 0;
   cleanSegs(texto, ci.s, ci.e, ci.kind === 'copy').forEach(s => {
     const peso = s.b ? 700 : base;
-    if (s.t === 'text') w += tablaTextoW(s.text, px, peso);
-    else if (s.t === 'code') w += tablaTextoW(s.text, px * 0.88, peso, MONO) + 10;
-    else if (s.t === 'ent') w += tablaTextoW(resolveEntity(s.name), px, 600) + 8;
-    else if (s.t === 'box') w += 15 + (s.mr === '10px' ? 10 : 0);
-    else if (s.t === 'img') w += 120;
-    else if (s.t === 'chipopen') w += 6;
-    else if (s.t === 'chipbtn') w += 22;
+    if (s.t === 'text') { w += tablaTextoW(s.text, px, peso); palabras(s.text, px, peso); }
+    else if (s.t === 'code') { w += tablaTextoW(s.text, px * 0.88, peso, MONO) + 10; palabras(s.text, px * 0.88, peso, MONO); pal += 10; }
+    else if (s.t === 'ent') { const v = resolveEntity(s.name); w += tablaTextoW(v, px, 600) + 8; palabras(v, px, 600); }
+    else if (s.t === 'box') { const b = 15 + (s.mr === '10px' ? 10 : 0); w += b; pal = Math.max(pal, b); }
+    else if (s.t === 'img') { w += 120; pal = Math.max(pal, 120); }
+    else if (s.t === 'chipopen') { w += 6; extra += 6; }
+    else if (s.t === 'chipbtn') { w += 22; extra += 22; }
   });
-  if (ci.kind === 'copy') w += 13 + 28;
-  else if (ci.kind === 'li') w += 24;
-  else if (ci.kind === 'quote') w += 5;
-  return pad + w;
+  if (ci.kind === 'copy') extra += 13 + 28;
+  else if (ci.kind === 'li') extra += 24;
+  else if (ci.kind === 'quote') extra += 5;
+  return { w: pad + w + (ci.kind === 'copy' || ci.kind === 'li' || ci.kind === 'quote' ? extra : 0), m: pad + pal + extra };
 }
 const MKD_TEXTO = 'var(--na-texto-mkd)', MKD_REALCE = 'var(--na-texto-mkd-realce)', MKD_H6 = 'var(--na-texto-2)';
 // Subrayado de las palabras mal escritas (corrector ortográfico): línea roja ondulada.
@@ -251,16 +257,27 @@ NoteApp.partes.push(Base => class extends Base {
       if (tablas.has(b.from)) return tablas.get(b.from);
       // Si la letra de la app aún no ha cargado, se mide con otra: al cargar, se vuelve a medir.
       if (!TABLA_MED.hook && document.fonts && (b.fits || []).some(Boolean)) { TABLA_MED.hook = true; document.fonts.ready.then(() => { TABLA_MED.fam = null; if (this.forceUpdate) this.forceUpdate(); }); }
-      const fits = b.fits || [], ws = [];
+      // ws = ancho del contenido más largo (columnas de un guion); ms = ancho mínimo de cada columna (su palabra más larga),
+      // para todas, también las de dos o más guiones (6.5.2.1: con un código muy largo en una columna ajustada, la columna
+      // de al lado se quedaba sin sitio y su texto se partía letra a letra, estirando toda la fila).
+      const fits = b.fits || [], ws = [], ms = [];
       for (let r = b.from; r <= b.to; r++) {
         const bk = blocks[r]; if (!bk || bk.kind !== 'trow') continue;
-        for (let k = 0; k < bk.ncol; k++) if (fits[k] && bk.cells[k]) ws[k] = Math.max(ws[k] || 0, tablaCeldaW(src[r].text, bk.cells[k], bk.head));
+        for (let k = 0; k < bk.ncol; k++) {
+          if (!bk.cells[k]) continue;
+          const c = tablaCeldaW(src[r].text, bk.cells[k], bk.head);
+          ms[k] = Math.max(ms[k] || 0, c.m);
+          if (fits[k]) ws[k] = Math.max(ws[k] || 0, c.w);
+        }
       }
       let total = 0, todas = true;
-      const cols = [];
+      // Si los mínimos no caben todos, cada columna se queda con una parte del ancho en proporción a su mínimo.
+      const cols = [], sumaM = ms.reduce((a, x) => a + (x || 0), 0) || 1;
       for (let k = 0; k < b.ncol; k++) {
-        if (fits[k]) { const w = Math.ceil(ws[k] || 40); total += w; cols.push('minmax(0, ' + w + 'px)'); }
-        else { todas = false; cols.push('minmax(0, 1fr)'); }
+        // Mínimo: su palabra más larga, pero nunca más que su parte del ancho (así la tabla nunca se sale del campo).
+        const mn = 'min(' + Math.ceil(ms[k] || 0) + 'px, ' + ((ms[k] || 0) / sumaM * 100).toFixed(3) + '%)';
+        if (fits[k]) { const w = Math.ceil(Math.max(ws[k] || 40, ms[k] || 0)); total += w; cols.push('minmax(' + mn + ', ' + w + 'px)'); }
+        else { todas = false; cols.push('minmax(' + mn + ', 1fr)'); }
       }
       const r = { cols: cols.join(' '), ancho: todas ? 'min(100%, ' + total + 'px)' : 'auto' };
       tablas.set(b.from, r); return r;
